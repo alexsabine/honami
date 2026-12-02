@@ -221,6 +221,17 @@ section.wash{background:var(--wash)}
 .links{list-style:none;margin:clamp(26px,4vw,40px) 0 0;padding:0;border-top:1px solid var(--hair)}
 .links li{border-bottom:1px solid var(--hair)}
 .links a,.links .nolink{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:6px 28px;align-items:baseline;padding:18px 0;text-decoration:none;color:var(--ink);min-height:44px}
+.links.shots a,.links.shots .nolink{grid-template-columns:clamp(150px,19vw,228px) minmax(0,.8fr) minmax(0,1.5fr);align-items:start;gap:8px clamp(18px,2.6vw,30px);padding:22px 0}
+.shot{position:relative;display:block;padding:5px;border:1px solid var(--hair);background:var(--paper);box-shadow:0 14px 26px -20px rgba(20,32,42,.5);transition:border-color .25s}
+.shot>img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.shot .seal{position:absolute;left:-10px;bottom:-10px;width:54px;height:54px;border-radius:50%;background:#fff;border:1px solid var(--hair);box-shadow:0 5px 12px -5px rgba(20,32,42,.55);object-fit:cover}
+.links.shots a:hover .shot,.links.shots a:focus-visible .shot{border-color:var(--leaf)}
+.orbbox{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;background:radial-gradient(60% 70% at 34% 40%,rgba(207,143,136,.34),rgba(207,143,136,0) 70%),radial-gradient(55% 65% at 70% 62%,rgba(224,174,53,.26),rgba(224,174,53,0) 72%),radial-gradient(40% 50% at 66% 26%,rgba(34,67,127,.12),rgba(34,67,127,0) 70%),var(--paper)}
+#orb{position:absolute;left:50%;top:50%;height:62%;aspect-ratio:1/1;transform:translate(-50%,-50%);border-radius:50%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+#orb.held{cursor:grabbing}
+#orb img{display:block;width:100%;height:100%;border-radius:50%;transition:opacity .3s;filter:drop-shadow(0 7px 9px rgba(20,32,42,.22))}
+#orb.lit img{opacity:0}
+#orbcv{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;filter:drop-shadow(0 7px 9px rgba(20,32,42,.22))}
 .links b{font:italic 400 clamp(21px,2.3vw,25px)/1.2 var(--fell);display:block}
 .links small{display:block;margin-top:5px;font:400 13.5px/1.3 var(--caps);letter-spacing:.08em;color:var(--goldtext)}
 .links span.d{font-size:16.5px;line-height:1.55;color:var(--soft)}
@@ -283,6 +294,8 @@ footer .mark{font:italic 400 19px/1.3 var(--fell);letter-spacing:0;color:var(--i
   .portrait{max-width:260px}
   .creds{grid-template-columns:1fr}
   .links a,.links .nolink{grid-template-columns:1fr}
+  .links.shots a,.links.shots .nolink{grid-template-columns:118px minmax(0,1fr);align-items:center}
+  .links.shots a>span:last-child,.links.shots .nolink>span:last-child{grid-column:1/-1}
   #grainbox{aspect-ratio:4/3}
 }
 @media (max-width:520px){
@@ -449,35 +462,45 @@ footer .mark{font:italic 400 19px/1.3 var(--fell);letter-spacing:0;color:var(--i
       </div>
     </div>
 
-    <ul class="links" style="margin-top:clamp(30px,5vw,52px)">
+    <ul class="links shots" style="margin-top:clamp(30px,5vw,52px)">
       <li class="rise"><a href="https://albionrose.ai" target="_blank" rel="noopener">
+        <span class="shot"><span class="orbbox" id="orbbox"><span id="orb" title="It turns, if you take hold of it"><img src="ball-lg.png" width="288" height="288" alt="The mark of Albion Rose: a sphere of irregular coloured cells." draggable="false"></span><canvas id="orbcv" aria-hidden="true"></canvas></span></span>
         <span><b>Albion Rose</b><small>Founding member · in preparation for 2027</small></span>
         <span><span class="d">An international platform for teaching and learning at the frontier. Working simulations of frontier science and of the ideas every learner needs, each checked by people who know the field before it opens, for schools, universities and public organisations.</span><span class="go">albionrose.ai →</span></span></a></li>
       <li class="rise"><a href="https://crescentcompass.org" target="_blank" rel="noopener">
+        <span class="shot"><img src="work/crescent.jpg" width="800" height="600" alt="The Crescent Compass pilot: a welcome panel beside a photograph looking up into redwoods." loading="lazy" decoding="async"><img class="seal" src="work/crescent-logo.png" width="240" height="240" alt="The Crescent Compass mark: a compass dial holding a crescent moon." loading="lazy" decoding="async"></span>
         <span><b>Crescent Compass</b><small>In development · Del Norte County, California</small></span>
         <span><span class="d">A mobile-first community map, events noticeboard and resource directory for families and caregivers, built for a local sponsor. Human-verified listings, moderated editing, an accessibility review, a manual and staff training, and its own data-governance and privacy plan: no data is collected about children. It puts my doctoral research on participatory mapping to work.</span><span class="go">crescentcompass.org →</span></span></a></li>
       <li class="rise"><a href="https://activeinference.org/" target="_blank" rel="noopener">
+        <span class="shot"><img src="work/aii.jpg" width="800" height="600" alt="The Active Inference Institute’s home page: white serif type on black, with the Institute’s mark." loading="lazy" decoding="async"></span>
         <span><b>Active Inference Institute</b><small>Board of Directors · 2026 to present</small></span>
         <span><span class="d">A voluntary seat on the board of the open-science 501(c)(3). I built its public website and a library of fifteen interactive teaching simulations, co-wrote its working-groups and roadmapping paper for the Applied Active Inference Symposium, and helped organise and spoke at <em>Thriving in the Extremes</em>, a session of the Conference on Complex Systems 2026.</span><span class="go">activeinference.org →</span></span></a></li>
       <li class="rise"><a href="https://www.space-zero.org" target="_blank" rel="noopener">
+        <span class="shot"><img src="work/spacezero.jpg" width="800" height="600" alt="Space Zero’s home page: two pale circles, one inside the other, and the line Where Knowable Meets Unknowable." loading="lazy" decoding="async"></span>
         <span><b>Space Zero</b><small>Website and Development Lead · 2026 to present</small></span>
         <span><span class="d">A contemplative practice centre in Crescent City, California, and a 501(c)(3). I built the site, with mailing-list, membership and blog forms that write to the organisation’s own Google Workspace, and wrote a plain-language guide so staff can edit it themselves, from a phone if need be. I also help with stakeholder planning, communications and its long-term vision for learning.</span><span class="go">space-zero.org →</span></span></a></li>
       <li class="rise"><a href="https://www.temporalgrammar.ai" target="_blank" rel="noopener">
+        <span class="shot"><img src="work/temporal.jpg" width="800" height="600" alt="Temporal Grammar’s home page: the heading Being and Becoming above a painting of a violinist." loading="lazy" decoding="async"></span>
         <span><b>Temporal Grammar</b><small>Simulation design · research</small></span>
         <span><span class="d">My showcase. A walk-through Museum of art and science, films in clay, a workshop of simulations made to be handled, from a leaf in the sun to a hive, and the research papers behind them.</span><span class="go">temporalgrammar.ai →</span></span></a></li>
       <li class="rise"><a href="https://www.williamblake.ai" target="_blank" rel="noopener">
+        <span class="shot"><img src="work/blake.jpg" width="800" height="600" alt="williamblake.ai: the name in pale gold on midnight blue, beside Blake’s Ancient of Days." loading="lazy" decoding="async"></span>
         <span><b>William Blake</b><small>Founder · for the bicentenary, 2027</small></span>
         <span><span class="d">A home for reading Blake beside the science of minds and machines, made for the two hundredth anniversary of his death in August 2027. For now it holds five of his sentences for an age of machines, the two Blake 200 livestreams, and the way to the societies and archives that keep his work.</span><span class="go">williamblake.ai →</span></span></a></li>
       <li class="rise"><a href="https://golgonooza.ai" target="_blank" rel="noopener">
+        <span class="shot"><img src="work/golgonooza.jpg" width="800" height="600" alt="golgonooza.ai: a Blake plate of figures at a wheel, above the title Golgonooza." loading="lazy" decoding="async"></span>
         <span><b>Golgonooza</b><small>Film · one idea, one page</small></span>
         <span><span class="d">Blake’s city of art is “ever building, ever falling”: never finished, and built by many hands. The film sets it beside today’s talk of machines that improve themselves. No map is ever whole, no city is ever complete, and nothing is made alone.</span><span class="go">golgonooza.ai →</span></span></a></li>
       <li class="rise"><a href="https://www.somewhensurvivalsociety.org/" target="_blank" rel="noopener">
+        <span class="shot"><img src="work/somewhen.jpg" width="800" height="600" alt="The Somewhen Survival Society: a gold sun seal over sea and cloud." loading="lazy" decoding="async"></span>
         <span><b>The Somewhen Survival Society</b><small>Web · Isle of Wight</small></span>
         <span><span class="d">An immersive theatre and folklore collective. A multi-page site for an Arts Council England-funded piece of living folklore, part of the <em>Can You Hear Us?</em> festival: film, an unfolding mythology, and a season of performances and foraging walks, gathered into one home for the project.</span><span class="go">somewhensurvivalsociety.org →</span></span></a></li>
       <li class="rise"><a href="https://sites.google.com/view/oursmallworld" target="_blank" rel="noopener">
+        <span class="shot"><img src="work/smallworld.jpg" width="800" height="600" alt="Our Small World: the project’s title on a sky, with its partners’ logos beneath." loading="lazy" decoding="async"><img class="seal" src="work/smallworld-logo.jpg" width="240" height="240" alt="A child’s drawing of the Earth with a vine of leaves around the words Our small world." loading="lazy" decoding="async"></span>
         <span><b>Our Small World</b><small>Partnership · British Council</small></span>
         <span><span class="d">A cross-cultural research partnership with the University of Surabaya and primary schools in the UK and Indonesia, on Education for Sustainable Development through child-centred and outdoor pedagogies. Partnership stewardship, web architecture and CPD design, with two published outputs.</span><span class="go">View the project →</span></span></a></li>
       <li class="rise"><div class="nolink">
+        <span class="shot"><img src="work/happymappy.jpg" width="800" height="600" alt="The Happy Mappy badge: the Isle of Wight in white on navy, with a red map pin." loading="lazy" decoding="async"></span>
         <span><b>Happy Mappy</b><small>Participatory mapping · Ryde</small></span>
         <span><span class="d">A participatory mapping tool made with the community of Ryde, Isle of Wight, at the centre of my doctoral research. It led to five tests of a good community map: accuracy, dynamism, accessibility, democratic participation and affect. I went on to advise Ryde Town Council on civic mapping.</span></span></div></li>
     </ul>
@@ -903,6 +926,68 @@ footer .mark{font:italic 400 19px/1.3 var(--fell);letter-spacing:0;color:var(--i
   box.addEventListener('pointerleave', function () { vio.want = 0; vio.kick(); });
   /* on a phone there is no hover: let it come alive for a while when it scrolls into view */
   if (matchMedia('(hover: none)').matches && 'IntersectionObserver' in window) new IntersectionObserver(function (es) { vio.want = es[0].isIntersecting ? 1 : 0; vio.px = .35; vio.py = .3; vio.kick(); }, { threshold: .5 }).observe(box);
+})();
+</script>
+
+<script>
+/* The mark beside Albion Rose can be turned by hand. Until it is touched it is the picture; the drawing code starts on the first touch,
+   and stops again when the sphere has come to rest. */
+(function(){
+  'use strict';
+  var orb=document.getElementById('orb'),box=document.getElementById('orbbox'),cv=document.getElementById('orbcv'); if(!orb||!box||!cv) return;
+  var link=orb.closest('a'),still=matchMedia('(prefers-reduced-motion: reduce)').matches,gl=null,U={},ready=false,dead=false;
+  var O=[1,0,0,0,Math.cos(.32),Math.sin(.32),0,-Math.sin(.32),Math.cos(.32)],w=[0,0,0],hold=null,bR=40,t=20,last=0,raf=0,vis=true,soft=0,moved=0;
+  var VS='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+  var FS='precision highp float;uniform vec2 C;uniform float G,T,S;uniform mat3 M;'+
+    'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}'+
+    'void main(){vec2 g=(gl_FragCoord.xy-C)/G;float gr=length(g);vec3 col=vec3(0.);float A=0.;'+
+    /* a skin of soft cells; light runs along the edges where two of them meet */
+    'if(gr<1.){float z=sqrt(1.-gr*gr);vec3 nrm=vec3(g,z);vec3 q=M*nrm;'+
+    'vec3 pp=q*3.1,ip=floor(pp),fp=fract(pp);float f1=9.,f2=9.;vec3 id=vec3(0.);for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++)for(int k=-1;k<=1;k++){vec3 o=vec3(float(i),float(j),float(k));vec3 cc=ip+o;vec3 hh=vec3(h(cc.xy+cc.z*7.3),h(cc.yz+cc.x*3.1),h(cc.zx+cc.y*5.7));vec3 jit=.5+.36*sin(T*.22+6.283*hh);float dd=length(o+jit-fp);if(dd<f1){f2=f1;f1=dd;id=hh;}else if(dd<f2){f2=dd;}}'+
+    'float e=f2-f1,edge=smoothstep(.13,.0,e),line=smoothstep(.05,.0,e);'+
+    'vec3 k1=vec3(.95,.89,.70),k2=vec3(.88,.72,.38),k3=vec3(.90,.72,.66),k4=vec3(.70,.32,.25),k5=vec3(.16,.30,.58),k6=vec3(.36,.46,.60),k7=vec3(.72,.50,.24);vec3 cell=id.x<.22?k1:id.x<.38?k2:id.x<.56?k3:id.x<.70?k4:id.x<.82?k5:id.x<.92?k6:k7;cell=mix(cell,vec3(1.,.96,.84),.10+.12*id.y);'+
+    'float run=.5+.5*sin(T*.7+id.z*9.+e*18.+q.y*3.);vec3 glow=mix(vec3(1.,.95,.84),vec3(1.,.99,.95),run);vec3 sc=mix(cell,glow,edge*(.42+.3*run));sc=mix(sc,vec3(1.,.99,.95),line*(.3+.4*run));'+
+    'vec3 L=normalize(vec3(-.42,.56,.72));float dif=.80+.24*max(dot(nrm,L),0.);float sp=pow(max(dot(reflect(-L,nrm),vec3(0.,0.,1.)),0.),28.)*.16;sc=sc*dif+sp+vec3(1.,.95,.86)*pow(1.-z,2.6)*.20;'+
+    'A=smoothstep(1.,.975,gr);col=sc*A;}'+
+    /* a faint warmth round it while it is turning */
+    'else{float ha=exp(-(gr-1.)*8.)*.20*S;col=vec3(1.,.93,.78)*ha;A=ha;}'+
+    'gl_FragColor=vec4(col,A);}';
+  function init(){
+    if(ready||dead) return ready;
+    try{gl=cv.getContext('webgl',{antialias:true,alpha:true,premultipliedAlpha:true,powerPreference:'low-power'})}catch(e){}
+    if(!gl){dead=true;return false}
+    function sh(ty,src){var o=gl.createShader(ty);gl.shaderSource(o,src);gl.compileShader(o);return gl.getShaderParameter(o,gl.COMPILE_STATUS)?o:null}
+    var a=sh(gl.VERTEX_SHADER,VS),b=sh(gl.FRAGMENT_SHADER,FS);if(!a||!b){dead=true;return false}
+    var pr=gl.createProgram();gl.attachShader(pr,a);gl.attachShader(pr,b);gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){dead=true;return false}
+    gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);var loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+    ['C','G','T','S','M'].forEach(function(k){U[k]=gl.getUniformLocation(pr,k)});gl.clearColor(0,0,0,0);
+    ready=true;size();draw();orb.classList.add('lit');
+    addEventListener('resize',function(){size();draw();kick()});document.addEventListener('visibilitychange',kick);
+    if('IntersectionObserver' in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting;kick()}).observe(box);
+    return true;
+  }
+  function size(){var r=box.getBoundingClientRect(),o=orb.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);cv.width=Math.max(2,Math.round(r.width*d));cv.height=Math.max(2,Math.round(r.height*d));gl.viewport(0,0,cv.width,cv.height);bR=o.width/2;gl.uniform2f(U.C,(o.left-r.left+bR)*d,(r.bottom-o.top-bR)*d);gl.uniform1f(U.G,bR*d)}
+  function turn(ax,ay,az){var th=Math.hypot(ax,ay,az);if(th<1e-7)return;var x=ax/th,y=ay/th,z=az/th,c=Math.cos(th),sn=Math.sin(th),k=1-c,r=[c+x*x*k,x*y*k-z*sn,x*z*k+y*sn,y*x*k+z*sn,c+y*y*k,y*z*k-x*sn,z*x*k-y*sn,z*y*k+x*sn,c+z*z*k],o=O,m=[];
+    for(var i=0;i<3;i++)for(var j=0;j<3;j++)m[i*3+j]=r[i*3]*o[j]+r[i*3+1]*o[3+j]+r[i*3+2]*o[6+j];
+    var a0=Math.hypot(m[0],m[1],m[2]);m[0]/=a0;m[1]/=a0;m[2]/=a0;var dd=m[0]*m[3]+m[1]*m[4]+m[2]*m[5];m[3]-=dd*m[0];m[4]-=dd*m[1];m[5]-=dd*m[2];var a1=Math.hypot(m[3],m[4],m[5]);m[3]/=a1;m[4]/=a1;m[5]/=a1;m[6]=m[1]*m[5]-m[2]*m[4];m[7]=m[2]*m[3]-m[0]*m[5];m[8]=m[0]*m[4]-m[1]*m[3];O=m}
+  function spin(dt){var i;
+    if(hold){var k=1-Math.exp(-dt*7),age=(performance.now()-hold.t)/1000,f=age>.12?0:1;for(i=0;i<3;i++)w[i]+=(hold.v[i]*f-w[i])*k}
+    else{var dr=Math.exp(-dt*.62);for(i=0;i<3;i++)w[i]*=dr}
+    var sp=Math.hypot(w[0],w[1],w[2]);if(sp>12)for(i=0;i<3;i++)w[i]*=12/sp;turn(w[0]*dt,w[1]*dt,w[2]*dt)}
+  function draw(){gl.uniform1f(U.S,soft);gl.uniform1f(U.T,t);gl.uniformMatrix3fv(U.M,false,[O[0],O[1],O[2],O[3],O[4],O[5],O[6],O[7],O[8]]);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLES,0,3)}
+  function frame(now){raf=0;var dt=Math.min(.05,(now-last)/1000||0);last=now;t+=dt;spin(dt);var spd=Math.hypot(w[0],w[1],w[2]),sw=Math.min(1,spd/5);soft+=(sw-soft)*Math.min(1,dt*(sw>soft?2.5:.9));draw();
+    if(vis&&!document.hidden&&(hold||spd>.015||soft>.004))raf=requestAnimationFrame(frame)}
+  function kick(){if(ready&&!raf){last=performance.now();raf=requestAnimationFrame(frame)}}
+  orb.addEventListener('pointerdown',function(e){if(e.button)return;if(!init())return;try{orb.setPointerCapture(e.pointerId)}catch(x){}hold={x:e.clientX,y:e.clientY,t:performance.now(),v:[0,0,0]};moved=0;orb.classList.add('held');e.preventDefault();kick()});
+  orb.addEventListener('pointermove',function(e){if(!hold)return;var now=performance.now(),dt=Math.max(.008,(now-hold.t)/1000),dx=e.clientX-hold.x,dy=e.clientY-hold.y,b=orb.getBoundingClientRect(),ox=(e.clientX-b.left-bR)/bR,oy=(e.clientY-b.top-bR)/bR,edge=Math.min(1,ox*ox+oy*oy);moved+=Math.abs(dx)+Math.abs(dy);
+    if(still){turn(dy/bR,dx/bR,0);hold.x=e.clientX;hold.y=e.clientY;hold.t=now;draw();return}
+    var vx=dy/bR/dt*(1-.6*edge),vy=dx/bR/dt*(1-.6*edge),vz=(ox*dy-oy*dx)/bR/dt*edge*-1;
+    hold.v=[hold.v[0]*.5+vx*.5,hold.v[1]*.5+vy*.5,hold.v[2]*.5+vz*.5];hold.x=e.clientX;hold.y=e.clientY;hold.t=now;kick()});
+  function drop(){if(!hold)return;hold=null;orb.classList.remove('held');kick()}
+  orb.addEventListener('pointerup',drop);orb.addEventListener('pointercancel',drop);orb.addEventListener('lostpointercapture',drop);
+  /* turning the sphere is not a click on the link it sits in */
+  if(link)link.addEventListener('click',function(e){if(moved>6){e.preventDefault();moved=0}});
+  orb.addEventListener('dragstart',function(e){e.preventDefault()});
 })();
 </script>
 </body>
