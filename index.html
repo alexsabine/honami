@@ -293,7 +293,7 @@ a:hover{color:var(--goldtext)}
 .skip{position:absolute;left:-999px;top:8px;z-index:30;background:var(--ink);color:#fff;padding:16px 16px;font:400 15px/1 var(--caps);letter-spacing:.08em}
 .skip:focus{left:8px;color:#fff}
 h1,h2,h3{font-family:var(--fell);font-weight:400;letter-spacing:-.005em;text-wrap:balance;margin:0}
-h1{font-size:clamp(46px,9vw,100px);line-height:.96}h1 .h1ball{display:inline-block;width:.72em;height:.72em;margin-left:.22em;vertical-align:-.06em}
+h1{font-size:clamp(44px,7.4vw,84px);line-height:.96}h1 .h1ball{display:inline-block;width:.72em;height:.72em;margin-left:.22em;vertical-align:-.06em}
 h2{font-size:clamp(34px,5.4vw,58px);line-height:1.02}
 h2 em,h1 em{color:var(--viridian)}
 h3{font-size:clamp(24px,2.8vw,30px);line-height:1.15}
@@ -330,8 +330,9 @@ a.plate{text-decoration:none}
 .toggle button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
 
 /* opening */
-.open{padding:clamp(92px,12vw,140px) 0 clamp(30px,5vw,56px)}
-.open .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,60px);align-items:end}
+.open{padding:clamp(84px,10vw,120px) 0 clamp(18px,2.6vw,30px)}
+#approach{padding-top:clamp(18px,2.6vw,30px);padding-bottom:clamp(40px,6vw,68px)}
+.open .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,60px);align-items:center}
 
 /* the grain */
 .exs{list-style:none;margin:clamp(30px,5vw,52px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.6vw,30px)}
@@ -371,7 +372,7 @@ section.wash{background:var(--wash)}
 .two.top-align{align-items:start}
 
 /* how I work: four hairline columns */
-.ways{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(18px,2.6vw,30px);margin-top:clamp(30px,5vw,54px)}
+.ways{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.6vw,30px);margin-top:14px}
 .way{border-top:1px solid var(--hair);padding-top:16px;position:relative}
 .way::before{content:"";position:absolute;left:0;top:-1px;width:38px;height:1px;background:var(--gold)}
 .way .caps{margin-bottom:8px}
@@ -447,7 +448,7 @@ footer .mark{font:italic 400 19px/1.3 var(--fell);letter-spacing:0;color:var(--i
   }
 }
 @media (max-width:900px){
-  .ways{grid-template-columns:1fr 1fr}
+  .ways{grid-template-columns:1fr}
   .voices{grid-template-columns:1fr;max-width:40rem}
 }
 @media (max-width:820px){
@@ -519,39 +520,22 @@ footer .mark{font:italic 400 19px/1.3 var(--fell);letter-spacing:0;color:var(--i
 <!-- ================= APPROACH ================= -->
 <section id="approach">
   <div class="wrap">
-    <div class="two top-align">
-      <div class="rise">
-        <svg class="rule" aria-hidden="true"><use href="#stem"/></svg>
-        <p class="caps">Approach</p>
-        <h2>How I <em>work</em></h2>
-      </div>
-      <div class="rise">
-        <p>Teaching is the skill I bring to every piece of work: workshops, plain-language guides, and training non-technical staff until they can do the work without me.</p>
-        <p class="aside">Good change is grown, not forced.</p>
-      </div>
-    </div>
+    <p class="caps rise">How I work</p>
     <div class="ways">
       <div class="way rise">
-        <p class="caps">Rhythm</p>
-        <h3>Integration and action</h3>
-        <p>A change depends less on its size than on its timing. I help you find a pace that is neither thrash nor lock-in.</p>
+        <h3>Forms of life</h3>
+        <p>Websites, tools and workshops that belong to the working day. I teach as I build, so your people can run them without me.</p>
       </div>
       <div class="way rise">
-        <p class="caps">Form</p>
-        <h3>Aesthetic compression</h3>
-        <p>Beauty is not decoration. It is how meaning travels quickly and is remembered. The work should be hospitable and precise at once.</p>
+        <h3>Forms of knowledge</h3>
+        <p>Simulations and courses that turn a hard idea into something you can see, handle and test. The sums are worked out and the sources are shown.</p>
       </div>
       <div class="way rise">
-        <p class="caps">Lightness</p>
-        <h3>Playful by design</h3>
-        <p>New technology tends to make organisations rigid. Workshops bring hard ideas to life through play, so a team can pick them up and handle them.</p>
-      </div>
-      <div class="way rise">
-        <p class="caps">Continuity</p>
-        <h3>Gracefully adaptive</h3>
-        <p>To adapt well is to bend freely while something at the centre stays whole. New tools arrive at a pace your people and values can absorb.</p>
+        <h3>Forms of beauty</h3>
+        <p>Beauty is not decoration. It is how meaning travels quickly and stays. The work should be hospitable and precise at once.</p>
       </div>
     </div>
+    <p class="aside rise" style="margin-top:clamp(18px,2.6vw,26px)">All three begin in play, and they belong together. Good change is grown, not forced.</p>
   </div>
 </section>
 
