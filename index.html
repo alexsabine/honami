@@ -220,7 +220,9 @@
         "Science communication",
         "Participatory mapping",
         "Applied research",
-        "Active inference"
+        "Active inference",
+        "AI alignment",
+        "Child development"
       ],
       "hasOccupation": [
         {
@@ -342,6 +344,16 @@ a.plate{text-decoration:none}
 .lesson{margin-top:clamp(40px,7vw,76px)}
 .lesson video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#14202a;position:relative}
 .lesson #grainbox{aspect-ratio:16/9}
+.stand{max-width:66ch;margin-top:clamp(44px,7vw,80px);padding-top:22px;border-top:1px solid var(--hair);position:relative}
+.stand::before{content:"";position:absolute;left:0;top:-1px;width:38px;height:1px;background:var(--gold)}
+.stand h3{font-style:italic;margin-bottom:6px}
+.stand p:not(.caps){margin:12px 0 0}
+.talk{position:relative;display:block;aspect-ratio:16/9;background:#14202a;overflow:hidden}
+.talk img{display:block;width:100%;height:100%;object-fit:cover}
+.talk iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.talk .play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(20,32,42,.72);border:1px solid var(--leaf);transition:background .25s}
+.talk .play::after{content:"";position:absolute;left:26px;top:20px;border-left:18px solid #fffdf8;border-top:12px solid transparent;border-bottom:12px solid transparent}
+.talk:hover .play{background:rgba(20,32,42,.9)}
 @media (max-width:760px){.exs{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:430px){.exs{grid-template-columns:1fr}}
 #grainbox{position:relative;aspect-ratio:5/2;overflow:hidden;
@@ -496,8 +508,7 @@ footer .mark{font:italic 400 19px/1.3 var(--fell);letter-spacing:0;color:var(--i
       <h1>Alexander Sabine<img class="h1ball" src="ball-lg.png" alt="" width="96" height="96"></h1>
     </div>
     <div>
-      <p class="lead">I help small, mission-driven organisations adopt technology they can run themselves.</p>
-      <div class="row"><a class="btn gold" href="https://www.temporalgrammar.ai" target="_blank" rel="noopener">See the work</a><a class="btn" href="#enquire">Work with me</a></div>
+      <p class="lead">I am an educator. I design learning, build simulations and websites, and work on AI alignment as a question of how people and machines learn alongside one another.</p>
     </div>
   </div>
 </div>
@@ -575,6 +586,27 @@ footer .mark{font:italic 400 19px/1.3 var(--fell);letter-spacing:0;color:var(--i
         <h3>Equanimity</h3>
         <p style="margin-top:10px">How far to lean between what you carry and what you meet. One hand for all that has been, one hand for whoever comes.</p>
         <p style="margin-top:10px;color:var(--soft);font-size:.92em">Narrated by a synthetic voice, with subtitles.</p>
+      </div>
+    </div>
+
+    <div class="stand rise" id="stand">
+      <p class="caps">Where I stand · AI alignment</p>
+      <h3>Pedagogy before politics</h3>
+      <p>I came to AI alignment through child development. A child grows well when someone holds a space open for them: safe enough to rest in, open enough to explore. I think the same care is needed in how AI is brought into human life.</p>
+      <p>What we know is both created and discovered. Treat it all as discovered and people learn only to comply. Treat it all as created and nobody is listening. Learning lives between the two, and I think that space has to be kept open.</p>
+      <p>No map is the territory, and no single group holds the whole map. Learning happens at the edges, where one way of seeing meets another. So I see alignment as something worked out together, across cultures and over time, with people still able to find the edge of their own maps.</p>
+      <p>I say this as a teacher, not a campaigner. My part is to make hard ideas clear enough to handle, so that more people can take part in the decisions.</p>
+    </div>
+
+    <div class="two lesson" style="margin-top:clamp(28px,4vw,44px)">
+      <figure class="plate rise">
+        <a class="talk" id="talk" href="https://www.youtube.com/watch?v=bjsMPDY0gtk" target="_blank" rel="noopener" aria-label="Play the talk"><img src="talk.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="A slide from the talk: Charles Darwin beside the words Learning happens at the edges."><span class="play" aria-hidden="true"></span></a>
+      </figure>
+      <div class="rise">
+        <p class="caps">A talk · Active Inference Institute · 2026 · 37 minutes</p>
+        <h3>The free energy principle through Winnicott’s potential space</h3>
+        <p style="margin-top:10px">On holding, play and the good-enough mother, and what they suggest about minds, models and alignment.</p>
+        <p style="margin-top:10px;color:var(--soft);font-size:.92em"><a href="https://www.youtube.com/watch?v=bjsMPDY0gtk" target="_blank" rel="noopener">Watch on YouTube</a></p>
       </div>
     </div>
   </div>
@@ -1124,6 +1156,9 @@ footer .mark{font:italic 400 19px/1.3 var(--fell);letter-spacing:0;color:var(--i
   if(link)link.addEventListener('click',function(e){if(moved>6){e.preventDefault();moved=0}});
   orb.addEventListener('dragstart',function(e){e.preventDefault()});
 })();
+</script>
+<script>
+(function(){var a=document.getElementById('talk');if(!a)return;a.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/bjsMPDY0gtk?autoplay=1&rel=0';f.title='The free energy principle through Winnicott’s potential space';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;var d=document.createElement('div');d.className='talk';d.appendChild(f);a.parentNode.replaceChild(d,a);});})();
 </script>
 </body>
 </html>
