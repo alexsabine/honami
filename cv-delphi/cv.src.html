@@ -3,104 +3,66 @@
 <style>
 /*FONTS*/
 @page{size:A4;margin:0}
-*{box-sizing:border-box;margin:0;padding:0}
-:root{--ink:#16201f;--soft:#4a5756;--rule:#cfd8d6;--acc:#0e6b62;--tint:#eef4f2}
-html{font:400 8.1pt/1.4 Inter,system-ui,sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+*{box-sizing:border-box;margin:0;padding:0;border-radius:0}
+:root{--ink:#14202a;--soft:#4d5a61;--hair:#d9cfae;--gold:#b98619;--goldtext:#8f6610;--leaf:#e0ae35;--viridian:#0d7a70;--deep:#0a5651;
+ --fell:'IM Fell English',Georgia,serif;--caps:'IM Fell English SC','IM Fell English',Georgia,serif;--body:'Source Serif 4',Georgia,serif}
+html{font:400 8.25pt/1.4 var(--body);color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body{background:#fff}
-.page{width:210mm;height:297mm;padding:12.5mm 14mm 11mm;position:relative;overflow:hidden;page-break-after:always}
-a{color:inherit;text-decoration:none;border-bottom:.5pt solid var(--acc)}
-h1{font:500 30pt/1 'Cormorant Garamond',serif;letter-spacing:-.01em}
-.tag{font:italic 400 13.2pt/1.22 'Cormorant Garamond',serif;color:var(--acc);margin-top:2.2mm;max-width:104mm}
-header{display:grid;grid-template-columns:25mm 1fr auto;gap:5.5mm;align-items:center;padding-bottom:4.6mm;border-bottom:1.1pt solid var(--ink)}
-header img{width:25mm;height:25mm;display:block;object-fit:cover}
-.contact{font:400 6.5pt/1.72 'JetBrains Mono',monospace;letter-spacing:.07em;text-transform:uppercase;text-align:right;color:var(--soft)}
-.contact a{border:0}.contact b{color:var(--ink);font-weight:500}
-section{display:grid;grid-template-columns:27mm 1fr;gap:0 5mm;padding:3mm 0 0}
-section>h2{font:500 6.4pt/1.5 'JetBrains Mono',monospace;letter-spacing:.15em;text-transform:uppercase;color:var(--acc);padding-top:.7mm;border-top:.6pt solid var(--acc)}
-section>div{border-top:.6pt solid var(--rule);padding-top:.5mm}
-p{margin:0 0 1.5mm}
-.lead{font:400 11pt/1.3 'Cormorant Garamond',serif}
-h3{font:600 11.4pt/1.2 'Cormorant Garamond',serif;margin-top:1.6mm}
-h3 i{font-weight:500}
-.meta{font:400 6.2pt/1.5 'JetBrains Mono',monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--soft);margin:.3mm 0 .9mm}
-ul{list-style:none}li{position:relative;padding-left:3.3mm;margin-bottom:.75mm}
-li:before{content:"";position:absolute;left:0;top:1.5mm;width:1.5mm;height:1.5mm;border:.6pt solid var(--acc)}
-.fit{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:.6pt solid var(--rule);margin-top:1.2mm}
-.fit div{padding:2.6mm 3mm 2.2mm;border-left:.6pt solid var(--rule);background:var(--tint)}.fit div:first-child{border-left:0}
-.fit b{display:block;font:500 6.2pt/1.4 'JetBrains Mono',monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--acc);margin-bottom:1mm}
-.work{display:grid;grid-template-columns:1fr 1fr;gap:0 6mm}
-.work h3{margin-top:1.6mm}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:0 6mm}
-.pubs li{margin-bottom:1mm}
-.q{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
-.q p{font:italic 400 10.4pt/1.3 'Cormorant Garamond',serif;margin-bottom:.8mm}
-.q span{font:400 6.2pt/1.5 'JetBrains Mono',monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--soft);display:block}
-.foot{position:absolute;left:14mm;right:14mm;bottom:6mm;display:flex;justify-content:space-between;font:400 5.8pt/1 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
-@media screen{body{background:#dfe5e3}.page{margin:8mm auto;background:#fff;box-shadow:0 10px 40px -20px rgba(0,0,0,.4)}}
+.page{width:210mm;height:297mm;padding:13mm 15mm 12mm;position:relative;overflow:hidden;page-break-after:always;background:#fff}
+a{color:var(--deep);text-decoration:underline;text-decoration-color:var(--leaf);text-decoration-thickness:.6pt;text-underline-offset:1.6pt}
+header{display:grid;grid-template-columns:auto 1fr auto;gap:6.5mm;align-items:center;padding-bottom:5mm}
+.plate{padding:1.2mm;border:.7pt solid var(--gold);outline:.4pt solid var(--hair);outline-offset:1mm;margin:1mm}
+.plate img{width:25mm;height:25mm;display:block;object-fit:cover}
+h1{font:400 29pt/1 var(--fell);letter-spacing:-.005em;white-space:nowrap}
+.tag{font:italic 400 13pt/1.25 var(--fell);color:var(--viridian);margin-top:2.4mm;max-width:98mm}
+.contact{font:400 7.6pt/1.62 var(--caps);letter-spacing:.07em;text-align:right;color:var(--soft)}
+.contact a{color:inherit;text-decoration:none}.contact b{font-weight:400;color:var(--goldtext);display:block;margin-bottom:.6mm}
+.band{height:2.2mm;border-top:1.1pt solid var(--ink);border-bottom:.4pt solid var(--gold)}
+section{padding-top:3.4mm}
+h2{display:flex;align-items:baseline;gap:3.5mm;font:400 9.4pt/1.2 var(--caps);letter-spacing:.13em;color:var(--goldtext);margin-bottom:1.4mm}
+h2:after{content:"";flex:1;border-top:.5pt solid var(--hair);transform:translateY(-1.1mm)}
+h2 em{font:italic 400 9.6pt/1 var(--fell);letter-spacing:0;color:var(--viridian)}
+p{margin:0 0 1.4mm}
+.lead{font:400 11.8pt/1.34 var(--fell)}
+h3{font:400 12pt/1.2 var(--fell);margin-top:2mm}
+h3 i{color:var(--viridian)}
+.meta{font:400 7.2pt/1.45 var(--caps);letter-spacing:.08em;color:var(--soft);margin:.2mm 0 .8mm}
+.meta a{color:inherit}
+ul{list-style:none}li{position:relative;padding-left:3.6mm;margin-bottom:.7mm}
+li:before{content:"";position:absolute;left:.3mm;top:1.75mm;width:1.15mm;height:1.15mm;background:var(--leaf);transform:rotate(45deg)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 7mm}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:0 6mm;margin-top:1mm}
+.three div{border-top:.5pt solid var(--gold);padding-top:1.4mm}
+.three b{display:block;font:400 7.6pt/1.3 var(--caps);letter-spacing:.11em;color:var(--goldtext);margin-bottom:.6mm}
+b{font-weight:600}
+.pubs li{margin-bottom:.9mm}
+.q{display:grid;grid-template-columns:1fr 1fr;gap:7mm}
+.q p{font:italic 400 10.6pt/1.32 var(--fell);margin-bottom:.8mm}
+.q span{font:400 7.2pt/1.45 var(--caps);letter-spacing:.07em;color:var(--soft);display:block}
+.foot{position:absolute;left:15mm;right:15mm;bottom:6.5mm;display:flex;justify-content:space-between;font:400 6.8pt/1 var(--caps);letter-spacing:.12em;color:var(--soft);border-top:.4pt solid var(--hair);padding-top:1.8mm}
+@media screen{body{background:#ece6d4}.page{margin:8mm auto;box-shadow:0 10px 40px -20px rgba(0,0,0,.4)}}
 </style></head><body>
 
 <div class="page">
 <header>
-  <img src="PORTRAIT" alt="Alexander Sabine">
-  <div><h1>Alexander Sabine</h1><p class="tag">Educator and designer of science you can handle: simulations, animation and learning materials for every age</p></div>
-  <div class="contact"><b>Application: Design Lead · Project Delphi</b><br>Ventnor, Isle of Wight, UK · works remotely<br><a href="mailto:alexsabine22@gmail.com">alexsabine22@gmail.com</a><br><a href="mailto:alexander@activeinference.institute">alexander@activeinference.institute</a><br>Portfolio <a href="https://www.honami.co.uk">honami.co.uk</a> · <a href="https://www.temporalgrammar.ai">temporalgrammar.ai</a><br>ORCID <a href="https://orcid.org/0000-0001-8462-2656">0000-0001-8462-2656</a></div>
+  <div class="plate"><img src="PORTRAIT" alt="Alexander Sabine"></div>
+  <div><h1>Alexander Sabine</h1><p class="tag">Educator and designer of science you can handle, for every age</p></div>
+  <div class="contact"><b>Application for Design Lead · Project Delphi</b>Ventnor, Isle of Wight, UK · works remotely<br><a href="mailto:alexsabine22@gmail.com">alexsabine22@gmail.com</a><br><a href="mailto:alexander@activeinference.institute">alexander@activeinference.institute</a><br><a href="https://www.honami.co.uk">honami.co.uk</a> · <a href="https://www.temporalgrammar.ai">temporalgrammar.ai</a><br>ORCID <a href="https://orcid.org/0000-0001-8462-2656">0000-0001-8462-2656</a></div>
 </header>
+<div class="band"></div>
 
-<section><h2>Profile</h2><div>
+<section><h2>Profile</h2>
   <p class="lead">I take ideas from the scientific frontier and turn them into things people can see, play with and discuss, without losing the detail that makes them true. Twenty-five years of teaching, from early childhood creative play and outdoor learning to teacher training and postgraduate courses, taught me how to pitch one idea for a five-year-old, a student and a specialist.</p>
-  <p>My approach is creative and playful: I see the exploration of reality through the sciences as shared creative discovery, and I want it to be easy to enter and open to everyone. I design and code my simulations myself, in several media, and compile them with Claude (currently Fable 5.2). As a trained Forest School leader I also value direct experience and the difference between knowledge as learned and knowledge as lived: a model is a map, and the walk is still the learner's to take. My current interest is in the learning that happens at boundaries, and in the translation between different kinds of intelligence that sustains shared understanding. After a long career in UK higher education and early childhood I bring professional standards in pedagogy, and a strong wish to learn from the people I work beside.</p>
-  <div class="fit">
-    <div><b>Education</b>Curricula built and taught for ages 2 to adult. Fellow of the Higher Education Academy, Early Years Teacher Status, Forest School leader, PGCE course developer.</div>
-    <div><b>Design and motion</b>Code-driven animation and illustration: HTML canvas, SVG, WebGL and GLSL shaders, sound, narrated film. Whole sites and visual systems designed, built and handed over.</div>
-    <div><b>Scientific accuracy</b>Every figure sourced to the paper. Measured results, simplified models and open hypotheses are labelled as different things on screen. Published researcher.</div>
-  </div>
-</div></section>
+  <p>My approach is creative and playful. I see the exploration of reality through the sciences as shared creative discovery, and I want it to be easy to enter and open to everyone. I design and code my simulations myself, in HTML canvas, SVG and WebGL shaders, with sound and narrated film, and compile them with Claude (currently Fable 5.2). As a trained Forest School leader I also value direct experience, and the difference between knowledge as learned and knowledge as lived. My current interest is in the learning that happens at boundaries, and in the translation between different kinds of intelligence that sustains shared understanding. After a long career in UK higher education and early childhood I bring professional standards in pedagogy, and a strong wish to learn from the people I work beside.</p>
+</section>
 
-<section><h2>Selected work<br>science made visible</h2><div class="work">
-  <div>
-    <h3>Bioelectricity in Motion</h3>
-    <p class="meta">2026 · Preview made for Bioelectricity Nexus · <a href="https://www.honami.co.uk/bioelectricity-in-motion/">honami.co.uk/bioelectricity-in-motion</a></p>
-    <ul>
-      <li>Two interactive simulations: the electric field at a skin wound, and limb regeneration in the newt, with a real-time 3D limb you can zoom into and cut away, and a clear day-by-day timeline.</li>
-      <li>One page spiralled for all ages: two games for age five and up (eleven levels, each built on a published finding), six predict, test and explain puzzles, short quizzes, then the mathematics.</li>
-      <li>Sources cited beside each claim; what is measured and what is modelled are marked. A single file that adapts its rendering to phones and older laptops.</li>
-    </ul>
-    <h3>Active Inference Institute</h3>
-    <p class="meta">2026 · <a href="https://activeinference.org/pages/simulations.html">activeinference.org</a></p>
-    <ul>
-      <li>Designed and built the Institute's public website and its visual system, and a library of fifteen interactive teaching simulations that let people learn active inference through play.</li>
-    </ul>
-    <h3>Albion Rose</h3>
-    <p class="meta">Founding member · 2026, opening 2027 · <a href="https://albionrose.ai">albionrose.ai</a></p>
-    <ul><li>An international platform of working simulations of frontier science for schools, universities and public organisations, each checked by people who know the field before it opens.</li></ul>
-  </div>
-  <div>
-    <h3>Temporal Grammar</h3>
-    <p class="meta">2025 – present · <a href="https://www.temporalgrammar.ai">temporalgrammar.ai</a></p>
-    <ul>
-      <li>A walk-through museum of art and science, films, and a workshop of simulations made to be handled.</li>
-      <li><a href="https://www.temporalgrammar.ai/leaf.html"><i>A Leaf in the Sun</i></a>: photosynthesis you can steer, counted photon by photon. <a href="https://www.temporalgrammar.ai/half-a-square-metre.html"><i>Half a Square Metre</i></a>: a photograph of moss, rock and water, opened down to a single cell.</li>
-      <li><a href="https://www.temporalgrammar.ai/museum/wool-cell.html"><i>The Knitted Cell</i></a>: the smallest living cell, crocheted row by row, after David Goodsell's painting. <a href="https://www.temporalgrammar.ai/murmuration.html"><i>The Murmuration</i></a>: each starling watches seven neighbours and nobody leads.</li>
-      <li><a href="https://www.temporalgrammar.ai/museum/potters-wheel.html"><i>At the Potter's Wheel</i></a>: a ten-minute film for teachers. <a href="https://golgonooza.ai"><i>Golgonooza</i></a>: a short film setting William Blake's city of art beside self-improving machines.</li>
-    </ul>
-    <h3>Education materials and community design</h3>
-    <ul>
-      <li><i>Creative, contextual, and child-centred</i> (2025): a published resource book for early childhood environmental education, from a British Council partnership with the University of Surabaya and primary schools in the UK and Indonesia.</li>
-      <li>Happy Mappy and Crescent Compass: participatory community maps designed with the people who use them, from my doctoral research.</li>
-      <li>Sites and identities for Space Zero and The Somewhen Survival Society (Arts Council England funded), each with a plain-language guide so staff can run it themselves.</li>
-    </ul>
-  </div>
-</div></section>
-<div class="foot"><span>Alexander Sabine · Curriculum vitae</span><span>1 / 2</span></div>
-</div>
-
-<div class="page">
-<section style="padding-top:0"><h2>Experience</h2><div>
+<section><h2>Experience</h2>
   <h3>Member, Board of Directors <i>· Active Inference Institute</i></h3>
   <p class="meta">2026 – present · Voluntary · 501(c)(3) open-science not-for-profit</p>
   <ul>
-    <li>Share research on active inference and agentic AI with general, technical and contemplative audiences; develop partnerships and funding bids.</li>
-    <li>Organising committee and speaker, <i>Thriving in the Extremes</i>, a satellite session of the Conference on Complex Systems (CCS 2026, Binghamton, NY). Presented a peer-reviewed paper at AGI 2026.</li>
+    <li>Designed and built the Institute's public-facing .org website and its library of interactive teaching simulations, which let people learn active inference through play.</li>
+    <li>Member of the Artificial Intelligence, Education and Field-Level Ontology groups. Co-author of the Institute's position paper on working groups and technology roadmapping.</li>
+    <li>Organising committee and speaker, <i>Thriving in the Extremes</i>, a satellite session of the Conference on Complex Systems (CCS 2026). Presented a peer-reviewed paper at AGI 2026.</li>
   </ul>
   <h3>Founder and Consultant <i>· Honami</i></h3>
   <p class="meta">2026 – present · UK sole trader · <a href="https://www.honami.co.uk">honami.co.uk</a></p>
@@ -118,22 +80,27 @@ li:before{content:"";position:absolute;left:0;top:1.5mm;width:1.5mm;height:1.5mm
   <p class="meta">2017 – 2025</p>
   <ul>
     <li>Taught human developmental psychology from undergraduate to postgraduate level and led the undergraduate Early Childhood Studies course.</li>
-    <li>Developed a PGCE in Further Education for service leavers moving into teaching (Education and Training Foundation).</li>
+    <li>Developed a PGCE in Further Education for service leavers moving into teaching, an Education and Training Foundation project.</li>
     <li>Taught academic staff on the Advance HE programme, covering creative education and frontier AI. More than ten public lectures, including for the Alan Turing Institute. Principal Investigator on £30k of British Council funding.</li>
   </ul>
-  <h3>Early childhood, outdoor learning and sector leadership</h3>
+  <h3>Early childhood, special education and sector leadership</h3>
   <ul>
-    <li>Founder and Director of an early years nursery, a family setting operating since 2001. Forest School Programme Leader (Level 3).</li>
+    <li>Five years teaching in special educational needs and disabilities (SEND) in the UK.</li>
+    <li>Founder and Director of an early years nursery, a family setting operating since 2001. Forest School Programme Leader.</li>
     <li>Co-Chair, Early Childhood Studies Degrees Network, the UK national network of around 70 universities. Trustee, StoneCrabs Theatre, since 2023. School governor leading on safeguarding.</li>
   </ul>
-</div></section>
+</section>
 
-<section><h2>Education</h2><div class="two">
+<div class="foot"><span>Alexander Sabine · Curriculum vitae</span><span>1 / 2</span></div>
+</div>
+
+<div class="page">
+<section style="padding-top:0"><h2>Qualifications</h2><div class="cols">
   <ul>
-    <li><b>Doctor of Education (EdD)</b>, University of Portsmouth. Viva passed 2026; final corrections in progress. Thesis on participatory mapping: <i>Re-Rendering the Invisible</i>.</li>
+    <li><b>Doctor of Education (EdD)</b>, University of Portsmouth. Viva passed 2026, final corrections in progress. Thesis on participatory mapping, <i>Re-Rendering the Invisible</i>.</li>
     <li><b>MA Professional Teaching and Learning</b>, University of Chichester (First Class)</li>
     <li><b>BA (Hons) English Literature</b>, University of Southampton (First Class)</li>
-    <li><b>BSc (Hons) Psychology</b>, Open University (2:1)</li>
+    <li><b>BSc (Hons) Psychology</b>, Open University (2.1)</li>
   </ul>
   <ul>
     <li>Fellow of the Higher Education Academy (FHEA)</li>
@@ -143,18 +110,54 @@ li:before{content:"";position:absolute;left:0;top:1.5mm;width:1.5mm;height:1.5mm
     <li>Diploma in Integrative Sandplay · ILM Level 5 Leadership and Management</li>
   </ul>
 </div></section>
+<section><h2>Selected work <em>science made visible</em></h2>
+  <div class="cols" style="margin-top:1.5mm">
+  <div>
+    <h3>Bioelectricity in Motion</h3>
+    <p class="meta">2026 · Preview made for Bioelectricity Nexus · <a href="https://www.honami.co.uk/bioelectricity-in-motion/">honami.co.uk/bioelectricity-in-motion</a></p>
+    <ul>
+      <li>Two interactive simulations, the electric field at a skin wound and limb regeneration in the newt, with a real-time 3D limb you can zoom into and cut away, and a day-by-day timeline.</li>
+      <li>One page spiralled for all ages. Two games for age five and up (eleven levels, each built on a published finding), six predict, test and explain puzzles, short quizzes, then the mathematics.</li>
+      <li>Sources cited beside each claim, with what is measured and what is modelled marked. A single file that adapts its rendering to phones and older laptops.</li>
+    </ul>
+    <h3>Temporal Grammar</h3>
+    <p class="meta">2025 – present · <a href="https://www.temporalgrammar.ai">temporalgrammar.ai</a></p>
+    <ul><li>My own showcase. A walk-through museum of art and science, short films and simulations made to be handled, among them <a href="https://www.temporalgrammar.ai/leaf.html"><i>A Leaf in the Sun</i></a>, <a href="https://www.temporalgrammar.ai/half-a-square-metre.html"><i>Half a Square Metre</i></a> and <a href="https://www.temporalgrammar.ai/museum/wool-cell.html"><i>The Knitted Cell</i></a>.</li></ul>
+    <h3>Albion Rose</h3>
+    <p class="meta">Founding member · 2026, opening 2027 · <a href="https://albionrose.ai">albionrose.ai</a></p>
+    <ul><li>An international platform of working simulations of frontier science for schools, universities and public organisations, each checked by people who know the field before it opens.</li></ul>
+  </div>
+  <div>
+    <h3>Active Inference Institute simulations</h3>
+    <p class="meta">2026 · <a href="https://activeinference.org/pages/simulations.html">activeinference.org/pages/simulations.html</a></p>
+    <ul>
+      <li><a href="https://activeinference.org/simulations/isomura_lab/index.html"><i>Takuya Isomura's Research</i></a>. A walk-through museum of one scientist's published work, from zebrafish learning in virtual reality to neurons in a dish. You take the fish's place in the task yourself.</li>
+      <li><a href="https://activeinference.org/simulations/ant_colony_v2.html"><i>A trail is a belief written in the ground</i></a>. Ants that sense only three cells ahead find food, commit to a path and let it go when the food runs out. Its companion, <a href="https://activeinference.org/simulations/harvester_ants.html"><i>When to go out</i></a>, follows a harvester colony deciding how many foragers to send.</li>
+      <li><a href="https://activeinference.org/simulations/Ink.html"><i>Ink in Water</i></a>. A drop of ink disperses, and a living thing holds its form. The free energy principle as play.</li>
+      <li><a href="https://activeinference.org/simulations/arcade.html"><i>The Arcade</i></a>. Three small games on belief, prediction and planning.</li>
+    </ul>
+    <h3>Education materials and community design</h3>
+    <ul>
+      <li><i>Creative, contextual, and child-centred</i> (2025), a published resource book for early childhood environmental education, from a British Council partnership with the University of Surabaya and primary schools in the UK and Indonesia.</li>
+      <li>Happy Mappy and Crescent Compass, participatory community maps designed with the people who use them, from my doctoral research.</li>
+      <li>Sites and identities for Space Zero and The Somewhen Survival Society (Arts Council England funded), each with a plain-language guide so staff can run it themselves.</li>
+    </ul>
+  </div>
+  </div>
+</section>
 
-<section><h2>Selected publications and talks</h2><div><ul class="pubs">
-  <li>Sabine, A. (2026). Phase-gating across precision channels: Topological constraints on multi-channel belief update dynamics. In <i>Artificial General Intelligence (AGI 2026)</i>. Springer.</li>
-  <li>Sabine, A. (2026). Thinking in Extremes. Coherence, Rupture, Regeneration: Conditions for Flourishing. <i>Thriving in the Extremes</i>, Conference on Complex Systems (CCS 2026).</li>
+<section><h2>Selected publications and talks</h2><ul class="pubs">
+  <li>Sabine, A. (2026). Phase-gating across precision channels. Topological constraints on multi-channel belief update dynamics. In <i>Artificial General Intelligence (AGI 2026)</i>. Springer.</li>
+  <li>Ober, Maren, Friston, Hurtado, Pashea, Friedman, Sabine &amp; Safron (2026). <a href="https://doi.org/10.5281/zenodo.23066904"><i>Coordinating the Field. The Case for Ecosystem-Level Technology Roadmapping and Community Working Groups in Active Inference</i></a>. Active Inference Institute position paper, for the 6th Applied Active Inference Symposium.</li>
+  <li>Sabine, A. (2026). Thinking in Extremes. Coherence, Rupture, Regeneration, Conditions for Flourishing. <i>Thriving in the Extremes</i>, Conference on Complex Systems (CCS 2026).</li>
   <li>Salvi, F., Wijaya-Mulya, T., Sabine, A., &amp; Tjahjono, E. (2025). 'The sun was so thirsty it drank all the water!' Co-constructing pedagogies for environmental education in UK primary schools. <i>Children's Geographies</i>, 1–16.</li>
-  <li>Sabine, A., &amp; Langston, T. (2024). Aesthetic harmonies: Nature, technology and holistic learning. In <i>Outdoor learning in higher education</i>. Routledge.</li>
-  <li>Talk: <a href="https://www.youtube.com/watch?v=bjsMPDY0gtk"><i>Temporality, the FEP and Winnicott's Potential Space</i></a>. Active Inference Institute, 2026, 37 minutes.</li>
-</ul></div></section>
+  <li>Sabine, A., &amp; Langston, T. (2024). Aesthetic harmonies. Nature, technology and holistic learning. In <i>Outdoor learning in higher education</i>. Routledge.</li>
+  <li>Talk. <a href="https://www.youtube.com/watch?v=bjsMPDY0gtk"><i>Temporality, the FEP and Winnicott's Potential Space</i></a>. Active Inference Institute, 2026, 37 minutes.</li>
+</ul></section>
 
-<section><h2>What collaborators say</h2><div class="q" style="padding-top:2mm">
+<section><h2>What collaborators say</h2><div class="q" style="padding-top:.6mm">
   <div><p>“Alexander has an uncanny gift for synthesising genuinely complex ideas into lived meaning, turning difficult science into something people can feel, and play with, and carry home.”</p><span>Daniel Friedman, Active Inference Institute</span></div>
-  <div><p>“Alexander seemed to absorb the whole feeling of what we were making, the atmosphere, the folklore and then handed it back to us as something real.”</p><span>Peter Higgin, Director and Producer, Somewhen Productions; former Director, Punchdrunk Enrichment</span></div>
+  <div><p>“Alexander seemed to absorb the whole feeling of what we were making, the atmosphere, the folklore and then handed it back to us as something real.”</p><span>Peter Higgin, Director and Producer, Somewhen Productions, former Director, Punchdrunk Enrichment</span></div>
 </div></section>
 <div class="foot"><span>Alexander Sabine · Referees available on request</span><span>2 / 2</span></div>
 </div>
