@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Bioelectricity in Motion — Bioelectricity Nexus (draft)</title>
+<title>Bioelectricity in Motion — play edition (draft)</title>
 <meta name="robots" content="noindex,nofollow">
-<meta name="description" content="Two measured simulations of the electricity of healing: the current of injury in wounded skin, and the current that leaves an amputated limb. Each is tied to short clips from the scientists who measured it.">
+<meta name="description" content="The electricity of healing, four ways: two tap-games for young children, two measured simulations, six predict-then-test puzzles and the mathematics behind them.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -193,6 +193,60 @@ table.t tr:last-child td{border-bottom:0}
 .refs{margin-top:14px;padding-left:20px;font-size:14px;line-height:1.55;color:var(--soft);max-width:92ch} .refs li{margin-bottom:6px}
 footer{margin-top:70px;border-top:1px solid var(--line);padding:26px 0 50px;font-size:13.5px;color:var(--soft)}
 section[id],div[id]{scroll-margin-top:76px}
+
+/* play layer */
+.stars{font:600 12px/1 var(--mono);letter-spacing:.04em;padding:7px 10px;background:color-mix(in srgb,var(--amber) 16%,transparent);color:var(--amber);border:1px solid color-mix(in srgb,var(--amber) 40%,transparent);white-space:nowrap}
+.rail{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin:22px 0 0;counter-reset:r}
+.rail a{display:block;padding:12px 14px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font:600 15px/1.2 var(--display);height:100%}
+.rail a:hover{border-color:var(--primary);color:var(--primary)}
+.rail a::before{counter-increment:r;content:counter(r);display:block;font:700 22px/1 var(--display);color:var(--primary);margin-bottom:6px}
+.rail small{display:block;font:500 10.5px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-top:5px}
+.turn{font:500 11.5px/1.3 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin:40px 0 8px}
+.turn b{color:var(--primary);font-weight:700;margin-right:8px}
+.play{margin-top:10px;background:var(--stage);border:1px solid #14233a;color:var(--stage-ink);box-shadow:0 30px 60px -30px rgba(7,16,31,.55)}
+.play-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;padding:16px 18px 12px}
+.play-head h3{font:700 clamp(22px,2.6vw,30px)/1.1 var(--display);color:#fff;letter-spacing:-.02em;margin:0}
+.play-head .age{font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--glow);border:1px solid rgba(94,234,212,.4);padding:6px 9px}
+.play canvas{display:block;width:100%;aspect-ratio:16/9;touch-action:manipulation;cursor:pointer;background:#07101f;-webkit-tap-highlight-color:transparent;user-select:none}
+.play-say{padding:14px 18px;font:600 clamp(17px,2.1vw,22px)/1.3 var(--display);color:#fff;border-top:1px solid var(--stage-line);min-height:3.2em}
+.play-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 16px;border-top:1px solid var(--stage-line);background:var(--stage-2)}
+.play-bar .lvl{min-width:86px;gap:8px} .play-bar .lvl span{color:var(--gold);letter-spacing:1px;font-size:12px}
+.play .btn{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:var(--stage-ink);min-height:40px;font-size:13px;padding:0 13px}
+.play .btn:hover{border-color:var(--glow);color:var(--glow)}
+.play .btn[aria-pressed="true"]{background:rgba(94,234,212,.16);border-color:var(--glow);color:var(--glow)}
+.play details{border-top:1px solid var(--stage-line);padding:0 18px}
+.play summary{cursor:pointer;min-height:46px;display:flex;align-items:center;font:500 11px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--stage-soft)}
+.play details p{font:400 14.5px/1.55 var(--sans);color:var(--stage-soft);max-width:75ch;padding-bottom:12px}
+.play details b{color:var(--stage-ink)}
+.coach{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:12px 16px;background:#0d3b38;border-bottom:1px solid rgba(94,234,212,.35);font:600 15px/1.4 var(--display);color:#eafffb}
+.coach[hidden]{display:none} .coach span{flex:1;min-width:16ch}
+.pzs{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.pz{background:var(--card);border:1px solid var(--line);padding:18px 18px 16px;display:flex;flex-direction:column;gap:10px;position:relative}
+.pz.won{border-color:var(--amber)} .pz.won::after{content:"★";position:absolute;right:14px;top:10px;font-size:22px;color:var(--amber)}
+.pz .n{font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.pz h3{font:700 19px/1.25 var(--display);color:var(--ink);letter-spacing:-.01em;margin:0;padding-right:22px}
+.pz-opts{display:grid;gap:6px}
+.pz .btn{justify-content:flex-start;text-align:left;min-height:44px;height:auto;padding:9px 12px;line-height:1.3;font-weight:500}
+.pz .btn[aria-pressed="true"]{border-color:var(--primary);background:color-mix(in srgb,var(--primary) 12%,var(--card));color:var(--ink)}
+.pz .pz-ord i{display:inline-grid;place-items:center;width:22px;height:22px;flex:none;border:1px solid var(--line);font:700 12px/1 var(--mono);font-style:normal;color:var(--primary)}
+.pz .pz-test{justify-content:center;font-weight:600}
+.pz .btn[hidden],.coach .btn[hidden]{display:none}
+.pz .pz-clear{justify-content:center;min-height:34px;font-size:12.5px;color:var(--soft)}
+.pz-num{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center} .pz-num output{font:700 26px/1 var(--display);color:var(--primary);min-width:2.2em;text-align:right}
+.pz-num input{width:100%;accent-color:var(--primary)}
+.pz-why{font:400 14.5px/1.5 var(--sans);color:var(--text)} .pz-why:empty{display:none} .pz-why b{color:var(--ink)}
+.quiz{margin-top:18px;background:var(--card);border:1px solid var(--line);padding:18px 20px 20px}
+.quiz .n{font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.quiz h3{font:700 clamp(20px,2.4vw,26px)/1.2 var(--display);color:var(--ink);letter-spacing:-.01em;margin:8px 0 14px}
+.quiz .qa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.quiz .qa .btn{min-height:64px;height:auto;padding:12px 14px;font-size:16.5px;line-height:1.25;white-space:normal;text-align:center}
+.quiz .qa .btn.yes{background:#0f9a86;border-color:#0f9a86;color:#fff}
+.quiz .qa .btn.no{opacity:.45;text-decoration:line-through}
+.quiz .qf{min-height:3em;margin-top:12px;font:400 16px/1.5 var(--sans);color:var(--text)} .quiz .qf b{color:var(--ink)}
+.quiz .qn{display:flex;gap:10px;align-items:center;margin-top:6px} .quiz .qn span{font:500 12px/1 var(--mono);color:var(--faint)}
+.quiz .btn[hidden]{display:none}
+@media(max-width:700px){.quiz .qa{grid-template-columns:1fr}}
+@media(max-width:980px){.pzs{grid-template-columns:1fr}.rail{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -202,7 +256,7 @@ section[id],div[id]{scroll-margin-top:76px}
     <svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" fill="#07101f"/><g fill="none" stroke="#34d399" stroke-width="1.7" stroke-linecap="round"><path d="M7 9h5v5H7zM18 9h5v5h-5zM7 18h5v4H7zM18 18h5v4h-5z"/><path d="M12 11.5h6M12 20h6M9.5 14v4M20.5 14v4" stroke="#5eead4"/></g></svg>
     <span>Bioelectricity<small>NEXUS</small></span></a>
   <nav aria-label="On this page"><a href="#wound">1 · Wound</a><a href="#limb">2 · Limb</a><a href="#three">Three voltages</a><a href="#maths">Mathematics</a><a href="#about">Sources</a></nav>
-  <span class="draft">Draft · clip timings from captions</span>
+  <span class="stars" id="stars" title="Stars you have earned. They are saved in this browser only.">★ 0 / 41</span>
 </div></header>
 
 <main>
@@ -210,9 +264,9 @@ section[id],div[id]{scroll-margin-top:76px}
   <section class="hero"><div class="hero-in">
     <span class="pill">⚡ Bioelectricity in Motion · 2027 edition</span>
     <h1>The electricity of <em>healing</em>, measured</h1>
-    <p>Cut the skin and a current starts to flow. Amputate a newt’s limb and a stronger one pours out of the stump for a week. These two simulations run on the numbers that were measured in the laboratory, and each is paired with short clips of the scientists who measured them.</p>
-    <div class="cta"><a class="btn primary" href="#wound">Make the first cut</a><a class="btn ghost" href="#limb">Go to the limb</a></div>
-    <div class="facts"><span><b>2</b> live models</span><span><b>6</b> short clips</span><span><b>6</b> equations</span><span><b>24</b> sources, 1843 – 2026</span></div>
+    <p>Cut the skin and a current starts to flow. Amputate a newt’s limb and a stronger one pours out of the stump for a week. This page takes each idea round four times, a little deeper each time: play it, run the experiment, predict what happens, then read the mathematics. Start wherever suits you.</p>
+    <div class="cta"><a class="btn primary" href="#g-wound">Start playing</a><a class="btn ghost" href="#wound-bench">Go to the experiments</a></div>
+    <div class="facts"><span><b>2</b> games, age 5 and up</span><span><b>2</b> live models</span><span><b>2</b> quick quizzes</span><span><b>6</b> puzzles</span><span><b>6</b> equations</span><span><b>24</b> sources</span></div>
   </div></section>
 
   <!-- ───────────── PART 1 ───────────── -->
@@ -221,7 +275,24 @@ section[id],div[id]{scroll-margin-top:76px}
     <div class="part"><span class="n" aria-hidden="true">1</span><h2>The current of injury</h2></div>
     <div class="prose"><p>Intact skin is a battery. Its cells pump sodium inwards, so the inside sits tens of millivolts positive to the surface. A cut gives the charge a way out. Current flows towards the wound underneath the skin, out through the wound, and back across the surface. Press <b>Make the cut</b> and watch it start, then watch it fade as new skin closes the gap.</p></div>
 
-    <div class="bench" aria-label="Wound simulation">
+
+    <ol class="rail" aria-label="Four ways in, each a little deeper">
+      <li><a href="#g-wound">Play<small>age 5 and up</small></a></li>
+      <li><a href="#wound-bench">Experiment<small>age 9 and up</small></a></li>
+      <li><a href="#pz-wound">Predict<small>age 12 and up</small></a></li>
+      <li><a href="#maths">Explain<small>the mathematics</small></a></li>
+    </ol>
+    <p class="turn"><b>1</b>Play</p>
+    <div class="play" id="g-wound">
+      <div class="play-head"><h3>Close the gap</h3><span class="age">Age 5 and up</span></div>
+      <canvas width="1600" height="900" role="img" aria-label="A game. A row of skin cells with a cut in the middle. Tap the sleepy cells beside the cut to wake them. Awake cells drive a current that pulls new cells across the gap."></canvas>
+      <p class="play-say" aria-live="polite"></p>
+      <div class="play-bar"><button class="btn lvl" data-g="w" data-l="0" aria-pressed="false" aria-label="Level 1">Level 1 <span>☆☆☆</span></button><button class="btn lvl" data-g="w" data-l="1" aria-pressed="false" aria-label="Level 2">Level 2 <span>☆☆☆</span></button><button class="btn lvl" data-g="w" data-l="2" aria-pressed="false" aria-label="Level 3">Level 3 <span>☆☆☆</span></button><button class="btn lvl" data-g="w" data-l="3" aria-pressed="false" aria-label="Level 4">Level 4 <span>☆☆☆</span></button><button class="btn lvl" data-g="w" data-l="4" aria-pressed="false" aria-label="Level 5">Level 5 <span>☆☆☆</span></button><button class="btn lvl" data-g="w" data-l="5" aria-pressed="false" aria-label="Level 6">Level 6 <span>☆☆☆</span></button><span class="sp"></span><button class="btn mute" aria-pressed="true">Sound on</button></div>
+      <details><summary>For grown-ups: what is true here</summary><p><b>True:</b> skin cells pump sodium inwards, which charges the skin like a battery. A cut lets current leak out through the gap, and the field this makes helps steer cells into it. When the gap closes the current stops. Older skin, and skin whose sodium channels are blocked by the drug amiloride, drive a weaker current. In laboratory wounds, an applied field pointing the wrong way made the wound open instead of close (level 5), and a wound that dries out stops carrying its current (level 6). <b>Simplified:</b> real cells pump without being tapped, the field is one of several signals that guide them, and healing takes days.</p></details>
+    </div>
+    <p class="turn"><b>2</b>Experiment</p>
+    <div class="bench" id="wound-bench" aria-label="Wound simulation">
+      <div class="coach" id="coach-wound" hidden aria-live="polite"><span></span><button class="btn" hidden>Back to the puzzle</button></div>
       <div class="stage"><canvas id="cv1" width="1920" height="960" role="img" aria-label="A section through skin, drawn as a fluorescence micrograph, with a wound in the middle and electric current looping through it."></canvas>
         <span class="tag">Rendered micrograph · section through skin · scale bar 200 µm</span>
         <p class="say" id="say1" aria-live="polite"></p></div>
@@ -259,66 +330,14 @@ section[id],div[id]{scroll-margin-top:76px}
       </div>
     </div>
 
-    <p class="kicker" style="margin-top:44px" id="watch1">Watch, then do</p>
-    <h2>Three short clips, three things to try</h2>
-    <div class="prose"><p>In 2024 Michael Levin and Aastha Jain Simes recorded a set of interviews with the people who built this field. These are short passages from them. Watch one, then press its button and look for the same thing on the stage above.</p></div>
-    <ul class="layers" aria-label="How each clip is laid out">
-      <li><b>The idea</b>A few plain sentences. Enough on its own.</li>
-      <li><b>Listen for, then try</b>One line from the clip, and one thing to do on the stage.</li>
-      <li><b>In the model</b>Which equation carries the idea, and where the evidence stops.</li>
-    </ul>
-    <ol class="clips">
-      <li class="clip" id="clip-1">
-        <div class="clip-media">
-          <div class="frame" data-v="G3Vhj6NmWUE" data-start="3253" data-end="3362" data-art="1" data-title="A battery in your skin, from the Ken Robinson interview">
-            <button class="poster" type="button" aria-label="Play the clip: A battery in your skin. Starts at 54:13. The video loads from YouTube."><canvas width="1280" height="720" aria-hidden="true"></canvas><span class="org">Bioelectricity Nexus</span><span class="brand">In Motion</span><span class="kick">Wound · clip 1 of 3</span><span class="ttl">A battery in your skin</span><span class="go" aria-hidden="true"></span><span class="from">Ken Robinson interview · from 54:13</span></button>
-          </div>
-          <p class="frame-note"><span>Plays here, from 54:13. Nothing loads from YouTube until you press play.</span><a href="https://youtu.be/G3Vhj6NmWUE?t=3253" target="_blank" rel="noopener">Open on YouTube at 54:13</a></p>
-        </div>
-        <div class="clip-body">
-          <p class="clip-when"><i aria-hidden="true">1</i>Before you start</p>
-          <h3>A battery in your skin</h3>
-          <p class="who">Ken Robinson · Lionel Jaffe’s first graduate student, later professor at Purdue</p>
-          <p class="plain">Skin pumps sodium inwards all the time. That leaves a voltage across the whole sheet, not across one cell. Robinson used to show it to students with a razor, his own fingertip and a meter.</p>
-          <div class="row"><span>Listen for</span><div><q>They pump sodium in and develop not a membrane potential, but a transepithelial potential. If you make a hole, any kind of a hole in that epithelium, current comes rushing out of that hole.</q> <a href="https://youtu.be/G3Vhj6NmWUE?t=3270" target="_blank" rel="noopener" aria-label="Open on YouTube at 54:30"><time>54:30</time></a></div></div>
-          <div class="row"><span>Then try</span><div>Robinson nicked his fingertip and the meter jumped. Do the same to the skin on the stage. Before you press, guess which way the current will run underneath: towards the cut or away from it.<br><button class="btn" data-step="cut">Make the cut</button></div></div>
-          <details class="deeper"><summary>In the model <small>equations 1 and 2</small></summary><div><p>The battery is one number, <i>E</i>. The cut pins the voltage to zero at the wound edge, and the disturbance dies away with distance over a length λ. That is <a href="#eq-cable">equation 1</a>. The field and the current follow from it in <a href="#eq-field">equation 2</a>.</p><p>Robinson says the current “pours out of the cut surface” and adds that the same currents “flow in closed loops”. The loops are what the gold charges trace on the stage. He goes on to embryos, which this page does not model.</p></div></details>
-        </div>
-      </li>
-      <li class="clip" id="clip-2">
-        <div class="clip-media">
-          <div class="frame" data-v="31QXsqOKOiE" data-start="128" data-end="182" data-art="2" data-title="The current stops when the barrier returns, from the Min Zhao interview">
-            <button class="poster" type="button" aria-label="Play the clip: The current stops when the barrier returns. Starts at 2:08. The video loads from YouTube."><canvas width="1280" height="720" aria-hidden="true"></canvas><span class="org">Bioelectricity Nexus</span><span class="brand">In Motion</span><span class="kick">Wound · clip 2 of 3</span><span class="ttl">The current stops when the barrier returns</span><span class="go" aria-hidden="true"></span><span class="from">Min Zhao interview · from 2:08</span></button>
-          </div>
-          <p class="frame-note"><span>Plays here, from 2:08. Nothing loads from YouTube until you press play.</span><a href="https://youtu.be/31QXsqOKOiE?t=128" target="_blank" rel="noopener">Open on YouTube at 2:08</a></p>
-        </div>
-        <div class="clip-body">
-          <p class="clip-when"><i aria-hidden="true">2</i>While it runs</p>
-          <h3>The current stops when the barrier returns</h3>
-          <p class="who">Min Zhao · trauma surgeon turned wound-electricity researcher, UC Davis</p>
-          <p class="plain">The current is not switched on by the wound. It is let out by it. So it lasts as long as the breach does, and it may be the first signal that tells the body a repair is needed.</p>
-          <div class="row"><span>Listen for</span><div><q>This electrical communication might be the initial signal telling the organism that there’s a breach of the barrier and that we need to repair it. When the barrier recovers and this communication stops, the wound electric current stops.</q> <a href="https://youtu.be/31QXsqOKOiE?t=155" target="_blank" rel="noopener" aria-label="Open on YouTube at 2:35"><time>2:35</time></a></div></div>
-          <div class="row"><span>Then try</span><div>Run a day each second. Watch new cells creep along the wound bed under the clot, then watch the gap fill from below. Read the field at the edge as it happens.<br><button class="btn" data-step="heal">Heal it at one day per second</button></div></div>
-          <details class="deeper"><summary>In the model <small>equation 3</small></summary><div><p>How much of the battery is short-circuited is a fraction <i>a</i>. It is 1 for a fresh wound, about 0.65 once new cells cover the bed, about 0.5 when the new skin has its layers, and 0 when the barrier is whole. Those steps come from measurements on mouse skin (Nuccitelli and others, 2011). See <a href="#eq-heal">equation 3</a>.</p><p>Just before this passage Zhao says his group found that “the electric signal can override other guidance mechanisms”. That was shown in dishes and in corneas. The steering switch on the stage lets you take it away.</p></div></details>
-        </div>
-      </li>
-      <li class="clip" id="clip-3">
-        <div class="clip-media">
-          <div class="frame" data-v="41Y8XQDzDfc" data-start="3582" data-end="3670" data-art="3" data-title="Weaker with age, from the Richard Nuccitelli interview">
-            <button class="poster" type="button" aria-label="Play the clip: Weaker with age. Starts at 59:42. The video loads from YouTube."><canvas width="1280" height="720" aria-hidden="true"></canvas><span class="org">Bioelectricity Nexus</span><span class="brand">In Motion</span><span class="kick">Wound · clip 3 of 3</span><span class="ttl">Weaker with age</span><span class="go" aria-hidden="true"></span><span class="from">Richard Nuccitelli interview · from 59:42</span></button>
-          </div>
-          <p class="frame-note"><span>Plays here, from 59:42. Nothing loads from YouTube until you press play.</span><a href="https://youtu.be/41Y8XQDzDfc?t=3582" target="_blank" rel="noopener">Open on YouTube at 59:42</a></p>
-        </div>
-        <div class="clip-body">
-          <p class="clip-when"><i aria-hidden="true">3</i>Afterwards</p>
-          <h3>Weaker with age</h3>
-          <p class="who">Richard Nuccitelli · co-developer of the vibrating probe with Lionel Jaffe; measured the wound field in human skin</p>
-          <p class="plain">Nuccitelli built an instrument that reads the wound field through the skin surface without touching it. In people aged 65 to 80 the field was about half what it was in people aged 18 to 25.</p>
-          <div class="row"><span>Listen for</span><div><q>I’ve shown that in a skin wound, for example; as you age, the amount of current flowing, the wound current, goes down… you’ll find a voltage across every epithelium, every organ.</q> <a href="https://youtu.be/41Y8XQDzDfc?t=3603" target="_blank" rel="noopener" aria-label="Open on YouTube at 1:00:03"><time>1:00:03</time></a></div></div>
-          <div class="row"><span>Then try</span><div>Cut young skin and note the field at the edge. Then switch to older skin and cut again. Does the wound take longer to close?<br><button class="btn" data-step="age">Cut older skin</button></div></div>
-          <details class="deeper"><summary>In the model <small>equations 2 and 3</small></summary><div><p>Older skin is modelled as a battery of 52 % strength, the ratio Nuccitelli measured. His instrument reads the surface layer, where the wound is the positive end. Cells sit deeper, where the wound is the negative end and the field is estimated at about a quarter of the surface value. Use the two buttons under the stage to switch labels.</p><p>In the same study the size of the field did not predict how fast each person healed. That is why the steering switch exists.</p></div></details>
-        </div>
-      </li>
+    <div class="quiz" id="q1" aria-live="polite"><span class="n">Quick quiz · three questions</span><h3></h3><div class="qa"></div><p class="qf"></p><div class="qn"><button class="btn primary" hidden>Next question</button><span></span></div></div>
+    <p class="turn" id="pz-wound"><b>3</b>Predict</p>
+    <h2>Guess first, then let the stage settle it</h2>
+    <div class="prose"><p>Pick an answer, then press the button. The simulation above sets itself up and tells you what to watch. A correct call earns a star.</p></div>
+    <ol class="pzs">
+            <li class="pz" id="p1"><span class="n">Puzzle 1</span><h3>You nick the skin. Under the surface, which way does the current run?</h3><div class="pz-opts"><button class="btn pz-opt" aria-pressed="false">Away from the cut, on both sides</button><button class="btn pz-opt" aria-pressed="false">Towards the cut, from both sides</button><button class="btn pz-opt" aria-pressed="false">Straight down, away from the surface</button></div><button class="btn primary pz-test" hidden>Test it on the stage</button><p class="pz-why" aria-live="polite"></p></li>
+      <li class="pz" id="p2"><span class="n">Puzzle 2</span><h3>New skin has just covered the wound. What happens to the electric field at its edge?</h3><div class="pz-opts"><button class="btn pz-opt" aria-pressed="false">It stays as strong as before</button><button class="btn pz-opt" aria-pressed="false">It falls to about zero</button><button class="btn pz-opt" aria-pressed="false">It flips and points the other way</button></div><button class="btn primary pz-test" hidden>Test it on the stage</button><p class="pz-why" aria-live="polite"></p></li>
+      <li class="pz" id="p3"><span class="n">Puzzle 3</span><h3>Older skin has about half the battery of young skin. In the model, the same cut will close…</h3><div class="pz-opts"><button class="btn pz-opt" aria-pressed="false">faster</button><button class="btn pz-opt" aria-pressed="false">in the same time</button><button class="btn pz-opt" aria-pressed="false">more slowly</button></div><button class="btn primary pz-test" hidden>Test it on the stage</button><p class="pz-why" aria-live="polite"></p></li>
     </ol>
   </section>
 
@@ -328,7 +347,24 @@ section[id],div[id]{scroll-margin-top:76px}
     <div class="part"><span class="n" aria-hidden="true">2</span><h2>The current that leaves a stump</h2></div>
     <div class="prose"><p>A newt can regrow a whole limb. In 1961 Robert Becker put electrodes on the skin of salamander stumps and saw the voltage swing positive, then negative. In 1977 Richard Borgens, Joseph Vanable and Lionel Jaffe measured the thing behind that voltage: a steady current leaving the end of the stump, driven by the same sodium battery as in part 1. Press <b>Amputate</b>, and hold the probe to the stump. Press <b>Look inside</b> to open the limb, then zoom in until you can see single cells.</p></div>
 
-    <div class="bench" aria-label="Limb simulation">
+
+    <ol class="rail" aria-label="Four ways in, each a little deeper">
+      <li><a href="#g-limb">Play<small>age 5 and up</small></a></li>
+      <li><a href="#limb-bench">Experiment<small>age 9 and up</small></a></li>
+      <li><a href="#pz-limb">Predict<small>age 12 and up</small></a></li>
+      <li><a href="#maths">Explain<small>the mathematics</small></a></li>
+    </ol>
+    <p class="turn"><b>1</b>Play</p>
+    <div class="play" id="g-limb">
+      <div class="play-head"><h3>Grow it back</h3><span class="age">Age 5 and up</span></div>
+      <canvas width="1600" height="900" role="img" aria-label="A game. A newt's arm stump in pond water with salt sparkles drifting round it. Tap the sparkles so the skin takes them in. That drives a current out of the stump. Keep it flowing for ten days and a new arm grows."></canvas>
+      <p class="play-say" aria-live="polite"></p>
+      <div class="play-bar"><button class="btn lvl" data-g="l" data-l="0" aria-pressed="false" aria-label="Level 1">Level 1 <span>☆☆☆</span></button><button class="btn lvl" data-g="l" data-l="1" aria-pressed="false" aria-label="Level 2">Level 2 <span>☆☆☆</span></button><button class="btn lvl" data-g="l" data-l="2" aria-pressed="false" aria-label="Level 3">Level 3 <span>☆☆☆</span></button><button class="btn lvl" data-g="l" data-l="3" aria-pressed="false" aria-label="Level 4">Level 4 <span>☆☆☆</span></button><button class="btn lvl" data-g="l" data-l="4" aria-pressed="false" aria-label="Level 5">Level 5 <span>☆☆☆</span></button><span class="sp"></span><button class="btn mute" aria-pressed="true">Sound on</button></div>
+      <details><summary>For grown-ups: what is true here</summary><p><b>True:</b> a newt’s skin takes up sodium from the water, and that drives a current out of the stump for roughly the first week. More sodium in the water gave more current. Blocking the uptake with amiloride cut the current, and about a third of those animals did not regrow the limb. Once the bud has formed, the current fades. Cancelling the stump current with an opposing one stopped or stunted regrowth in about half of newts (level 4). An adult frog loses most of its current under its loose skin and does not regrow, but frogs given a small steady current from an implanted battery regrew part of the limb (Smith 1967; Borgens and others 1977; level 5). <b>Simplified:</b> the skin takes up sodium without help, the current is needed but is not enough by itself (nerves matter too), and a real limb takes well over a month.</p></details>
+    </div>
+    <p class="turn"><b>2</b>Experiment</p>
+    <div class="bench" id="limb-bench" aria-label="Limb simulation">
+      <div class="coach" id="coach-limb" hidden aria-live="polite"><span></span><button class="btn" hidden>Back to the puzzle</button></div>
       <div class="stage"><canvas id="cv2g" width="1280" height="640" aria-hidden="true"></canvas><canvas id="cv2" width="1920" height="960" role="img" aria-label="A newt forelimb seen from above in a dish of pond water. After amputation, current leaves the stump and returns through the skin, and a measuring probe sits at the tip. The view can be zoomed, and a cutaway shows the tissues inside."></canvas>
         <div class="zoom" role="group" aria-label="View"><button class="btn" id="l-sect" aria-pressed="false">Look inside</button><button class="btn" id="l-ztip">Zoom to the tip</button><button class="btn" id="l-zin" aria-label="Zoom in">+</button><button class="btn" id="l-zout" aria-label="Zoom out">−</button><button class="btn" id="l-zall">Whole limb</button></div>
         <span class="tag" id="tag2"></span>
@@ -369,60 +405,14 @@ section[id],div[id]{scroll-margin-top:76px}
       </div>
     </div>
 
-    <p class="kicker" style="margin-top:44px" id="watch2">Watch, then do</p>
-    <h2>Three more clips: the probe, the dispute, the new meaning</h2>
-    <ol class="clips">
-      <li class="clip" id="clip-4">
-        <div class="clip-media">
-          <div class="frame" data-v="41Y8XQDzDfc" data-start="108" data-end="172" data-art="4" data-title="The probe that reads a current in water, from the Richard Nuccitelli interview">
-            <button class="poster" type="button" aria-label="Play the clip: The probe that reads a current in water. Starts at 1:48. The video loads from YouTube."><canvas width="1280" height="720" aria-hidden="true"></canvas><span class="org">Bioelectricity Nexus</span><span class="brand">In Motion</span><span class="kick">Limb · clip 1 of 3</span><span class="ttl">The probe that reads a current in water</span><span class="go" aria-hidden="true"></span><span class="from">Richard Nuccitelli interview · from 1:48</span></button>
-          </div>
-          <p class="frame-note"><span>Plays here, from 1:48. Nothing loads from YouTube until you press play.</span><a href="https://youtu.be/41Y8XQDzDfc?t=108" target="_blank" rel="noopener">Open on YouTube at 1:48</a></p>
-        </div>
-        <div class="clip-body">
-          <p class="clip-when"><i aria-hidden="true">1</i>Before you start</p>
-          <h3>The probe that reads a current in water</h3>
-          <p class="who">Richard Nuccitelli · built the vibrating probe as Lionel Jaffe’s graduate student</p>
-          <p class="plain">To measure a current in water without touching the animal, shake a tiny electrode back and forth and read the voltage between the two ends of its swing. This is the instrument held to the stump on the stage, and the one Borgens used on newts in 1977.</p>
-          <div class="row"><span>Listen for</span><div><q>It was basically an electrode that vibrated back and forth… If current is flowing in a medium, that will generate a voltage in the medium… in the nanovolt, 10 to the minus 9 volt, range.</q> <a href="https://youtu.be/41Y8XQDzDfc?t=115" target="_blank" rel="noopener" aria-label="Open on YouTube at 1:55"><time>1:55</time></a></div></div>
-          <div class="row"><span>Then try</span><div>Amputate, and read the probe over the first ten days. Then add amiloride, which blocks the skin’s sodium channels, and amputate again.<br><button class="btn" data-step="amputate">Amputate the newt limb</button></div></div>
-          <details class="deeper"><summary>In the model <small>equation 4</small></summary><div><p>The current is one curve, <i>J</i>(<i>t</i>), in <a href="#eq-stump">equation 4</a>. Its height is fixed by the published range, 10 to 100 µA/cm² for the first 5 to 10 days, and by the sodium and amiloride results. Its exact shape between those anchors is a smooth guess, because the day-by-day values were published only as a figure.</p><p>Later in the same interview, at about 39:50, Nuccitelli recalls measuring “currents leaving growing limb bud stumps in regenerating limb buds and in tails”. Richard Borgens, who made the newt measurements, died in 2019 and no recording of him was found.</p></div></details>
-        </div>
-      </li>
-      <li class="clip" id="clip-5">
-        <div class="clip-media">
-          <div class="frame" data-v="31QXsqOKOiE" data-start="1305" data-end="1440" data-art="5" data-title="What became of Becker’s claim, from the Min Zhao interview">
-            <button class="poster" type="button" aria-label="Play the clip: What became of Becker’s claim. Starts at 21:45. The video loads from YouTube."><canvas width="1280" height="720" aria-hidden="true"></canvas><span class="org">Bioelectricity Nexus</span><span class="brand">In Motion</span><span class="kick">Limb · clip 2 of 3</span><span class="ttl">What became of Becker’s claim</span><span class="go" aria-hidden="true"></span><span class="from">Min Zhao interview · from 21:45</span></button>
-          </div>
-          <p class="frame-note"><span>Plays here, from 21:45. Nothing loads from YouTube until you press play.</span><a href="https://youtu.be/31QXsqOKOiE?t=1305" target="_blank" rel="noopener">Open on YouTube at 21:45</a></p>
-        </div>
-        <div class="clip-body">
-          <p class="clip-when"><i aria-hidden="true">2</i>While it runs</p>
-          <h3>What became of Becker’s claim</h3>
-          <p class="who">Michael Levin asks, Min Zhao answers</p>
-          <p class="plain">Becker’s book <i>The Body Electric</i> brought a generation into this field. His salamander curve is real data, but later work changed what it means: the skin makes the signal, not the nerves, and frogs have the current too.</p>
-          <div class="row"><span>Listen for</span><div><q>I think Becker’s work is pioneering and quite important. It forms part of the foundation of our work now… what lacked was mechanistic understanding and a well-controlled approach that other people or other labs can easily reproduce.</q> <a href="https://youtu.be/31QXsqOKOiE?t=1333" target="_blank" rel="noopener" aria-label="Open on YouTube at 22:13"><time>22:13</time></a></div></div>
-          <div class="row"><span>Then try</span><div>Keep Becker’s overlay on and compare the two animals. His frog voltage never goes negative. Now look at the frog’s current: it is there, but most of it misses the middle of the stump.<br><button class="btn" data-step="frog">Amputate the frog limb</button></div></div>
-          <details class="deeper"><summary>In the model <small>equation 5 · Becker 1961, figures 4 and 5</small></summary><div><p>Levin’s question is about Becker’s rat experiments, not the salamander curve. Zhao’s answer covers Becker’s limb work as a whole.</p><p>The dashed line on the chart is Becker’s own curve, read off his figures. It is drawn as history and nothing on the stage depends on it. He measured animals in air, so the size of his millivolts depended on the film of moisture on the skin. Borgens held that only the sign could be trusted.</p><p>The frog’s difference is in <a href="#eq-shunt">equation 5</a>. Its loose skin has fluid spaces underneath that let current escape sideways, so the middle of the stump sees about 7 µA/cm² against 20 to 40 overall.</p></div></details>
-        </div>
-      </li>
-      <li class="clip" id="clip-6">
-        <div class="clip-media">
-          <div class="frame" data-v="WM8bQWfmeB8" data-start="1478" data-end="1545" data-art="6" data-title="No electrodes: a different kind of bioelectricity, from Michael Levin, Stanford">
-            <button class="poster" type="button" aria-label="Play the clip: No electrodes: a different kind of bioelectricity. Starts at 24:38. The video loads from YouTube."><canvas width="1280" height="720" aria-hidden="true"></canvas><span class="org">Bioelectricity Nexus</span><span class="brand">In Motion</span><span class="kick">Limb · clip 3 of 3</span><span class="ttl">No electrodes: a different kind of bioelectricity</span><span class="go" aria-hidden="true"></span><span class="from">Michael Levin, Stanford · from 24:38</span></button>
-          </div>
-          <p class="frame-note"><span>Plays here, from 24:38. Nothing loads from YouTube until you press play.</span><a href="https://youtu.be/WM8bQWfmeB8?t=1478" target="_blank" rel="noopener">Open on YouTube at 24:38</a></p>
-        </div>
-        <div class="clip-body">
-          <p class="clip-when"><i aria-hidden="true">3</i>Afterwards</p>
-          <h3>No electrodes: a different kind of bioelectricity</h3>
-          <p class="who">Michael Levin, Stanford Chemical Engineering Colloquium, 2023</p>
-          <p class="plain">Levin’s laboratory studies a third quantity. Not the voltage on the skin, and not the current in the water, but the voltage across the membrane of each cell, and the patterns those voltages make across a tissue.</p>
-          <div class="row"><span>Listen for</span><div><q>We do not do any external field application. We don’t have any electromagnetic components here. There are no electrodes. There are no waves. There’s no magnetism. It’s all molecular physiology.</q> <a href="https://youtu.be/WM8bQWfmeB8?t=1495" target="_blank" rel="noopener" aria-label="Open on YouTube at 24:55"><time>24:55</time></a></div></div>
-          <div class="row"><span>Then try</span><div>Read the three cards below, then the table of measurements from one tadpole tail where all three were recorded together.<br><a class="btn" href="#three">See the three voltages</a></div></div>
-          <details class="deeper"><summary>In the model <small>equation 6</small></summary><div><p>Levin draws the same line when he interviews Zhao: “your work in wound healing is quite unique. It’s very different from what we do.”</p><p>Neither simulation on this page computes a cell’s membrane voltage. That is deliberate. No one has published a calibrated membrane voltage, in millivolts, for a regenerating limb or tail. The data are relative brightness of a dye. <a href="#eq-ghk">Equation 6</a> shows what such a model would be built on.</p></div></details>
-        </div>
-      </li>
+    <div class="quiz" id="q2" aria-live="polite"><span class="n">Quick quiz · three questions</span><h3></h3><div class="qa"></div><p class="qf"></p><div class="qn"><button class="btn primary" hidden>Next question</button><span></span></div></div>
+    <p class="turn" id="pz-limb"><b>3</b>Predict</p>
+    <h2>Guess first, then let the stage settle it</h2>
+    <div class="prose"><p>Same idea: commit to a guess before you look. Within ten of the right number counts for puzzle 5.</p></div>
+    <ol class="pzs">
+            <li class="pz" id="p4"><span class="n">Puzzle 4</span><h3>The pond water holds 1.7 mM of sodium. Raise it to 8 mM. The current leaving the stump becomes…</h3><div class="pz-opts"><button class="btn pz-opt" aria-pressed="false">about the same</button><button class="btn pz-opt" aria-pressed="false">about twice as strong</button><button class="btn pz-opt" aria-pressed="false">about five times as strong</button></div><button class="btn primary pz-test" hidden>Test it on the stage</button><p class="pz-why" aria-live="polite"></p></li>
+      <li class="pz" id="p5"><span class="n">Puzzle 5</span><h3>Block the skin’s sodium channels with amiloride. Out of 100 newts, how many still regrow a normal limb?</h3><div class="pz-num"><input type="range" min="0" max="100" step="1" value="50" aria-label="Your guess, out of 100"><output>?</output></div><button class="btn primary pz-test" hidden>Test it on the stage</button><p class="pz-why" aria-live="polite"></p></li>
+      <li class="pz" id="p6"><span class="n">Puzzle 6</span><h3>Tap these in the order they happen after a newt loses a limb.</h3><div class="pz-opts"><button class="btn pz-ord" data-i="0" aria-pressed="false"><i></i>A flat hand plate appears</button><button class="btn pz-ord" data-i="1" aria-pressed="false"><i></i>Thin skin covers the cut</button><button class="btn pz-ord" data-i="2" aria-pressed="false"><i></i>Fingers bud out</button><button class="btn pz-ord" data-i="3" aria-pressed="false"><i></i>A bud of unspecialised cells forms</button><button class="btn pz-ord" data-i="4" aria-pressed="false"><i></i>The bud grows into a cone</button></div><button class="btn pz-clear">Start the order again</button><button class="btn primary pz-test" hidden>Test it on the stage</button><p class="pz-why" aria-live="polite"></p></li>
     </ol>
   </section>
 
@@ -497,8 +487,8 @@ section[id],div[id]{scroll-margin-top:76px}
         <p>The limb view is a rendering, and its cutaway is a simplified drawing: one flat slice, with the tissues placed where anatomy texts put them, and cells drawn at about their real size but far more regular than life. The current dots inside the limb show the route the measurements imply. No one has imaged it directly. Also left out: three dimensions in the wound model, hair follicles, blood flow, scabs, chloride transport, and every molecular step between a field and a moving cell. The frog-leg work with a wearable bioreactor (Murugan and others, 2022) is not modelled, because no electrical measurement was made in it.</p>
       </div>
     </div>
-    <h3>Clips</h3>
-    <p class="prose" style="margin-top:0">Quotations are taken from the published captions of each recording, shortened where marked. The captions are stamped by paragraph, so clip edges inside a long answer are placed by word count and may be a few seconds out.</p>
+    <h3>Hear it from the scientists</h3>
+    <p class="prose" style="margin-top:0">Four recorded conversations with the people who made these measurements. They open on YouTube.</p>
     <ol class="refs">
       <li>Levin M, Simes AJ (2024). Interview with Ken Robinson. <a href="https://www.youtube.com/watch?v=G3Vhj6NmWUE">youtube.com/watch?v=G3Vhj6NmWUE</a></li>
       <li>Levin M, Simes AJ (2024). Interview with Min Zhao. <a href="https://www.youtube.com/watch?v=31QXsqOKOiE">youtube.com/watch?v=31QXsqOKOiE</a></li>
@@ -533,7 +523,7 @@ section[id],div[id]{scroll-margin-top:76px}
       <li>Zhao M, Rolandi M, Isseroff RR (2022). Bioelectric signaling: role of bioelectricity in directional cell migration in wound healing. <i>Cold Spring Harb Perspect Biol</i>. <a href="https://doi.org/10.1101/cshperspect.a041236">doi:10.1101/cshperspect.a041236</a></li>
     </ol>
   </section>
-  <footer>An educational model from Bioelectricity Nexus. The stages are rendered by the page, not photographed, and the models are simplified. They are not medical advice.<br><br>Preview for Joel Dietz, prepared by Alex Sabine. <a style="color:inherit;text-decoration:underline" href="https://www.honami.co.uk/bioelectricity-in-motion/bioelectricity-in-motion.zip">Download everything as a zip</a> · <a style="color:inherit;text-decoration:underline" href="https://www.honami.co.uk/bioelectricity-in-motion/earlier-version.html">See the earlier version with the flat limb drawing</a></footer>
+  <footer>An educational model from Bioelectricity Nexus. The stages are rendered by the page, not photographed, and the models are simplified. They are not medical advice.<br><br>Preview for Joel Dietz, prepared by Alex Sabine. <a style="color:inherit;text-decoration:underline" href="https://www.honami.co.uk/bioelectricity-in-motion/bioelectricity-in-motion.zip">Download everything as a zip</a> · Other versions: <a style="color:inherit;text-decoration:underline" href="https://www.honami.co.uk/bioelectricity-in-motion/with-video-clips.html">simulations with video clips</a> · <a style="color:inherit;text-decoration:underline" href="https://www.honami.co.uk/bioelectricity-in-motion/earlier-version.html">earlier flat limb drawing</a></footer>
 </div>
 </main>
 
@@ -1189,25 +1179,152 @@ const steps = {
 };
 $$('[data-step]').forEach(b => b.addEventListener('click', () => steps[b.dataset.step]()));
 
-/* —— clips: a drawn poster stands in for each video; the YouTube frame is created only on play —— */
-(() => {
-  function art(cv, kind) { const g = cv.getContext('2d'), w = cv.width, h = cv.height, r = rng(50 + kind * 13);
-    const bg = g.createLinearGradient(0, 0, w, h); bg.addColorStop(0, '#0a5a55'); bg.addColorStop(.38, '#0a3046'); bg.addColorStop(.7, '#0a1c3c'); bg.addColorStop(1, '#1a1145'); g.fillStyle = bg; g.fillRect(0, 0, w, h);
-    g.globalCompositeOperation = 'lighter'; const wound = kind <= 3, cx = w * .78, cy = h * .56;
-    for (let i = 0; i < 90; i++) { const a = wound ? Math.PI * (1 + r()) : (r() - .5) * 2.2, R0 = 30 + r() * 60, R1 = 160 + r() * 330; g.strokeStyle = `rgba(${wound ? '253,224,120' : '94,234,212'},${.05 + r() * .12})`; g.lineWidth = 1 + r() * 2; g.beginPath();
-      if (wound) { const sx = cx + (r() - .5) * 40, ex = cx + Math.cos(a) * R1; g.moveTo(sx, cy); g.bezierCurveTo(sx, cy - R1 * .9, ex, cy - R1 * .7, ex, cy + 6); }
-      else { g.moveTo(cx - 120, cy + (r() - .5) * 90); g.bezierCurveTo(cx + R1 * .5, cy + Math.sin(a) * R1, cx - 200, cy + Math.sin(a) * R1 * 1.2, cx - 420 - r() * 200, cy + Math.sin(a) * 70); } g.stroke(); }
-    const glow = g.createRadialGradient(cx - (wound ? 0 : 120), cy, 0, cx - (wound ? 0 : 120), cy, 240); glow.addColorStop(0, 'rgba(252,211,77,.5)'); glow.addColorStop(1, 'rgba(252,211,77,0)'); g.fillStyle = glow; g.fillRect(0, 0, w, h);
-    for (let i = 0; i < 260; i++) { g.fillStyle = `rgba(200,255,240,${.03 + r() * .1})`; g.beginPath(); g.arc(r() * w, r() * h, .6 + r() * 2.4, 0, 6.283); g.fill(); }
-    g.globalCompositeOperation = 'source-over'; if (wound) { g.fillStyle = 'rgba(4,14,26,.82)'; g.fillRect(0, cy + 4, w, h); g.fillStyle = 'rgba(94,234,212,.5)'; g.fillRect(0, cy + 2, cx - 46, 5); g.fillRect(cx + 46, cy + 2, w, 5); }
-    const sh = g.createLinearGradient(0, 0, w * .75, 0); sh.addColorStop(0, 'rgba(4,12,24,.86)'); sh.addColorStop(1, 'rgba(4,12,24,0)'); g.fillStyle = sh; g.fillRect(0, 0, w, h); }
-  $$('.frame[data-v]').forEach(f => { const b = f.querySelector('.poster'); art(b.querySelector('canvas'), +f.dataset.art);
-    b.addEventListener('click', () => {
-      $$('.frame iframe').forEach(o => { if (o.parentNode !== f) o.contentWindow && o.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', 'https://www.youtube-nocookie.com'); });
-      const i = document.createElement('iframe');
-      i.src = `https://www.youtube-nocookie.com/embed/${f.dataset.v}?start=${f.dataset.start}&end=${f.dataset.end}&autoplay=1&rel=0&playsinline=1&enablejsapi=1&cc_load_policy=1`;
-      i.title = f.dataset.title; i.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; i.allowFullscreen = true; i.referrerPolicy = 'strict-origin-when-cross-origin'; i.tabIndex = 0;
-      f.replaceChild(i, b); i.focus(); }); });
+/* —— play layer: stars, sound, two tap-games and six predict-then-test puzzles —— */
+const Play = (() => {
+  let store = {}; try { store = JSON.parse(localStorage.getItem('bio-play') || '{}'); } catch (e) {}
+  const save = () => { try { localStorage.setItem('bio-play', JSON.stringify(store)); } catch (e) {} };
+  const TOTAL = 41, total = () => Object.entries(store).reduce((a, [k, v]) => a + (/^[wlpq]\d$/.test(k) ? v : 0), 0);
+  function render() { $('#stars').textContent = `★ ${total()} / ${TOTAL}`; $$('.lvl').forEach(b => { const n = store[b.dataset.g + (+b.dataset.l + 1)] || 0; b.querySelector('span').textContent = '★'.repeat(n) + '☆'.repeat(3 - n); }); $$('.pz').forEach(c => c.classList.toggle('won', !!store[c.id])); }
+  function award(key, n) { if (n > (store[key] || 0)) { store[key] = n; save(); } render(); }
+  /* sound: soft tones, made in the browser, off with one tap */
+  let ac = null; const muted = () => !!store.mute;
+  function tone(f, d = .12, type = 'sine', v = .07, when = 0) { if (muted()) return; try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); const o = ac.createOscillator(), gn = ac.createGain(), t = ac.currentTime + when; o.type = type; o.frequency.setValueAtTime(f, t); gn.gain.setValueAtTime(0, t); gn.gain.linearRampToValueAtTime(v, t + .012); gn.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(gn); gn.connect(ac.destination); o.start(t); o.stop(t + d + .03); } catch (e) {} }
+  const fanfare = () => [523, 659, 784, 1047].forEach((f, i) => tone(f, .28, 'triangle', .08, i * .11));
+  $$('.mute').forEach(b => { const set = () => { b.textContent = muted() ? 'Sound off' : 'Sound on'; press(b, !muted()); }; b.onclick = () => { store.mute = !store.mute; save(); $$('.mute').forEach(o => { o.textContent = muted() ? 'Sound off' : 'Sound on'; press(o, !muted()); }); if (!muted()) tone(660, .1); }; set(); });
+
+  const GW = 800, GH = 450, ease = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
+  function stage(id) { const root = $(id), cv = root.querySelector('canvas'), g = cv.getContext('2d'), o = { root, cv, g, vis: false, say: root.querySelector('.play-say') }; new IntersectionObserver(es => o.vis = es[0].isIntersecting, { rootMargin: '100px' }).observe(cv);
+    o.pt = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * GW, (e.clientY - r.top) / r.height * GH]; }; return o; }
+  const rr = (g, X, Y, w, h, r) => { g.beginPath(); g.moveTo(X + r, Y); g.arcTo(X + w, Y, X + w, Y + h, r); g.arcTo(X + w, Y + h, X, Y + h, r); g.arcTo(X, Y + h, X, Y, r); g.arcTo(X, Y, X + w, Y, r); g.closePath(); };
+  function star(g, X, Y, R, fill, a = 1) { g.save(); g.globalAlpha = a; g.beginPath(); for (let i = 0; i < 10; i++) { const r = i % 2 ? R * .45 : R, t = -Math.PI / 2 + i * Math.PI / 5; g.lineTo(X + Math.cos(t) * r, Y + Math.sin(t) * r); } g.closePath(); g.fillStyle = fill; g.fill(); g.restore(); }
+  function banner(g, title, sub, stars, t) { g.save(); g.fillStyle = 'rgba(3,8,18,.62)'; g.fillRect(0, 0, GW, GH); g.textAlign = 'center'; g.fillStyle = '#fff'; g.font = '700 46px "Space Grotesk",system-ui,sans-serif'; g.fillText(title, GW / 2, 178);
+    if (stars >= 0) for (let i = 0; i < 3; i++) { const k = ease((t - .25 - i * .22) / .3); star(g, GW / 2 + (i - 1) * 74, 248, 30 * (i < stars ? .4 + .6 * k : 1), i < stars ? '#fcd34d' : 'rgba(255,255,255,.16)'); }
+    g.fillStyle = '#5eead4'; g.font = '600 20px "Space Grotesk",system-ui,sans-serif'; g.fillText(sub, GW / 2, stars >= 0 ? 330 : 250); g.restore(); }
+  function hud(g, power, label) { g.save(); g.fillStyle = 'rgba(3,8,18,.6)'; g.fillRect(18, 16, 210, 30); g.fillStyle = 'rgba(255,255,255,.12)'; g.fillRect(54, 26, 164, 10); const gr = g.createLinearGradient(54, 0, 218, 0); gr.addColorStop(0, '#5eead4'); gr.addColorStop(1, '#fcd34d'); g.fillStyle = gr; g.fillRect(54, 26, 164 * clamp(power, 0, 1), 10);
+    g.fillStyle = '#fcd34d'; g.beginPath(); g.moveTo(40, 20); g.lineTo(29, 33); g.lineTo(36, 33); g.lineTo(32, 43); g.lineTo(45, 29); g.lineTo(38, 29); g.closePath(); g.fill(); if (label) { g.fillStyle = '#e6f0fb'; g.font = '600 15px "JetBrains Mono",monospace'; g.textAlign = 'right'; g.fillText(label, GW - 20, 37); } g.restore(); }
+  const dot = (g, X, Y, r, col, a) => { g.globalAlpha = a; g.drawImage(col, X - r, Y - r, r * 2, r * 2); g.globalAlpha = 1; };
+
+  /* ————— Game 1: Close the gap ————— */
+  const G1 = (() => { const st = stage('#g-wound'), g = st.g, Y = 196, CW = 50;
+    const LV = [{ gap: 120, decay: .10, max: 1, lock: [], say: 'Tap the sleepy cells to wake them. Awake cells power the skin.' }, { gap: 230, decay: .17, max: 1, lock: [], say: 'A bigger cut. Keep the cells awake!' }, { gap: 150, decay: .17, max: .52, lock: [], say: 'Older skin. Its battery is weaker, so the gap closes more slowly.' }, { gap: 130, decay: .15, max: 1, lock: [0, 2, 3, 5, 7], say: 'Some cells are locked by a medicine. Use the ones that still work.' }, { gap: 170, decay: .15, max: 1, lock: [], rogue: true, say: 'A wrong-way battery pushes the new cells back. Tap it to switch it off!' }, { gap: 170, decay: .13, max: 1, lock: [], wet: true, say: 'A dry cut cannot carry the current. Tap the cut to keep it wet.' }];
+    let lv = 0, mode = 'ready', gapL, gapR, g0L, g0R, pumps = [], T = 0, sumP = 0, playT = 0, wonT = 0, stars = 0, phase = 0, bursts = [], rogue = { on: false, t: 3 }, wet = 1;
+    function reset(n) { lv = n; const L = LV[lv]; g0L = gapL = 400 - L.gap / 2; g0R = gapR = 400 + L.gap / 2; pumps = []; for (let i = 0; i < 4; i++) { pumps.push({ x: g0L - 25 - i * CW, c: 0, pop: 0, dir: 1 }); pumps.push({ x: g0R + 25 + i * CW, c: 0, pop: 0, dir: -1 }); } pumps.forEach((q, i) => q.locked = L.lock.includes(i)); mode = 'ready'; sumP = playT = 0; bursts = []; rogue = { on: false, t: 3 }; wet = 1; st.say.textContent = L.say; $$('.lvl[data-g="w"]').forEach(b => press(b, +b.dataset.l === lv)); }
+    const flow = () => LV[lv].wet ? ease(wet / .45) : 1, power = () => pumps.reduce((a, q) => a + (q.locked ? 0 : q.c), 0) / pumps.length * flow();
+    function tap(e) { const [X, Y0] = st.pt(e); if (mode === 'won') { if (T - wonT > .9) reset(lv < LV.length - 1 ? lv + 1 : 0); return; }
+      if (rogue.on && Math.hypot(X - 400, Y0 - (Y - 96)) < 56) { e.preventDefault(); rogue.on = false; rogue.t = 3.2 + Math.random() * 2.2; tone(880, .12, 'triangle'); tone(1175, .16, 'triangle', .07, .09); return; }
+      if (LV[lv].wet && mode !== 'ready' && Math.abs(X - 400) < (gapR - gapL) / 2 + 14 && Math.abs(Y0 - Y - 6) < 46) { e.preventDefault(); wet = 1; bursts.push({ x: X, y: Y - 10, a: -1.57, s: 0, t: 0, drop: true }); tone(1320, .09, 'sine', .06); tone(990, .12, 'sine', .05, .07); return; }
+      let best = null, bd = 44; for (const q of pumps) { const d = Math.hypot(X - q.x, (Y0 - Y) * .7); if (d < bd) { bd = d; best = q; } } if (!best) return; e.preventDefault();
+      if (best.locked) { tone(150, .16, 'square', .04); best.pop = -1; return; } best.c = LV[lv].max; best.pop = 1; tone(392 + pumps.indexOf(best) * 37, .13, 'triangle'); if (mode === 'ready') mode = 'play'; }
+    st.cv.addEventListener('pointerdown', tap);
+    function step(dt) { T += dt; phase += dt; const L = LV[lv]; for (const q of pumps) { if (mode === 'play') q.c = Math.max(0, q.c - L.decay * dt); q.pop *= Math.pow(.02, dt); }
+      for (const b of bursts) b.t += dt; bursts = bursts.filter(b => b.t < 1.2);
+      if (mode !== 'play') return; if (L.rogue) { rogue.t -= dt; if (!rogue.on && rogue.t <= 0) { rogue.on = true; tone(180, .25, 'sawtooth', .04); } } if (L.wet) wet = Math.max(0, wet - .085 * dt);
+      const P = power(); playT += dt; sumP += P * dt; let v = 10 * P * dt; if (rogue.on) v = -7 * dt; gapL = Math.max(g0L, gapL + v); gapR = Math.min(g0R, gapR - v);
+      if (gapR - gapL <= 0) { gapL = gapR = (gapL + gapR) / 2; mode = 'won'; wonT = T; const avg = sumP / playT / L.max / (1 - L.lock.length / 8) * (L.rogue ? 1.25 : 1) * (L.wet ? 1.15 : 1); stars = avg > .7 ? 3 : avg > .48 ? 2 : 1; award('w' + (lv + 1), stars); fanfare(); st.say.textContent = 'Healed! The gap is closed, so the current stops.'; for (let i = 0; i < 26; i++) bursts.push({ x: gapL, y: Y, a: Math.random() * 6.283, s: 60 + Math.random() * 160, t: 0 }); } }
+    function cell(X, w, col, glow, o = {}) { g.save(); g.translate(X, Y); const sq = 1 + (o.pop || 0) * .16; g.scale(sq, 2 - sq); if (glow > .02) { g.shadowColor = `rgba(252,211,77,${glow})`; g.shadowBlur = 26; } rr(g, -w / 2 + 2, -23, w - 4, 46, Math.min(12, (w - 4) / 2)); g.fillStyle = col; g.fill(); g.shadowBlur = 0; g.strokeStyle = 'rgba(255,255,255,.22)'; g.lineWidth = 1.5; g.stroke();
+      const hl = g.createLinearGradient(0, -23, 0, 0); hl.addColorStop(0, 'rgba(255,255,255,.28)'); hl.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = hl; if (w > 26) { rr(g, -w / 2 + 5, -20, w - 10, 18, 8); g.fill(); }
+      if (o.face != null) { g.strokeStyle = g.fillStyle = '#07202a'; g.lineWidth = 2.4; g.lineCap = 'round'; for (const sx of [-9, 9]) { g.beginPath(); if (o.face > .12) { g.arc(sx, -2, 3.2 + o.face * 1.2, 0, 6.283); g.fill(); } else { g.moveTo(sx - 4, -1); g.quadraticCurveTo(sx, 3, sx + 4, -1); g.stroke(); } } g.beginPath(); o.face > .12 ? g.arc(0, 7, 5, .15 * Math.PI, .85 * Math.PI) : g.arc(0, 9, 2, 0, 6.283); g.stroke(); }
+      if (o.locked) { g.fillStyle = '#cbd5e1'; g.fillRect(-9, -2, 18, 14); g.strokeStyle = '#cbd5e1'; g.lineWidth = 3; g.beginPath(); g.arc(0, -3, 6, Math.PI, 0); g.stroke(); g.fillStyle = '#334155'; g.fillRect(-1.5, 3, 3, 5); }
+      g.restore(); }
+    function draw() { g.setTransform(2, 0, 0, 2, 0, 0); const L = LV[lv], P = power();
+      const sky = g.createLinearGradient(0, 0, 0, GH); sky.addColorStop(0, '#0b2a3a'); sky.addColorStop(.42, '#082033'); sky.addColorStop(.43, '#3a2140'); sky.addColorStop(1, '#170f2a'); g.fillStyle = sky; g.fillRect(0, 0, GW, GH);
+      for (let i = 0; i < 26; i++) { const X = (i * 97 + 13) % GW, Yb = 250 + (i * 53) % 190; g.fillStyle = `rgba(255,170,190,${.02 + (i % 5) * .006})`; g.beginPath(); g.ellipse(X, Yb, 40 + (i % 4) * 16, 12 + (i % 3) * 5, (i % 7) * .3, 0, 6.283); g.fill(); }
+      /* the open cut */ if (gapR - gapL > 0) { const gl = g.createRadialGradient(400, Y + 30, 4, 400, Y + 30, 150); gl.addColorStop(0, 'rgba(255,90,100,.55)'); gl.addColorStop(1, 'rgba(255,90,100,0)'); g.fillStyle = gl; g.fillRect(250, Y - 120, 300, 300); g.fillStyle = L.wet ? `rgb(${lerp(84, 90, wet) | 0},${lerp(58, 20, wet) | 0},${lerp(44, 32, wet) | 0})` : '#5a1420'; g.beginPath(); g.moveTo(gapL, Y - 23); g.lineTo(gapR, Y - 23); g.lineTo(gapR - 8, Y + 34); g.quadraticCurveTo(400, Y + 52, gapL + 8, Y + 34); g.closePath(); g.fill(); }
+      if (L.wet && gapR - gapL > 0 && mode !== 'won') { /* a wet cut shines; a dry one crusts over and cracks */ g.save(); g.globalAlpha = wet * .5; g.fillStyle = '#ffd0d6'; g.beginPath(); g.ellipse(400, Y - 8, Math.max(4, (gapR - gapL) / 2 - 10), 5, 0, 0, 6.283); g.fill(); g.globalAlpha = (1 - wet) * .8; g.strokeStyle = '#2a1a12'; g.lineWidth = 2; g.beginPath(); for (let i = -2; i <= 2; i++) { const cx = 400 + i * (gapR - gapL) / 6; g.moveTo(cx, Y - 20); g.lineTo(cx + 6, Y); g.lineTo(cx - 4, Y + 22); } g.stroke(); g.restore();
+        if (wet < .45 && mode === 'play') { const k = (Math.sin(T * 7) + 1) / 2; g.fillStyle = `rgba(125,211,252,${.6 + k * .4})`; g.beginPath(); g.moveTo(400, Y - 92 - k * 6); g.quadraticCurveTo(418, Y - 62 - k * 6, 400, Y - 52 - k * 6); g.quadraticCurveTo(382, Y - 62 - k * 6, 400, Y - 92 - k * 6); g.fill(); } }
+      if (rogue.on) { /* the wrong-way battery */ const k = (Math.sin(T * 12) + 1) / 2, by = Y - 96; g.save(); g.shadowColor = 'rgba(255,80,80,.9)'; g.shadowBlur = 18 + k * 14; g.fillStyle = '#b91c1c'; rr(g, 360, by - 22, 80, 44, 8); g.fill(); g.shadowBlur = 0; g.fillStyle = '#7f1d1d'; g.fillRect(440, by - 9, 8, 18); g.fillStyle = '#fff'; g.font = '700 24px "Space Grotesk",sans-serif'; g.textAlign = 'center'; g.fillText('−   +', 400, by + 8); g.strokeStyle = `rgba(255,120,120,${.5 + k * .5})`; g.lineWidth = 4; g.lineCap = 'round'; for (const s of [-1, 1]) { const ax = 400 + s * ((gapR - gapL) / 2 + 26); g.beginPath(); g.moveTo(ax - s * 16, Y - 44); g.lineTo(ax + s * 10, Y - 44); g.moveTo(ax + s * 2, Y - 52); g.lineTo(ax + s * 10, Y - 44); g.lineTo(ax + s * 2, Y - 36); g.stroke(); } g.restore(); }
+      /* current: under the skin towards the cut, out through it, back over the top */
+      if (mode !== 'won' && flow() > .15 && !rogue.on) { g.save(); g.globalCompositeOperation = 'lighter'; for (const q of pumps) { if (q.locked || q.c < .08) continue; const edge = q.dir > 0 ? gapL : gapR, n = 3, path = [[q.x, Y + 26], [q.x, Y + 44], [edge - q.dir * 4, Y + 44], [edge + q.dir * 10, Y + 10], [edge + q.dir * 10, Y - 40], [q.x, Y - 46], [q.x, Y - 26]];
+          let len = 0; const seg = path.slice(1).map((b, i) => { const l = Math.hypot(b[0] - path[i][0], b[1] - path[i][1]); len += l; return l; });
+          for (let k = 0; k < n; k++) { let u = ((phase * 70 + k * len / n + q.x * 3) % len), i = 0; while (u > seg[i]) { u -= seg[i]; i++; } const a = path[i], b = path[i + 1], f = u / seg[i]; dot(g, a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, 7, DOT.gold, q.c / L.max * flow()); } } g.restore(); }
+      /* skin */ const xs = []; for (let X = g0L - 25; X > -CW; X -= CW) xs.push(X); for (let X = g0R + 25; X < GW + CW; X += CW) xs.push(X); for (const X of xs) { const q = pumps.find(o => Math.abs(o.x - X) < 2); if (q) { const k = q.c / L.max; cell(X, CW, q.locked ? '#475569' : `rgb(${lerp(38, 250, k) | 0},${lerp(110, 204, k) | 0},${lerp(122, 92, k) | 0})`, q.locked ? 0 : k * .9, { pop: q.pop, face: q.locked ? null : k, locked: q.locked }); } else cell(X, CW, '#1f5f6b', 0); }
+      /* new cells filling the gap, the front one stretching forward */
+      for (const side of [1, -1]) { const from = side > 0 ? g0L : g0R, to = side > 0 ? gapL : gapR, filled = Math.abs(to - from); for (let d = 0; d < filled; d += CW) { const w = Math.min(CW, filled - d), X = from + side * (d + w / 2); if (w > 12) cell(X, w, '#e9a6b4', 0, { pop: w < CW ? Math.sin(phase * 9) * .25 * P : 0 }); } }
+      for (const b of bursts) if (b.drop) { g.strokeStyle = `rgba(125,211,252,${1 - b.t / 1.2})`; g.lineWidth = 3; g.beginPath(); g.ellipse(b.x, b.y + 8, 8 + b.t * 46, 3 + b.t * 12, 0, 0, 6.283); g.stroke(); } else star(g, b.x + Math.cos(b.a) * b.s * b.t, b.y + Math.sin(b.a) * b.s * b.t + 120 * b.t * b.t, 9 * (1 - b.t / 1.2), '#fcd34d', 1 - b.t / 1.2);
+      hud(g, P, `Level ${lv + 1} of ${LV.length}`);
+      if (mode === 'ready') { const q = pumps.find(o => !o.locked), k = (Math.sin(T * 5) + 1) / 2; g.strokeStyle = `rgba(252,211,77,${.9 - k * .5})`; g.lineWidth = 4; g.beginPath(); g.arc(q.x, Y, 36 + k * 12, 0, 6.283); g.stroke(); }
+      if (mode === 'won') banner(g, 'Healed!', lv < LV.length - 1 ? 'Tap for the next cut' : 'Tap to play again', stars, T - wonT); }
+    $$('.lvl[data-g="w"]').forEach(b => b.onclick = () => reset(+b.dataset.l)); reset(0);
+    return { st, step, draw }; })();
+
+  /* ————— Game 2: Grow it back ————— */
+  const G2 = (() => { const st = stage('#g-limb'), g = st.g, TX = 372, TY = 232;
+    const LV = [{ n: 11, v: 16, need: 5.2, drops: 0, say: 'Tap the salt sparkles. The skin drinks them in and makes a current.' }, { n: 5, v: 22, need: 4.6, drops: 0, say: 'Less salt in the water. Catch every sparkle!' }, { n: 9, v: 30, need: 5.0, drops: 4, say: 'Purple drops block the skin. Leave them alone.' }, { n: 10, v: 22, need: 4.8, drops: 0, wire: true, say: 'A red wire cancels the current. Tap it to pull it away!' }, { n: 9, v: 18, need: 4.2, drops: 0, frog: true, say: 'A grown-up frog leaks most of its current. Tap the tiny battery to help.' }];
+    let lv = 0, mode = 'ready', C = 0, G = 0, day = 0, T = 0, endT = 0, stars = 0, block = 0, items = [], fly = [], rings = [], phase = 0, wire = { on: false, t: 4 }, batt = 0;
+    const skinTex = mk(64, 64); const frogTex = mk(128, 128); { const t = frogTex.getContext('2d'), r = rng(8); t.fillStyle = '#4f6a2e'; t.fillRect(0, 0, 128, 128); for (let i = 0; i < 5; i++) { const X = 20 + r() * 90, Yp = 20 + r() * 90; t.fillStyle = 'rgba(170,190,110,.5)'; t.beginPath(); t.ellipse(X, Yp, 17, 13, r() * 3, 0, 6.283); t.fill(); t.fillStyle = '#1f2a14'; t.beginPath(); t.ellipse(X, Yp, 14, 10, r() * 3, 0, 6.283); t.fill(); } }
+    { const t = skinTex.getContext('2d'), r = rng(31); t.fillStyle = '#5c6a2c'; t.fillRect(0, 0, 64, 64); for (let i = 0; i < 90; i++) { t.fillStyle = r() < .5 ? `rgba(20,24,8,${.12 + r() * .3})` : `rgba(210,220,150,${.05 + r() * .1})`; t.beginPath(); t.arc(r() * 64, r() * 64, .6 + r() * 1.8, 0, 6.283); t.fill(); } }
+    const place = o => { do { o.x = 40 + Math.random() * 720; o.y = 50 + Math.random() * 350; } while (o.x < 470 && Math.abs(o.y - TY) < 110); o.a = Math.random() * 6.283; o.w = 0; return o; };
+    function reset(n) { lv = n; const L = LV[lv]; mode = 'ready'; C = G = day = block = batt = 0; wire = { on: false, t: 4 }; fly = []; rings = []; items = []; for (let i = 0; i < L.n; i++) items.push(place({ bad: false })); for (let i = 0; i < L.drops; i++) items.push(place({ bad: true })); st.say.textContent = L.say; $$('.lvl[data-g="l"]').forEach(b => press(b, +b.dataset.l === lv)); }
+    function tap(e) { const [X, Y] = st.pt(e); if (mode === 'won' || mode === 'lost') { if (T - endT > .9) reset(mode === 'won' && lv < LV.length - 1 ? lv + 1 : mode === 'won' ? 0 : lv); return; } if (mode === 'grow') return;
+      if (wire.on && Math.hypot(X - 470, Y - 150) < 60) { e.preventDefault(); wire.on = false; wire.t = 3 + Math.random() * 2.5; tone(880, .12, 'triangle'); tone(1175, .16, 'triangle', .07, .09); return; }
+      if (LV[lv].frog && Math.hypot(X - 470, Y - 340) < 58) { e.preventDefault(); if (mode === 'ready') mode = 'play'; C = Math.min(1, C + .16); batt = 1; tone(330 + C * 400, .1, 'square', .04); return; }
+      let best = null, bd = 48; for (const o of items) { if (o.w > 0) continue; const d = Math.hypot(X - o.x, Y - o.y); if (d < bd) { bd = d; best = o; } } if (!best) return; e.preventDefault(); if (mode === 'ready') mode = 'play';
+      if (best.bad) { block = 2.6; tone(140, .3, 'sawtooth', .04); best.w = 1.5; return; } if (block > 0) { tone(200, .08, 'square', .03); return; }
+      const sx = clamp(best.x, 30, TX - 14), sy = TY + (best.y < TY ? -52 : 52); fly.push({ x0: best.x, y0: best.y, x1: sx, y1: sy, t: 0 }); best.w = .7; tone(700 + Math.random() * 500, .1, 'sine', .06); }
+    st.cv.addEventListener('pointerdown', tap);
+    function step(dt) { T += dt; phase += dt; const L = LV[lv]; block = Math.max(0, block - dt);
+      for (const o of items) { if (o.w > 0) { o.w -= dt; if (o.w <= 0) place(o); continue; } o.a += (Math.random() - .5) * dt * 3; o.x += Math.cos(o.a) * L.v * dt; o.y += Math.sin(o.a) * L.v * dt; if (o.x < 30 || o.x > 770 || o.y < 40 || o.y > 410 || (o.x < 480 && Math.abs(o.y - TY) < 95)) o.a += Math.PI * .6; o.x = clamp(o.x, 30, 770); o.y = clamp(o.y, 40, 410); }
+      for (const f of fly) { f.t += dt / .28; if (f.t >= 1 && !f.done) { f.done = true; C = Math.min(1, C + (L.frog ? .06 : .24)); rings.push({ x: f.x1, y: f.y1, t: 0 }); } } fly = fly.filter(f => f.t < 1); for (const r of rings) r.t += dt; rings = rings.filter(r => r.t < .6);
+      batt *= Math.pow(.03, dt); if (mode === 'play') { if (L.wire) { wire.t -= dt; if (!wire.on && wire.t <= 0) { wire.on = true; tone(180, .25, 'sawtooth', .04); } } C = Math.max(0, C - (wire.on ? .7 : .13) * dt); const dd = dt / 1.15; day += dd; G += C * dd; if (day >= 10) { day = 10; if (G >= L.need) { mode = 'grow'; wire.on = false; fanfare(); st.say.textContent = L.frog ? 'The battery did it. Something is starting to grow.' : 'A bud has formed. Now the current fades and the arm grows.'; } else { mode = 'lost'; endT = T; tone(196, .5, 'triangle', .06); st.say.textContent = 'The skin closed over before a bud could form. Try again!'; } } }
+      else if (mode === 'grow') { C = Math.max(0, C - .5 * dt); day += dt * 6; if (day >= 40) { day = 40; mode = 'won'; endT = T; const k = G / L.need; stars = k > 1.32 ? 3 : k > 1.14 ? 2 : 1; award('l' + (lv + 1), stars); fanfare(); st.say.textContent = L.frog ? 'Part of an arm grew back. A tiny battery has done this for real frogs.' : 'A new arm, small and pale at first. Real newts take about six weeks.'; } } }
+    function limb(x0, y0, x1, y1, w0, w1, fill) { const a = Math.atan2(y1 - y0, x1 - x0), nx = -Math.sin(a), ny = Math.cos(a); g.beginPath(); g.moveTo(x0 + nx * w0, y0 + ny * w0); g.lineTo(x1 + nx * w1, y1 + ny * w1); g.arc(x1, y1, w1, a + Math.PI / 2, a - Math.PI / 2, true); g.lineTo(x0 - nx * w0, y0 - ny * w0); g.closePath(); g.fillStyle = fill; g.fill(); }
+    function draw() { g.setTransform(2, 0, 0, 2, 0, 0); const L = LV[lv];
+      const bg = g.createLinearGradient(0, 0, GW, GH); bg.addColorStop(0, '#0f4a50'); bg.addColorStop(.6, '#0a2c3c'); bg.addColorStop(1, '#071a2a'); g.fillStyle = bg; g.fillRect(0, 0, GW, GH);
+      g.save(); g.globalCompositeOperation = 'lighter'; for (let i = 0; i < 9; i++) { const X = (i * 131 + Math.sin(T * .3 + i) * 40 + 60) % GW, Yb = (i * 83 + Math.cos(T * .25 + i * 2) * 30 + 40) % GH, R = 90 + (i % 3) * 40, c = g.createRadialGradient(X, Yb, 0, X, Yb, R); c.addColorStop(0, 'rgba(120,230,215,.09)'); c.addColorStop(1, 'rgba(120,230,215,0)'); g.fillStyle = c; g.fillRect(X - R, Yb - R, R * 2, R * 2); } g.restore();
+      /* shadow, then the arm */ g.save(); g.translate(14, 22); g.globalAlpha = .28; limb(-30, 205, TX, TY, 62, 50, '#000'); g.restore();
+      const tex = L.frog ? frogTex : skinTex, grown = (mode === 'grow' || mode === 'won' ? ease((day - 10) / 30) : 0) * (L.frog ? .42 : 1), bud = clamp(G / L.need, 0, 1), pale = `rgb(${lerp(244, 196, grown * .6) | 0},${lerp(196, 190, grown * .6) | 0},${lerp(186, 130, grown * .6) | 0})`;
+      if (grown > 0) { const len = 30 + 190 * grown, ex = TX + len, ey = TY + 26 * grown, wr = lerp(40, 26, grown), fk = ease((grown - .45) / .5); g.save(); g.translate(14, 22); g.globalAlpha = .22; limb(TX - 10, TY, ex, ey, 44, wr, '#000'); g.restore();
+        if (fk > 0 && !L.frog) for (const [da, fl] of [[-.6, .7], [-.2, 1], [.18, .95], [.56, .68]]) { const a = .12 + da, fx = ex + Math.cos(a) * (wr * .6), fy = ey + Math.sin(a) * (wr * .6); limb(fx, fy, fx + Math.cos(a) * 58 * fl * fk, fy + Math.sin(a) * 58 * fl * fk, 9, 7.5, pale); }
+        limb(TX - 10, TY, ex, ey, 44, wr, pale); g.beginPath(); g.ellipse(ex, ey, wr * (1 + .25 * ease((grown - .3) / .4)), wr * (1 + .12 * grown), .12, 0, 6.283); g.fill(); }
+      else if (mode !== 'ready' || true) { const r = 10 + 34 * bud; g.fillStyle = mode === 'lost' ? '#6b7436' : day < .6 && mode !== 'ready' ? '#c2414b' : pale; g.beginPath(); g.ellipse(TX + r * .25, TY, r * .8 + 6, 44 + bud * 2, .06, 0, 6.283); g.fill(); if (mode === 'ready') { g.fillStyle = '#c2414b'; g.beginPath(); g.ellipse(TX + 6, TY, 12, 44, .06, 0, 6.283); g.fill(); g.fillStyle = '#f3e9d2'; g.beginPath(); g.ellipse(TX + 8, TY, 5, 13, .06, 0, 6.283); g.fill(); } }
+      limb(-30, 205, TX, TY, 62, 50, g.createPattern(tex, 'repeat')); g.save(); g.globalCompositeOperation = 'soft-light'; const sh = g.createLinearGradient(0, TY - 62, 0, TY + 62); sh.addColorStop(0, 'rgba(255,255,255,.55)'); sh.addColorStop(.45, 'rgba(255,255,255,0)'); sh.addColorStop(1, 'rgba(0,0,0,.6)'); limb(-30, 205, TX, TY, 62, 50, sh); g.restore();
+      if (block > 0) { g.save(); g.globalAlpha = .45 * Math.min(1, block); limb(-30, 205, TX, TY, 62, 50, '#7c3aed'); g.restore(); }
+      if (wire.on) { /* a wire carrying an opposing current */ const k = (Math.sin(T * 12) + 1) / 2; g.save(); g.strokeStyle = '#ef4444'; g.lineWidth = 6; g.lineCap = 'round'; g.shadowColor = 'rgba(255,80,80,.9)'; g.shadowBlur = 12 + k * 14; g.beginPath(); g.moveTo(560, -10); g.bezierCurveTo(540, 60, 500, 90, 470, 150); g.lineTo(TX + 40, TY - 10); g.stroke(); g.fillStyle = '#fecaca'; g.beginPath(); g.arc(TX + 40, TY - 10, 7, 0, 6.283); g.fill(); g.restore(); g.strokeStyle = `rgba(255,255,255,${.4 + k * .5})`; g.lineWidth = 3; g.beginPath(); g.arc(470, 150, 30 + k * 8, 0, 6.283); g.stroke(); }
+      if (L.frog) { /* an implanted battery, drawn large so small fingers can find it */ const by = 340, s = 1 + batt * .15; g.save(); g.translate(470, by); g.scale(s, s); g.shadowColor = 'rgba(252,211,77,.8)'; g.shadowBlur = 10 + batt * 26; g.fillStyle = '#e2e8f0'; rr(g, -34, -20, 68, 40, 8); g.fill(); g.shadowBlur = 0; g.fillStyle = '#94a3b8'; g.fillRect(34, -8, 7, 16); g.fillStyle = '#16a34a'; g.fillRect(-28, -14, 56 * clamp(C, .08, 1), 28); g.fillStyle = '#0f172a'; g.font = '700 20px "Space Grotesk",sans-serif'; g.textAlign = 'center'; g.fillText('+', 22, 7); g.restore(); g.strokeStyle = 'rgba(226,232,240,.7)'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(450, by - 20); g.quadraticCurveTo(420, 290, TX + 6, TY + 30); g.stroke(); }
+      /* current out of the stump and back to the skin */
+      if (C > .03 && mode !== 'won') { g.save(); g.globalCompositeOperation = 'lighter'; const n = Math.round(C * 34), bx = TX + 14 + 34 * bud; for (let i = 0; i < n; i++) { const u = (phase * .28 + i / n) % 1, side = i % 2 ? 1 : -1, reach = 60 + (i * 37 % 110), v = 1 - u, p0 = [bx, TY + side * (i % 5) * 6], p1 = [bx + reach, TY + side * reach * .5], p2 = [TX - 40, TY + side * (90 + reach)], p3 = [TX - 150 - (i * 53 % 160), TY + side * 58];
+          const X = v * v * v * p0[0] + 3 * v * v * u * p1[0] + 3 * v * u * u * p2[0] + u * u * u * p3[0], Yp = v * v * v * p0[1] + 3 * v * v * u * p1[1] + 3 * v * u * u * p2[1] + u * u * u * p3[1]; dot(g, X, Yp, 6, DOT.gold, Math.sin(Math.PI * u) * Math.min(1, C * 1.6)); } g.restore(); }
+      for (const o of items) { if (o.w > 0) continue; const tw = .75 + .25 * Math.sin(T * 4 + o.x); if (o.bad) { g.fillStyle = 'rgba(167,110,255,.95)'; g.beginPath(); g.moveTo(o.x, o.y - 17); g.quadraticCurveTo(o.x + 15, o.y + 4, o.x, o.y + 13); g.quadraticCurveTo(o.x - 15, o.y + 4, o.x, o.y - 17); g.fill(); g.fillStyle = 'rgba(255,255,255,.5)'; g.beginPath(); g.arc(o.x - 4, o.y + 2, 3, 0, 6.283); g.fill(); }
+        else { g.save(); g.globalCompositeOperation = 'lighter'; dot(g, o.x, o.y, 22 * tw, DOT.sky, .8); g.restore(); g.fillStyle = '#f0fbff'; g.beginPath(); for (let i = 0; i < 8; i++) { const r = i % 2 ? 4 : 13 * tw, t = i * Math.PI / 4 + T * .6; g.lineTo(o.x + Math.cos(t) * r, o.y + Math.sin(t) * r); } g.closePath(); g.fill(); } }
+      for (const f of fly) { const k = ease(f.t); dot(g, lerp(f.x0, f.x1, k), lerp(f.y0, f.y1, k), 12, DOT.sky, 1); } for (const r of rings) { g.strokeStyle = `rgba(125,211,252,${1 - r.t / .6})`; g.lineWidth = 3; g.beginPath(); g.arc(r.x, r.y, 6 + r.t * 50, 0, 6.283); g.stroke(); }
+      hud(g, C, `Day ${Math.floor(day)}`);
+      /* the first ten days are the ones that count */ g.fillStyle = 'rgba(3,8,18,.6)'; g.fillRect(18, 52, 210, 22); g.fillStyle = 'rgba(255,255,255,.12)'; g.fillRect(26, 60, 194, 6); g.fillStyle = '#5eead4'; g.fillRect(26, 60, 194 * clamp(G / L.need, 0, 1), 6); g.fillStyle = '#fff'; g.fillRect(26 + 193, 56, 2, 14);
+      if (mode === 'ready') { const o = items.find(q => !q.bad), k = (Math.sin(T * 5) + 1) / 2; g.strokeStyle = `rgba(252,211,77,${.9 - k * .5})`; g.lineWidth = 4; g.beginPath(); g.arc(o.x, o.y, 28 + k * 12, 0, 6.283); g.stroke(); }
+      if (mode === 'won') banner(g, L.frog ? 'Part of it grew!' : 'It grew back!', lv < LV.length - 1 ? 'Tap for the next pond' : 'Tap to play again', stars, T - endT); if (mode === 'lost') banner(g, 'No bud this time', 'Tap to try again', -1, T - endT); }
+    $$('.lvl[data-g="l"]').forEach(b => b.onclick = () => reset(+b.dataset.l)); reset(0);
+    return { st, step, draw }; })();
+
+  let lastT = performance.now(); function loop(now) { const dt = Math.min(.05, (now - lastT) / 1000); lastT = now; for (const G of [G1, G2]) if (G.st.vis) { G.step(dt); G.draw(); } requestAnimationFrame(loop); } G1.draw(); G2.draw(); requestAnimationFrame(loop);
+
+  /* ————— puzzles: guess first, then watch the stage settle it ————— */
+  const setNa = v => { const el = $('#l-na'); el.value = v; el.dispatchEvent(new Event('input')); }, setBtn = (id, on) => { const b = $(id); if ((b.getAttribute('aria-pressed') === 'true') !== on) b.click(); };
+  const limbFresh = () => { Limb.setAnimal('newt'); setNa(1.7); setBtn('#l-amil', false); setBtn('#l-nerve', false); setBtn('#l-null', false); };
+  const PZ = { p1: { bench: 'wound', a: 1, setup() { steps.cut(); }, watch: 'Watch the gold dots under the skin on each side of the cut.', done: t => t > 5, why: 'Under the skin the current runs towards the cut from both sides, pours out through it, and returns across the surface.' },
+    p2: { bench: 'wound', a: 1, setup() { steps.heal(); }, watch: 'Keep an eye on “Field at the wound edge” as the gap closes.', done: () => Wound.s.c >= 1, why: 'Once new skin covers the wound the leak is sealed, and the field at the edge falls to about zero.' },
+    p3: { bench: 'wound', a: 2, setup() { steps.age(); }, watch: 'This is older skin. Compare the field at the edge with the 143 mV/mm you saw before.', done: t => t > 6, why: 'Older skin has about half the battery, so the field is about half as strong and the model closes the wound more slowly.' },
+    p4: { bench: 'limb', a: 2, setup() { limbFresh(); setNa(8); Limb.cut(); go('#limb'); }, watch: 'Sodium is now 8 mM. Read the current at the stump tip.', done: () => Limb.s.day >= 3, why: 'About five times. In ordinary pond water the newt current peaks near 50 µA/cm²; at 8 mM sodium it is about 250.' },
+    p5: { bench: 'limb', num: 49, setup() { limbFresh(); setBtn('#l-amil', true); Limb.cut(); go('#limb'); }, watch: 'Amiloride is on the skin. The current has dropped to about a tenth.', done: () => Limb.s.day >= 3, why: '49 in 100 regrew normally. 36 did not regrow at all and 15 grew malformed limbs (Borgens and others, 1979). So the current matters, but it is not the whole story.' },
+    p6: { bench: 'limb', order: [1, 3, 4, 0, 2], setup() { limbFresh(); Limb.cut(); go('#limb'); }, watch: 'Follow the stage names on the timeline under the limb.', done: () => Limb.s.day >= 30, why: 'Thin skin first, then a bud of unspecialised cells, a cone, a flat hand plate, and fingers last.' } };
+  let active = null, startT = 0;
+  function finish(id, ok) { const c = $('#' + id), P = PZ[id]; c.classList.add('done'); c.querySelector('.pz-why').innerHTML = `<b>${ok ? 'You called it.' : 'Not this time.'}</b> ${P.why}`; if (ok) { award(id, 1); fanfare(); } }
+  $$('.pz').forEach(c => { const id = c.id, P = PZ[id], test = c.querySelector('.pz-test'); let guess = null;
+    const ready = () => { test.hidden = false; c.classList.remove('done'); c.querySelector('.pz-why').textContent = ''; };
+    c.querySelectorAll('.pz-opt').forEach((b, i) => b.onclick = () => { guess = i; c.querySelectorAll('.pz-opt').forEach(o => press(o, o === b)); ready(); tone(520, .08); });
+    const num = c.querySelector('input[type=range]'); if (num) { const out = c.querySelector('output'); num.oninput = () => { out.textContent = num.value; guess = +num.value; ready(); }; }
+    const seq = []; c.querySelectorAll('.pz-ord').forEach(b => b.onclick = () => { const i = +b.dataset.i; if (seq.includes(i)) return; seq.push(i); b.querySelector('i').textContent = seq.length; press(b, true); tone(440 + seq.length * 60, .08); if (seq.length === 5) { guess = seq.slice(); ready(); } });
+    const clr = c.querySelector('.pz-clear'); if (clr) clr.onclick = () => { seq.length = 0; guess = null; c.querySelectorAll('.pz-ord').forEach(b => { b.querySelector('i').textContent = ''; press(b, false); }); test.hidden = true; };
+    test.onclick = () => { if (guess == null) return; P.setup(); go('#' + P.bench); active = { id, guess, P }; startT = performance.now(); const bar = $('#coach-' + P.bench); bar.hidden = false; bar.querySelector('span').textContent = `Puzzle ${id.slice(1)} · ${P.watch}`; bar.querySelector('button').hidden = true; }; });
+  setInterval(() => { if (!active) return; const { id, guess, P } = active, t = (performance.now() - startT) / 1000; if (t < 3 || !P.done(t)) return; const ok = P.num != null ? Math.abs(guess - P.num) <= 10 : P.order ? guess.join() === P.order.join() : guess === P.a;
+    finish(id, ok); const bar = $('#coach-' + P.bench), btn = bar.querySelector('button'); bar.querySelector('span').textContent = `${ok ? '★ You called it.' : 'Not this time.'} ${P.why}`; btn.hidden = false; btn.onclick = () => { bar.hidden = true; $('#' + id).scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'center' }); }; active = null; }, 300);
+
+  /* ————— quick quiz under each simulation: one question at a time, try until right ————— */
+  const QZ = { q1: [['Your skin works a bit like a…', ['magnet', 'battery', 'sponge'], 1, 'Skin cells pump salt inwards. That charges the skin like a small battery.'], ['When the skin is cut, the current under it flows…', ['towards the cut', 'away from the cut', 'nowhere at all'], 0, 'It runs towards the cut from both sides and leaks out through the gap.'], ['When new skin has covered the cut, the current…', ['gets stronger', 'keeps going for ever', 'stops'], 2, 'The leak is sealed, so the current stops. That is how the skin knows the job is done.']],
+    q2: [['Which animal can grow back a whole leg?', ['A grown-up frog', 'A newt', 'A mouse'], 1, 'Newts and other salamanders can. Grown-up frogs and mice heal over with a scar.'], ['Where does a newt’s skin get the salt that drives its current?', ['From the pond water', 'From its bones', 'From sunlight'], 0, 'The skin takes sodium in from the water. More sodium in the water gave a stronger current.'], ['What forms at the tip before the new limb grows?', ['A scab that falls off', 'A finished bone', 'A bud of young cells'], 2, 'It is called a blastema: a bud of cells that have not yet decided what to become.']] };
+  for (const id in QZ) { const box = $('#' + id), h = box.querySelector('h3'), qa = box.querySelector('.qa'), fb = box.querySelector('.qf'), nx = box.querySelector('.qn .btn'), cnt = box.querySelector('.qn span'); let i = 0, first = 0, tries = 0;
+    const show = () => { const [q, opts, a, why] = QZ[id][i]; tries = 0; h.textContent = q; fb.textContent = ''; nx.hidden = true; cnt.textContent = `Question ${i + 1} of 3`; qa.innerHTML = ''; opts.forEach((o, k) => { const b = document.createElement('button'); b.className = 'btn'; b.textContent = o; b.onclick = () => { if (!nx.hidden) return; if (k === a) { b.classList.add('yes'); if (!tries) first++; fb.innerHTML = `<b>Yes.</b> ${why}`; tone(660, .1); tone(880, .14, 'sine', .07, .09); nx.hidden = false; nx.textContent = i < 2 ? 'Next question' : 'See my score'; nx.focus(); } else { tries++; b.classList.add('no'); b.disabled = true; fb.innerHTML = '<b>Not that one.</b> Have another go.'; tone(200, .12, 'triangle', .05); } }; qa.appendChild(b); }); };
+    nx.onclick = () => { if (i < 2) { i++; show(); return; } if (i === 2) { i = 3; h.textContent = first === 3 ? 'Three out of three, first try!' : `${first} out of 3 on the first try`; qa.innerHTML = ''; fb.textContent = first === 3 ? 'You earned the quiz star.' : 'Get all three first time to earn the star.'; cnt.textContent = ''; nx.textContent = 'Play the quiz again'; if (first === 3) { award(id, 1); fanfare(); } return; } i = 0; first = 0; show(); };
+    show(); }
+  render(); return { store, award };
 })();
 </script>
 </body>
