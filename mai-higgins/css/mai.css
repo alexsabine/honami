@@ -1,0 +1,31 @@
+/* Front page */
+#tab-mai .hero{background:
+  radial-gradient(90% 70% at 75% 20%,rgba(255,214,130,.10),transparent 60%),
+  repeating-linear-gradient(91deg,rgba(255,255,255,.012) 0 2px,transparent 2px 7px),
+  linear-gradient(180deg,#1b1712,#0f0d0a);color:var(--pale);padding:clamp(34px,6vw,76px) 0 clamp(36px,6vw,70px)}
+#tab-mai .hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(220px,360px);gap:clamp(24px,6vw,80px);align-items:center}
+@media (max-width:760px){#tab-mai .hero-grid{grid-template-columns:1fr}#tab-mai .hero-plate{max-width:300px;margin:0 auto}}
+#tab-mai .hero h1{font-size:clamp(58px,10.5vw,132px);line-height:.92;margin:6px 0 22px;font-style:italic}
+#tab-mai .hero .caps{color:var(--leaf)}
+#tab-mai .hero .lead{color:#e9dcb6;max-width:34em}
+#tab-mai .hero .btn{border-color:var(--leaf);color:var(--bright)}
+#tab-mai .hero .btn:hover{background:var(--leaf);color:var(--japan)}
+#tab-mai .hero .verse{margin:34px 0 0;font:italic 400 clamp(24px,3vw,34px)/1.2 var(--fell);color:var(--leaf)}
+#tab-mai .hero-plate{padding:10px;border-width:2px}
+#tab-mai .shimmer-wrap{position:relative;overflow:hidden;line-height:0}
+#tab-mai .gold-sheen{position:absolute;inset:0;--mx:50%;--my:30%;
+  background:radial-gradient(circle 150px at var(--mx) var(--my),rgba(255,244,190,1),rgba(255,205,90,.75) 40%,rgba(255,190,60,0) 100%);
+  -webkit-mask:url(../img/mai/whole-gold.png) center/100% 100% no-repeat;mask:url(../img/mai/whole-gold.png) center/100% 100% no-repeat;
+  mix-blend-mode:screen;opacity:0;transition:opacity .5s;pointer-events:none}
+#tab-mai .gold-sheen.lit{opacity:1}
+@media (hover:none){#tab-mai .gold-sheen{opacity:.0}}
+#tab-mai .doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:clamp(14px,2vw,22px);margin-top:26px}
+#tab-mai .door{display:flex;flex-direction:column;text-decoration:none;padding:16px 18px 20px;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+#tab-mai .door:hover{transform:translateY(-5px);box-shadow:0 34px 44px -30px rgba(15,13,10,.85)}
+#tab-mai .door-img{display:block;height:190px;margin:-2px -4px 16px;background-size:cover;border:1px solid var(--gold);filter:saturate(.92) brightness(.92);transition:filter .5s}
+#tab-mai .door:hover .door-img{filter:saturate(1.1) brightness(1.08)}
+#tab-mai .door h3{font-size:34px;margin:0 0 8px}
+#tab-mai .door p{font-size:16.5px;line-height:1.5;margin:0 0 14px;flex:1}
+#tab-mai .door-go{font:400 14px/1 var(--caps);letter-spacing:.12em;color:var(--leaf);align-self:flex-start;border-bottom:1px solid var(--leaf);padding-bottom:3px}
+#tab-mai .door:hover .door-go{color:var(--bright)}
+#tab-mai .name-card p{max-width:none}

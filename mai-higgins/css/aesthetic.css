@@ -1,0 +1,142 @@
+/* Aesthetic tab — everything scoped under #tab-aesthetic */
+#tab-aesthetic .ae-jump{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+#tab-aesthetic h2{margin-bottom:.35em}
+#tab-aesthetic h2+.lead,#tab-aesthetic .caps+h2{margin-top:0}
+#tab-aesthetic q,#tab-aesthetic blockquote{font-family:var(--fell);font-style:italic}
+#tab-aesthetic blockquote{margin:12px 0 14px;padding:8px 16px;border-left:3px solid var(--leaf);background:rgba(224,174,53,.09);font-size:19px;line-height:1.45;max-width:60ch}
+#tab-aesthetic blockquote cite{display:block;font:400 13.5px/1.3 var(--caps);letter-spacing:.08em;font-style:normal;color:var(--gold);margin-top:6px}
+#tab-aesthetic .lacquer blockquote{color:var(--bright);background:rgba(224,174,53,.08)}
+#tab-aesthetic .lacquer blockquote cite{color:var(--leaf)}
+#tab-aesthetic .zh{font-family:"Noto Serif CJK SC","Songti SC","SimSun","Yu Mincho","Hiragino Mincho ProN",serif;font-style:normal;white-space:nowrap}
+
+/* ── 1. the map ─────────────────────────────── */
+#tab-aesthetic .ae-map{display:grid;grid-template-columns:230px minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start;margin-top:26px}
+#tab-aesthetic .ae-nav{position:sticky;top:72px}
+#tab-aesthetic .ae-navclock{position:relative;display:block;width:190px;margin:0 auto;border:1px solid rgba(224,174,53,.5)}
+#tab-aesthetic .ae-navclock img{width:100%;height:auto;display:block}
+#tab-aesthetic .ae-zone{position:absolute;border:1px solid rgba(255,233,166,.55);background:rgba(224,174,53,0);cursor:pointer;padding:0;transition:background .3s,box-shadow .3s,border-color .3s}
+#tab-aesthetic .ae-zone span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:400 12.5px/1 var(--caps);letter-spacing:.1em;color:var(--bright);background:rgba(15,13,10,.82);padding:5px 7px;border:1px solid var(--leaf);white-space:nowrap;opacity:.92}
+#tab-aesthetic .ae-zone:hover{background:rgba(255,220,130,.16);box-shadow:0 0 16px rgba(255,220,130,.5),inset 0 0 12px rgba(255,220,130,.35)}
+#tab-aesthetic .ae-zone[aria-pressed="true"]{border:2px solid var(--bright);box-shadow:0 0 14px rgba(255,220,130,.55)}
+#tab-aesthetic .ae-zone[aria-pressed="true"] span{background:var(--leaf);color:var(--japan)}
+#tab-aesthetic .ae-more{display:grid;gap:6px;margin-top:12px}
+#tab-aesthetic .ae-more .btn{width:100%;justify-content:flex-start;text-align:left}
+#tab-aesthetic .ae-stagewrap{min-width:0}
+#tab-aesthetic .ae-stagehead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 18px;margin-bottom:12px}
+#tab-aesthetic .ae-stagehead h3{margin:0}
+#tab-aesthetic .ae-stage{position:relative;margin:0 auto;border:1px solid var(--gold);box-shadow:0 0 0 4px var(--japan),0 0 0 5px rgba(224,174,53,.6);background:#0b0907;transition:opacity .35s}
+#tab-aesthetic .ae-stage.swap{opacity:0}
+#tab-aesthetic .ae-stage img{display:block;width:100%;height:auto}
+#tab-aesthetic .ae-cap{margin:14px auto 0;font:italic 400 15.5px/1.45 var(--fell);color:#bfb089;max-width:62ch}
+#tab-aesthetic .ae-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+#tab-aesthetic .ae-list button{font:400 14.5px/1.2 var(--body);color:var(--pale);background:none;border:1px solid rgba(224,174,53,.4);padding:6px 10px;cursor:pointer;transition:border-color .2s,color .2s,background .2s}
+#tab-aesthetic .ae-list button:hover,#tab-aesthetic .ae-list button.hot{border-color:var(--bright);color:var(--japan);background:var(--leaf)}
+
+/* hotspot: a small gold lozenge that breathes; shimmers on hover */
+#tab-aesthetic .ae-spot{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;padding:0;border:0;background:none;cursor:pointer;z-index:2}
+#tab-aesthetic .ae-spot i{position:absolute;left:50%;top:50%;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;transform:rotate(45deg);
+  background:linear-gradient(135deg,#a87512 0%,#e0ae35 30%,#fff3c4 50%,#e0ae35 70%,#a87512 100%);background-size:300% 300%;background-position:100% 100%;
+  border:1px solid #fff3c4;box-shadow:0 0 0 2px rgba(15,13,10,.85),0 0 10px rgba(255,220,130,.55);transition:transform .25s,background-position .9s,box-shadow .3s}
+#tab-aesthetic .ae-spot::after{content:"";position:absolute;left:50%;top:50%;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;transform:rotate(45deg);border:1px solid rgba(255,233,166,.9);animation:ae-ring 2.8s ease-out infinite;pointer-events:none}
+#tab-aesthetic .ae-spot:nth-of-type(3n)::after{animation-delay:.9s}
+#tab-aesthetic .ae-spot:nth-of-type(3n+1)::after{animation-delay:1.8s}
+@keyframes ae-ring{0%{transform:rotate(45deg) scale(1);opacity:.9}70%,100%{transform:rotate(45deg) scale(2.7);opacity:0}}
+#tab-aesthetic .ae-spot:hover i,#tab-aesthetic .ae-spot:focus-visible i,#tab-aesthetic .ae-spot.hot i{transform:rotate(45deg) scale(1.55);background-position:0 0;box-shadow:0 0 0 2px rgba(15,13,10,.85),0 0 22px 4px rgba(255,230,150,.9)}
+#tab-aesthetic .ae-spot.seen i{border-color:#e0ae35;box-shadow:0 0 0 2px rgba(15,13,10,.85)}
+#tab-aesthetic .ae-spot.seen::after{animation:none;opacity:0}
+#tab-aesthetic .ae-count{font:400 14px/1.2 var(--caps);letter-spacing:.08em;color:var(--leaf)}
+@media (max-width:820px){
+  #tab-aesthetic .ae-map{grid-template-columns:1fr}
+  #tab-aesthetic .ae-nav{position:static;display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:start}
+  #tab-aesthetic .ae-navclock{width:96px;margin:0}
+  #tab-aesthetic .ae-zone span{font-size:10.5px;padding:3px 4px;letter-spacing:.04em}
+  #tab-aesthetic .ae-more{margin-top:0}
+  #tab-aesthetic .ae-spot{width:38px;height:38px;margin:-19px 0 0 -19px}
+}
+
+/* drawer content (the drawer itself lives outside the tab, so these are prefixed classes) */
+.ae-d .ae-crop{width:100%;aspect-ratio:4/3;border:1px solid var(--gold);background-color:#0b0907;background-repeat:no-repeat;margin:8px 0 14px;box-shadow:inset 0 0 30px rgba(0,0,0,.5)}
+.ae-d h4{font:400 14px/1.2 var(--caps);letter-spacing:.1em;color:var(--leaf);margin:16px 0 4px}
+.ae-d p{font-size:16.5px;line-height:1.55;margin-bottom:.6em}
+.ae-d .zh{font-family:"Noto Serif CJK SC","Songti SC","SimSun","Yu Mincho","Hiragino Mincho ProN",serif;font-size:1.08em;color:var(--bright);white-space:nowrap}
+.ae-d blockquote{margin:8px 0 10px;padding:6px 12px;border-left:3px solid var(--leaf);background:rgba(224,174,53,.08);font:italic 400 17px/1.45 var(--fell);color:var(--bright)}
+.ae-d blockquote cite{display:block;font:400 12.5px/1.3 var(--caps);letter-spacing:.08em;color:var(--leaf);margin-top:4px;font-style:normal}
+.ae-d .cite{color:#a99a72;margin-top:14px;border-top:1px solid rgba(224,174,53,.3);padding-top:10px}
+.ae-d .cite a{color:#cdbf95}
+.ae-d figure img{background:#f3ecd8}
+.ae-d figcaption{font:italic 400 14px/1.4 var(--fell);color:#bfb089;margin:-4px 0 10px}
+.ae-d .honest{font-size:15.5px}
+.ae-d .row{margin-top:12px}
+
+/* ── 2. how it was made + the painting ─────────────────────────────── */
+#tab-aesthetic .ae-make{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,470px);gap:clamp(20px,4vw,48px);align-items:start;margin-top:22px}
+#tab-aesthetic .ae-paint{position:sticky;top:70px}
+#tab-aesthetic .ae-canvasbox{position:relative;border:1px solid var(--gold);box-shadow:0 0 0 4px var(--japan),0 0 0 5px rgba(224,174,53,.6);background:#0b0907;line-height:0}
+#tab-aesthetic .ae-canvasbox canvas{display:block;width:100%;height:auto;aspect-ratio:1/1.02;touch-action:pan-y}
+#tab-aesthetic .ae-brush{position:absolute;left:0;top:0;width:46px;height:46px;margin:-41px 0 0 -5px;pointer-events:none;opacity:0;transition:opacity .3s;will-change:transform;filter:drop-shadow(0 3px 3px rgba(0,0,0,.6))}
+#tab-aesthetic .ae-brush.on{opacity:1}
+#tab-aesthetic .ae-stagetag{position:absolute;left:8px;bottom:8px;font:400 13px/1 var(--caps);letter-spacing:.1em;color:var(--bright);background:rgba(15,13,10,.82);border:1px solid var(--leaf);padding:6px 8px;line-height:1.1}
+#tab-aesthetic .ae-big{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(15,13,10,.35);border:0;cursor:pointer;transition:opacity .4s}
+#tab-aesthetic .ae-big.off{opacity:0;pointer-events:none}
+#tab-aesthetic .ae-big span{font:400 16px/1.2 var(--caps);letter-spacing:.12em;color:var(--bright);background:var(--japan);border:1px solid var(--gold);box-shadow:inset 0 0 0 3px var(--japan),inset 0 0 0 4px rgba(224,174,53,.6),0 0 26px rgba(255,220,130,.45);padding:16px 22px}
+#tab-aesthetic .ae-big:hover span{background:var(--japan3);color:#fff6d6}
+#tab-aesthetic .ae-ctl{display:flex;gap:8px;align-items:center;margin-top:14px}
+#tab-aesthetic .ae-ctl input{flex:1;min-width:0}
+#tab-aesthetic .ae-ticks{display:flex;margin-top:2px;border:1px solid rgba(224,174,53,.45)}
+#tab-aesthetic .ae-ticks button{flex:1 1 0;min-width:0;font:400 11.5px/1.15 var(--caps);letter-spacing:.04em;color:#cdbf95;background:none;border:0;border-right:1px solid rgba(224,174,53,.3);padding:7px 2px;cursor:pointer;overflow:hidden;text-overflow:ellipsis}
+#tab-aesthetic .ae-ticks button:last-child{border-right:0}
+#tab-aesthetic .ae-ticks button:hover{color:var(--bright)}
+#tab-aesthetic .ae-ticks button.on{background:var(--leaf);color:var(--japan)}
+#tab-aesthetic .ae-steps{display:grid;gap:0;counter-reset:st}
+#tab-aesthetic .ae-step{border-top:1px solid rgba(224,174,53,.3);padding:0;transition:background .3s}
+#tab-aesthetic .ae-step:last-child{border-bottom:1px solid rgba(224,174,53,.3)}
+#tab-aesthetic .ae-step>button{display:grid;grid-template-columns:38px 1fr auto;gap:10px;align-items:baseline;width:100%;text-align:left;background:none;border:0;color:var(--pale);font:inherit;padding:13px 6px;cursor:pointer}
+#tab-aesthetic .ae-step>button b{font:400 22px/1 var(--fell);color:var(--leaf)}
+#tab-aesthetic .ae-step>button strong{font:400 20px/1.2 var(--fell);color:var(--bright)}
+#tab-aesthetic .ae-step>button em{font:italic 400 15px/1.3 var(--fell);color:#bfb089}
+#tab-aesthetic .ae-step>button:hover strong{color:#fff6d6}
+#tab-aesthetic .ae-step .body{display:none;padding:0 6px 14px 54px}
+#tab-aesthetic .ae-step.on{background:rgba(224,174,53,.07)}
+#tab-aesthetic .ae-step.on .body{display:block}
+#tab-aesthetic .ae-step .body p{font-size:16.5px;line-height:1.55}
+@media (max-width:900px){
+  #tab-aesthetic .ae-make{grid-template-columns:1fr}
+  #tab-aesthetic .ae-paint{position:static;order:-1;max-width:470px;margin:0 auto;width:100%}
+  #tab-aesthetic .ae-step .body{padding-left:8px}
+}
+
+/* ── 3. three lacquers ─────────────────────────────── */
+#tab-aesthetic .ae-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,22px);margin-top:22px}
+#tab-aesthetic .ae-three .lacquer{padding:22px 20px 20px}
+#tab-aesthetic .ae-three .pic{height:170px;border:1px solid var(--gold);background:#0b0907 center/cover no-repeat;margin:4px 0 6px}
+#tab-aesthetic .ae-three .credit{font:italic 400 13px/1.35 var(--fell);color:#a99a72;margin-bottom:12px;min-height:3.9em}
+#tab-aesthetic .ae-three .credit a{color:#cdbf95}
+#tab-aesthetic .ae-three dl{margin:0}
+#tab-aesthetic .ae-three dt{font:400 13px/1.2 var(--caps);letter-spacing:.1em;color:var(--leaf);margin-top:12px}
+#tab-aesthetic .ae-three dd{margin:3px 0 0;font-size:16px;line-height:1.5;color:#e9dcb6}
+@media (max-width:900px){#tab-aesthetic .ae-three{grid-template-columns:1fr}#tab-aesthetic .ae-three .credit{min-height:0}}
+#tab-aesthetic .ae-plates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0 6px}
+#tab-aesthetic .ae-plates .plate{padding:7px;cursor:zoom-in}
+#tab-aesthetic .ae-plates .plate img{aspect-ratio:3/4;object-fit:cover;object-position:top}
+#tab-aesthetic .ae-swatches{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 14px}
+#tab-aesthetic .ae-swatches span{display:inline-flex;align-items:flex-end;width:92px;height:64px;padding:5px 7px;border:1px solid var(--gold);box-shadow:inset 0 0 0 3px rgba(0,0,0,.25),inset 0 0 0 4px rgba(224,174,53,.55);font:400 12.5px/1.1 var(--caps);letter-spacing:.08em;color:#ffe9a6}
+
+/* ── 5. the bench ─────────────────────────────── */
+#tab-aesthetic .ae-bench{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(18px,4vw,44px);align-items:start;margin-top:18px}
+#tab-aesthetic .ae-door{position:relative;aspect-ratio:1/2.3;border:2px solid var(--gold);box-shadow:inset 0 0 0 7px var(--g,#0f0d0a),inset 0 0 0 8px var(--leaf),inset 0 0 0 14px var(--g,#0f0d0a),inset 0 0 0 15px rgba(224,174,53,.7),0 24px 40px -28px rgba(15,13,10,.8);
+  background:radial-gradient(120% 70% at 30% 0%,rgba(255,235,190,.13),transparent 60%),var(--g,#0f0d0a);cursor:crosshair;overflow:hidden;transition:background-color .5s;touch-action:manipulation}
+#tab-aesthetic .ae-door svg{position:absolute;overflow:visible;pointer-events:none;animation:ae-pop .5s cubic-bezier(.2,1.4,.4,1) both;filter:drop-shadow(0 0 5px rgba(255,220,130,.45))}
+@keyframes ae-pop{from{opacity:0;transform:translate(-50%,-50%) scale(.3)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+#tab-aesthetic .ae-door .hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px;font:italic 400 16px/1.4 var(--fell);color:rgba(255,233,166,.7);pointer-events:none}
+#tab-aesthetic .ae-stamps{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+#tab-aesthetic .ae-stamps button{width:64px;height:64px;background:var(--japan);border:1px solid rgba(224,174,53,.5);cursor:pointer;padding:8px;transition:border-color .2s,box-shadow .3s}
+#tab-aesthetic .ae-stamps button svg{width:100%;height:100%}
+#tab-aesthetic .ae-stamps button[aria-pressed="true"]{border:2px solid var(--bright);box-shadow:0 0 14px rgba(255,220,130,.5)}
+#tab-aesthetic .ae-grounds{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+#tab-aesthetic .ae-grounds button{width:44px;height:44px;border:1px solid var(--gold);cursor:pointer;padding:0}
+#tab-aesthetic .ae-grounds button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--gold)}
+@media (max-width:640px){#tab-aesthetic .ae-bench{grid-template-columns:1fr}#tab-aesthetic .ae-door{max-width:220px;margin:0 auto;width:100%}}
+
+#tab-aesthetic ol.sources li{overflow-wrap:anywhere}
+#tab-aesthetic .ae-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:clamp(16px,3vw,36px);align-items:start}
+@media (prefers-reduced-motion:reduce){#tab-aesthetic .ae-spot::after{animation:none;opacity:0}}

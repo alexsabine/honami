@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mai Higgins · A Longcase Clock</title>
+<meta name="claude:search" content="A small illustrated site about one antique English longcase (grandfather) clock with a black japanned chinoiserie case, signed S. De Charmes, London. Tabs cover its history as a timeline, an interactive 3D model of its workings with pendulum, weights and gear-train physics explainers and games, the symbolism of its gilt decoration, and where its materials came from. Black lacquer and gold-leaf styling on cream paper with old-style serif type.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Homemade+Apple&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/mai.css">
+<link rel="stylesheet" href="css/history.css">
+<link rel="stylesheet" href="css/workings.css">
+<link rel="stylesheet" href="css/physics.css">
+<link rel="stylesheet" href="css/aesthetic.css">
+<link rel="stylesheet" href="css/materials.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="name" href="#mai"><span class="gilt">Mai Higgins</span></a>
+    <nav aria-label="Pages">
+      <a href="#history">History</a>
+      <a href="#workings">Workings</a>
+      <a href="#aesthetic">Aesthetic</a>
+      <a href="#materials">Materials</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="tab" id="tab-mai"></div>
+  <div class="tab" id="tab-history"></div>
+  <div class="tab" id="tab-workings"></div>
+  <div class="tab" id="tab-aesthetic"></div>
+  <div class="tab" id="tab-materials"></div>
+</main>
+<footer>
+  <div class="wrap">
+    <p><span class="gilt" style="font:italic 400 24px/1.2 var(--fell)">Mai Higgins</span></p>
+    <p>An eight-day longcase clock, signed <em>S. De Charmes, London</em>, in a black japanned case. Made about three hundred years ago; still keeping time at home.</p>
+    <p class="small" style="color:#8f8468">Made for Mum, on her retirement from The Playroom Nursery and Pre-School, which she ran from 2001.</p>
+  </div>
+</footer>
+<div class="drawer-veil" id="veil"></div>
+<aside class="drawer lacquer" id="drawer" aria-live="polite"><button class="x" aria-label="Close">×</button><div class="drawer-body"></div></aside>
+<div class="tip" id="tip" role="status"></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
