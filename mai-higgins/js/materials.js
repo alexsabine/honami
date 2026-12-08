@@ -685,10 +685,10 @@ function buildDOM() {
   <h2>Six things the map is telling you</h2>
   <div class="split" style="margin-top:18px">
     <div>
-      <details class="drill" open><summary><span><span class="lvl one">Simply</span>A clockmaker did not make a clock</span></summary><div>
-        <p>“S. De Charmes” on the dial is closer to a brand than a signature. London clockmaking was a web of small specialist workshops: founders who cast brass, wheel-cutters, spring-makers, engravers, gilders, bell-founders, case-makers and japanners. The man whose name went on the dial designed, assembled, finished and sold.</p>
+      <details class="drill" open><summary><span><span class="lvl one">Simply</span>A clock took many hands</span></summary><div>
+        <p>“S. De Charmes” on the dial names her maker, but a London clock of this date was rarely one person’s work. London clockmaking was a web of small specialist workshops: founders who cast brass, wheel-cutters, spring-makers, engravers, gilders, bell-founders, case-makers and japanners. The master whose name went on the dial typically designed, assembled, finished and sold.</p>
         <p>From about 1700 Clerkenwell was “the great centre of the working members of the trade”, Soho held a colony of French Huguenot watchmakers, and Holborn was full of horological craftsmen ${ref(5)}. The same history lists Simon De Charmes as admitted to the Clockmakers’ Company in 1691.</p>
-        <p class="honest">We do not know who made this case, who japanned it or who engraved the dial. If any of them signed their work, we have not found it.</p>
+        <p class="honest">This is how the trade usually worked, not something recorded about Mai herself. We do not know how much of her De Charmes made with his own hands, who made her case, who japanned it or who engraved the dial. If any of them signed their work, we have not found it.</p>
         <button type="button" class="btn sm" data-t="2" data-focus="">Show London’s workshops</button>
       </div></details>
       <details class="drill"><summary><span><span class="lvl one">Simply</span>The Thames was the motorway</span></summary><div>
