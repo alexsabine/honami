@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which Forms Can Life Make? A morphospace explorer (draft)</title>
+<meta name="claude:search" content="An interactive morphospace explorer about coiled shells and spiral plants. A visitor shapes a 3D shell with three sliders, sees it as a point on a map of possible forms, tests a whorl-contact boundary, and collects real examples recorded near a chosen place on a local map. It also has a phyllotaxis model, predict-then-reveal quiz questions, a comparison of philosophical positions on where forms come from, and a list of proposed tests. Dark simulation panels on a light page; works on a phone.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Make a shell, find it on a map of possible forms, then look for real examples within walking distance. A draft learning lab with live local records, a quiz trail, philosophical positions and proposed tests.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6f7f8; --wash:#eef0f3; --card:#ffffff; --ink:#151a23; --text:#1f2530; --soft:#4a5262; --faint:#7a8292;
+  --line:#dfe3e8; --primary:#0c4a97; --primary-deep:#093a78; --mint:#0f9a86; --amber:#b7791f; --violet:#6b4fb3; --red:#b4322a;
+  --stage:#07101f; --stage-2:#0b1a2e; --stage-ink:#e6f0fb; --stage-soft:#9fb0c4; --stage-line:rgba(255,255,255,.1);
+  --glow:#5eead4; --gold:#fcd34d; --sky:#7dd3fc; --rose:#fda4af;
+  --display:"Space Grotesk",Inter,ui-sans-serif,system-ui,sans-serif;
+  --sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){ :root{
+  --paper:#0a0f18; --wash:#0f1622; --card:#121a28; --ink:#f2f6fb; --text:#dde5ef; --soft:#a5b1c2; --faint:#7d899b;
+  --line:#223044; --primary:#7ab2f5; --primary-deep:#a5cbf8; --mint:#5eead4; --amber:#fcd34d; --violet:#b9a5f0; --red:#fca5a5;
+  color-scheme:dark; } }
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:70px}
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
+body{background:var(--paper);color:var(--text);font:400 16.5px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--primary);text-underline-offset:3px} a:hover{color:var(--primary-deep)}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+.skip{position:absolute;left:-999px} .skip:focus{left:12px;top:12px;background:var(--card);padding:10px 14px;z-index:10}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(14px,3.2vw,36px)}
+[hidden]{display:none!important}
+
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;min-height:56px}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:700 15px/1.1 var(--display);flex:none}
+.mark svg{width:30px;height:30px;flex:none}
+.mark small{display:block;font:500 9.5px/1 var(--mono);letter-spacing:.16em;color:var(--soft);margin-top:3px}
+.top nav{margin-left:auto;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;min-width:0}
+.top nav::-webkit-scrollbar{display:none}
+.top nav a{font:500 13.5px/1 var(--display);color:var(--soft);text-decoration:none;padding:10px 10px;white-space:nowrap}
+.top nav a:hover{background:var(--wash);color:var(--ink)}
+.trail{font:600 12px/1 var(--mono);padding:8px 10px;border:1px solid color-mix(in srgb,var(--mint) 45%,transparent);color:var(--mint);background:color-mix(in srgb,var(--mint) 10%,transparent);white-space:nowrap;flex:none}
+@media(max-width:560px){.mark span{display:none}}
+
+.hero{margin:20px 0 0}
+.hero-in{position:relative;overflow:hidden;padding:clamp(26px,5vw,58px) clamp(20px,5vw,58px);color:#e9f6f4;
+  background:radial-gradient(120% 140% at 0% 0%,#0a5a55 0%,#0a3a4a 34%,#0a2140 62%,#1a1145 100%)}
+.hero-in::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 85% 20%,rgba(94,234,212,.16),transparent 60%),radial-gradient(40% 60% at 70% 110%,rgba(139,92,246,.22),transparent 70%);pointer-events:none}
+.hero-in>*{position:relative;z-index:1}
+.pill{display:inline-flex;align-items:center;gap:7px;font:500 12px/1 var(--mono);padding:7px 11px;border:1px solid rgba(94,234,212,.45);background:rgba(94,234,212,.1);color:var(--glow)}
+.hero h1{font:700 clamp(38px,6.4vw,76px)/1.02 var(--display);letter-spacing:-.025em;color:#fff;margin:18px 0 16px;max-width:14ch}
+.hero h1 em{font-style:normal;color:var(--glow)}
+.hero p{font:400 clamp(17px,1.7vw,20.5px)/1.55 var(--display);color:#c9dedd;max-width:60ch}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.hero .facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:24px;font:500 12px/1.4 var(--mono);color:#9cc4c2}
+.hero .facts b{color:#fff;font-weight:600}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 14px/1.15 var(--display);min-height:44px;padding:6px 16px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;text-align:center}
+.btn:hover{border-color:var(--primary);color:var(--primary)}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.primary{background:#1553b6;border-color:#1553b6;color:#fff} .btn.primary:hover{background:#0f449a;color:#fff}
+.btn.ghost{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.2);color:#fff} .btn.ghost:hover{background:rgba(255,255,255,.14);color:#fff}
+.btn.small{min-height:36px;font-size:13px;padding:4px 11px}
+
+.sec{padding:clamp(40px,6vw,76px) 0 0}
+.kicker{font:500 11.5px/1.3 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin-bottom:10px}
+.sec h2{font:700 clamp(27px,3.4vw,40px)/1.1 var(--display);letter-spacing:-.02em;color:var(--ink);max-width:24ch}
+.sec h3{font:600 20px/1.25 var(--display);color:var(--ink);margin:28px 0 8px}
+.prose{max-width:70ch;margin-top:14px} .prose p{margin:0 0 .9em}
+.part{display:flex;align-items:baseline;gap:14px}
+.part .n{font:700 clamp(40px,5vw,64px)/1 var(--display);color:color-mix(in srgb,var(--primary) 26%,transparent);letter-spacing:-.04em}
+.note{font:400 13.5px/1.5 var(--sans);color:var(--soft);border-left:3px solid var(--amber);padding:8px 12px;background:color-mix(in srgb,var(--amber) 8%,transparent);margin-top:14px;max-width:78ch}
+
+.bench{margin-top:22px;background:var(--stage);border:1px solid #14233a;color:var(--stage-ink);overflow:hidden;box-shadow:0 30px 60px -30px rgba(7,16,31,.55)}
+.bench .btn{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:var(--stage-ink);min-height:40px;font-size:13px;padding:4px 12px}
+.bench .btn:hover{border-color:var(--glow);color:var(--glow)}
+.bench .btn.primary{background:#1553b6;border-color:#2a6ad0;color:#fff}
+.bench .btn[aria-pressed="true"]{background:rgba(94,234,212,.16);border-color:var(--glow);color:var(--glow)}
+.h{font:500 10.5px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--stage-soft);margin-bottom:10px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:12px 14px;border-top:1px solid var(--stage-line);background:var(--stage-2)}
+.sp{flex:1}
+.tag{font:500 11px/1.3 var(--mono);padding:6px 9px;background:rgba(3,8,18,.72);border:1px solid var(--stage-line);color:var(--stage-soft)}
+
+/* near you */
+.where{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;padding:14px}
+.where form{display:flex;gap:8px;min-width:0}
+.where input[type=search]{flex:1;min-width:0;min-height:40px;padding:0 12px;font:500 14px var(--display);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);color:#fff}
+.where input::placeholder{color:#7c8ba0}
+@media(max-width:760px){.where{grid-template-columns:1fr}}
+.near{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);border-top:1px solid var(--stage-line)}
+@media(max-width:900px){.near{grid-template-columns:1fr}}
+.mapbox{position:relative;background:#050d1a;min-height:320px}
+.mapbox canvas{display:block;width:100%;aspect-ratio:1/1;touch-action:pan-y}
+.mapbox .tag{position:absolute;left:10px;top:10px;max-width:calc(100% - 20px)}
+.mapbox .att{position:absolute;right:6px;bottom:4px;font:400 10px/1.2 var(--sans);color:#8aa0b8;background:rgba(3,8,18,.7);padding:2px 5px}
+.mapbox .att a{color:inherit}
+.finds{border-left:1px solid var(--stage-line);display:flex;flex-direction:column;min-width:0}
+@media(max-width:900px){.finds{border-left:0;border-top:1px solid var(--stage-line)}}
+.status{padding:12px 14px;font:500 13.5px/1.45 var(--display);color:var(--stage-ink);border-bottom:1px solid var(--stage-line)}
+.status small{display:block;font:400 12px/1.45 var(--sans);color:var(--stage-soft);margin-top:4px}
+.chips{display:flex;gap:6px;padding:10px 14px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--stage-line)}
+.chips .btn{flex:none;min-height:34px;font-size:12.5px}
+.list{list-style:none;overflow-y:auto;max-height:560px;flex:1}
+@media(max-width:900px){.list{max-height:none}}
+.find{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px 12px;padding:12px 14px;border-bottom:1px solid var(--stage-line)}
+.find.sel{background:rgba(94,234,212,.08);box-shadow:inset 3px 0 0 var(--glow)}
+.find .ph{width:64px;height:64px;background:#0e1c30;display:grid;place-items:center;font:700 20px var(--display);color:var(--glow);overflow:hidden;position:relative}
+.find .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.find .ph b{position:absolute;left:0;top:0;background:rgba(3,8,18,.82);color:#fff;font:600 11px/1 var(--mono);padding:3px 5px;z-index:1}
+.find h4{font:600 15px/1.25 var(--display);color:#fff}
+.find h4 i{font:400 13px var(--sans);color:var(--stage-soft)}
+.find p{font:400 13px/1.45 var(--sans);color:#c5d2e2;margin-top:3px}
+.find .meta{font:500 11px/1.5 var(--mono);color:var(--stage-soft);margin-top:4px}
+.find .meta a{color:var(--sky)}
+.find .meta .rec{color:var(--glow)} .find .meta .look{color:var(--gold)}
+.find .row{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+.care{padding:12px 14px;font:400 12.5px/1.5 var(--sans);color:var(--stage-soft);border-top:1px solid var(--stage-line);background:var(--stage-2)}
+.care b{color:var(--gold);font-weight:600}
+
+/* explorer */
+.views{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.views>div{position:relative;min-width:0}
+.views>div+div{border-left:1px solid var(--stage-line)}
+.views canvas{display:block;width:100%;aspect-ratio:1/1}
+#shell{touch-action:pan-y;cursor:grab;background:radial-gradient(80% 80% at 50% 40%,#0f2540 0%,#050b16 100%)}
+#slice{touch-action:none;cursor:crosshair;background:#060d19}
+.views .tag{position:absolute;left:10px;top:10px}
+.verdict{position:absolute;left:10px;right:10px;bottom:10px;font:600 14px/1.3 var(--display);color:#fff;text-shadow:0 1px 8px #000;pointer-events:none}
+.verdict small{display:block;font:400 12px/1.35 var(--sans);color:#c5d2e2}
+.tabs{display:none}
+@media(max-width:760px){
+  .views{grid-template-columns:1fr}
+  .views>div+div{border-left:0;border-top:1px solid var(--stage-line)}
+  .views canvas{aspect-ratio:4/3.4}
+  .tabs{display:flex;border-bottom:1px solid var(--stage-line)}
+  .tabs .btn{flex:1;border:0;border-right:1px solid var(--stage-line)}
+  .views[data-show="shell"]>.v-map,.views[data-show="map"]>.v-shell{display:none}
+}
+.sliders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 22px;padding:16px 14px 6px;border-top:1px solid var(--stage-line)}
+@media(max-width:760px){.sliders{grid-template-columns:1fr}}
+.field{display:grid;grid-template-columns:1fr auto;gap:2px 10px;margin-bottom:12px}
+.field label{font:500 14px/1.3 var(--display);color:var(--stage-ink)}
+.field label b{font:500 12px var(--mono);color:var(--stage-soft);margin-left:6px}
+.field output{font:500 13px/1.3 var(--mono);color:var(--glow);font-variant-numeric:tabular-nums}
+.field input[type=range]{grid-column:1/-1;width:100%;accent-color:#5eead4;height:32px}
+.field small{grid-column:1/-1;font:400 12px/1.4 var(--sans);color:var(--stage-soft)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:1px solid var(--stage-line)}
+.grid2>div{padding:16px 14px 18px;min-width:0} .grid2>div+div{border-left:1px solid var(--stage-line)}
+@media (max-width:900px){ .grid2{grid-template-columns:1fr} .grid2>div+div{border-left:0;border-top:1px solid var(--stage-line)} }
+#xsec{display:block;width:100%;aspect-ratio:2/1;background:#050b16}
+.evid{font:400 13.5px/1.5 var(--sans);color:#c5d2e2}
+.evid b{color:#fff} .evid .k{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--glow);display:block;margin-bottom:4px}
+.presets{display:flex;gap:6px;flex-wrap:wrap}
+details.adv{border-top:1px solid var(--stage-line);padding:0 14px}
+details.adv summary{cursor:pointer;font:600 13.5px/1 var(--display);padding:14px 0;color:var(--stage-ink)}
+details.adv .in{padding:0 0 16px;font:400 13.5px/1.55 var(--sans);color:#c5d2e2;max-width:80ch}
+details.adv code,.mono{font:500 12.5px var(--mono);color:var(--glow)}
+table.pt{border-collapse:collapse;font:500 12.5px var(--mono);margin-top:8px}
+table.pt td,table.pt th{border:1px solid var(--stage-line);padding:5px 9px;text-align:left}
+
+/* quiz */
+.quiz{margin-top:22px;border:1px solid var(--line);background:var(--card);padding:16px 18px}
+.quiz .qk{font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mint);margin-bottom:8px}
+.quiz h4{font:600 17.5px/1.35 var(--display);color:var(--ink);max-width:62ch}
+.quiz .opts{display:grid;gap:8px;margin-top:12px}
+.quiz .opts .btn{justify-content:flex-start;text-align:left;font-weight:500;line-height:1.35;padding:10px 14px}
+.quiz .opts .btn[data-state="right"]{border-color:var(--mint);background:color-mix(in srgb,var(--mint) 12%,var(--card));color:var(--ink)}
+.quiz .opts .btn[data-state="wrong"]{border-color:var(--red);background:color-mix(in srgb,var(--red) 8%,var(--card));color:var(--ink)}
+.quiz .opts .btn[data-state="open"]{border-color:var(--violet);background:color-mix(in srgb,var(--violet) 9%,var(--card));color:var(--ink)}
+.quiz .fb{margin-top:12px;font:400 14.5px/1.55 var(--sans);color:var(--text);max-width:70ch}
+.quiz .fb p+p{margin-top:.6em}
+.quiz .fb cite{font:500 12px var(--mono);font-style:normal;color:var(--soft)}
+
+/* phyllotaxis */
+.phy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:760px){.phy{grid-template-columns:1fr}}
+.phy canvas{display:block;width:100%}
+#phy{aspect-ratio:1/1;background:radial-gradient(70% 70% at 50% 50%,#132a22 0%,#050b16 100%)}
+#phymap{aspect-ratio:2/1;background:#060d19;touch-action:none;cursor:crosshair}
+.phy>div+div{border-left:1px solid var(--stage-line);padding:14px}
+@media(max-width:760px){.phy>div+div{border-left:0;border-top:1px solid var(--stage-line)}}
+
+/* collection */
+.coll{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:18px}
+.item{border:1px solid var(--line);background:var(--card);padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.item .top2{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px}
+.item .ph{width:52px;height:52px;background:var(--wash);display:grid;place-items:center;font:700 18px var(--display);color:var(--mint);overflow:hidden;position:relative}
+.item .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.item h4{font:600 15px/1.25 var(--display);color:var(--ink)}
+.item small{font:400 12px/1.4 var(--sans);color:var(--soft);display:block}
+.item .placed{font:500 12px/1.5 var(--mono);color:var(--mint)}
+.item .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.item input[type=number]{width:64px;min-height:36px;padding:0 8px;font:500 14px var(--mono);border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.addown{margin-top:14px;border:1px dashed var(--line);padding:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;align-items:end}
+.addown label{font:500 12.5px var(--display);color:var(--soft);display:grid;gap:4px}
+.addown input,.addown select{min-height:42px;padding:0 10px;font:500 14px var(--display);border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+.addown input[type=file]{padding:9px 6px;font-size:12px}
+.sharebox{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start}
+.sharebox textarea{flex:1 1 320px;min-height:96px;padding:10px;font:400 13px/1.45 var(--mono);border:1px solid var(--line);background:var(--card);color:var(--text)}
+.empty{font:400 14.5px/1.5 var(--sans);color:var(--soft);margin-top:14px}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:22px}
+.pos{border:1px solid var(--line);background:var(--card);padding:16px 18px;display:flex;flex-direction:column;gap:9px}
+.pos.mine{border-color:var(--violet);box-shadow:inset 0 3px 0 var(--violet)}
+.pos .who{font:500 11px/1.4 var(--mono);letter-spacing:.06em;color:var(--soft)}
+.pos h3{margin:0;font:600 19px/1.2 var(--display);color:var(--ink)}
+.pos p{font:400 14.5px/1.55 var(--sans)}
+.pos blockquote{font:400 14px/1.5 var(--display);color:var(--ink);border-left:3px solid var(--line);padding-left:10px}
+.pos dl{display:grid;gap:8px;margin-top:2px}
+.pos dt{font:500 10.5px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mint)}
+.pos dt.obj{color:var(--red)} .pos dt.st{color:var(--amber)}
+.pos dd{font:400 14px/1.5 var(--sans);color:var(--text)}
+.pos cite{font:400 12.5px/1.45 var(--sans);font-style:normal;color:var(--soft);border-top:1px solid var(--line);padding-top:8px;margin-top:auto}
+.badge{display:inline-block;font:600 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:5px 7px;border:1px solid currentColor}
+.badge.v{color:var(--violet)} .badge.y{color:var(--mint)} .badge.n{color:var(--red)} .badge.p{color:var(--amber)}
+.tests{display:grid;gap:12px;margin-top:22px}
+.test{border:1px solid var(--line);background:var(--card);padding:16px 18px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:8px 22px}
+@media(max-width:900px){.test{grid-template-columns:1fr}}
+.test h3{margin:0 0 4px;font:600 18px/1.25 var(--display)}
+.test .src{font:400 12.5px/1.45 var(--sans);color:var(--soft)}
+.test h5{font:500 10.5px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mint);margin-bottom:4px}
+.test h5.f{color:var(--red)}
+.test p{font:400 14px/1.5 var(--sans)}
+.test .ver{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font:400 13px var(--sans);color:var(--soft);border-top:1px solid var(--line);padding-top:10px}
+.reflect{margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.reflect div{border-left:3px solid var(--violet);padding:4px 0 4px 14px;font:400 15px/1.5 var(--display);color:var(--ink)}
+.reflect small{display:block;font:400 13px/1.5 var(--sans);color:var(--soft);margin-top:4px}
+ol.src{margin:16px 0 0 1.3em;font:400 14px/1.55 var(--sans);max-width:86ch} ol.src li{margin-bottom:7px}
+.api{margin-top:18px;border:1px solid var(--line);background:var(--card);padding:16px 18px;max-width:86ch}
+.api pre{font:500 12.5px/1.5 var(--mono);overflow-x:auto;background:var(--wash);padding:12px;margin:10px 0;color:var(--ink)}
+.api ul{margin:8px 0 0 1.2em;font:400 14.5px/1.55 var(--sans)}
+footer{margin:56px 0 0;padding:22px 0 60px;border-top:1px solid var(--line);font:400 13px/1.6 var(--sans);color:var(--soft)}
+</style>
+</head>
+<body>
+<a class="skip" href="#explore">Skip to the explorer</a>
+<header class="top"><div class="wrap">
+  <a class="mark" href="https://bioelectricity.net/" aria-label="Bioelectricity Nexus">
+    <svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" fill="#07101f"/><g fill="none" stroke="#34d399" stroke-width="1.7" stroke-linecap="round"><path d="M7 9h5v5H7zM18 9h5v5h-5zM7 18h5v4H7zM18 18h5v4h-5z"/><path d="M12 11.5h6M12 20h6M9.5 14v4M20.5 14v4" stroke="#5eead4"/></g></svg>
+    <span>Bioelectricity<small>NEXUS</small></span></a>
+  <nav aria-label="On this page"><a href="#near">Near you</a><a href="#explore">Explorer</a><a href="#spirals">Spirals</a><a href="#collection">Collection</a><a href="#pressure">Pressure</a><a href="#positions">Positions</a><a href="#tests">Tests</a><a href="#about">Sources</a></nav>
+  <span class="trail" id="trail" title="Questions you have answered. Saved in this browser only.">Trail 0 / 10</span>
+</div></header>
+
+<main>
+<div class="wrap">
+  <section class="hero"><div class="hero-in">
+    <span class="pill">Learning lab · morphospace explorer · draft</span>
+    <h1>Which forms can life <em>make</em>?</h1>
+    <p>Make a shell with three numbers. Find it on a map of every shell those numbers can describe. Then go outside: this page looks up the snails, shells, cones and flower heads that people have recorded within a short walk of you, and asks you to place them on the map yourself.</p>
+    <div class="cta"><a class="btn primary" href="#near">Start near you</a><a class="btn ghost" href="#explore">Go to the explorer</a></div>
+    <div class="facts"><span><b>2</b> live models</span><span><b>10</b> predict-first questions</span><span><b>9</b> philosophical positions</span><span><b>8</b> proposed tests</span><span>about <b>12</b> minutes</span></div>
+  </div></section>
+
+  <!-- ───────── NEAR YOU ───────── -->
+  <section class="sec" id="near">
+    <p class="kicker">Step 1 · where you are</p>
+    <div class="part"><span class="n" aria-hidden="true">1</span><h2>What is within a short walk?</h2></div>
+    <div class="prose"><p>The circle on the map has a radius of 200 metres: three or four minutes on foot. Inside it are two different kinds of thing, and the page keeps them apart. A <b>record</b> is something a person photographed at that spot and uploaded to iNaturalist. A <b>place to look</b> is a museum, beach, wood or park from OpenStreetMap where such things tend to turn up. If the circle is empty, the search widens and says so.</p></div>
+
+    <div class="bench" aria-label="Local examples">
+      <div class="where">
+        <button class="btn primary" id="useLoc" type="button">Use my location</button>
+        <form id="placeForm"><input type="search" id="placeQ" placeholder="or type a town, street or postcode" aria-label="Place to search"><button class="btn" type="submit">Look up</button></form>
+        <button class="btn" id="useDemo" type="button">Isle of Wight example</button>
+      </div>
+      <div class="care" style="border-top:0;border-bottom:1px solid var(--stage-line)" id="privacy">Your position is used only in your browser. To find records it is sent, rounded to about 10 metres, to iNaturalist and to an OpenStreetMap query server. Nothing is stored by this page, and nothing about where you are is put into a link you share.</div>
+      <div class="near">
+        <div class="mapbox">
+          <canvas id="lmap" width="900" height="900" role="img" aria-label="A local map with a 200 metre circle and numbered pins for each example."></canvas>
+          <span class="tag" id="mapTag">Loading</span>
+          <span class="att">Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors</span>
+        </div>
+        <div class="finds">
+          <div class="status" id="status" aria-live="polite">Loading the example.</div>
+          <div class="chips" role="group" aria-label="Filter examples">
+            <button class="btn" data-f="all" aria-pressed="true">All</button>
+            <button class="btn" data-f="shell" aria-pressed="false">Shells</button>
+            <button class="btn" data-f="spiral" aria-pressed="false">Cones and flower heads</button>
+            <button class="btn" data-f="place" aria-pressed="false">Places to look</button>
+          </div>
+          <ul class="list" id="findList"></ul>
+        </div>
+      </div>
+      <div class="care"><b>Collect with a camera.</b> Leave shells, cones and fossils where they are unless you know the local rules: many coasts and cliffs are protected, and living snails are living. Keep away from cliff bases and check the tide before walking a beach. Distances are straight lines, so the walk may be longer.</div>
+    </div>
+    <div id="q-near"></div>
+  </section>
+
+  <!-- ───────── EXPLORER ───────── -->
+  <section class="sec" id="explore">
+    <p class="kicker">Step 2 · one change, two views</p>
+    <div class="part"><span class="n" aria-hidden="true">2</span><h2>Make a shell, then find it on the map</h2></div>
+    <div class="prose"><p>In 1966 the palaeontologist David Raup showed that a coiled shell can be drawn from a tube that grows as it winds round an axis. Three numbers set the shape. Move a slider and two things change together: the shell, and a dot on the map. The dot is the shell's address in a <b>morphospace</b>: a map of forms described by a chosen set of measurements. Each location stands for a form, or for all the forms those measurements cannot tell apart.</p></div>
+
+    <div class="bench" id="bench" aria-label="Morphospace explorer">
+      <div class="tabs" role="group" aria-label="Choose view"><button class="btn" data-show="shell" aria-pressed="true">Shell</button><button class="btn" data-show="map" aria-pressed="false">Map</button></div>
+      <div class="views" id="views" data-show="shell">
+        <div class="v-shell">
+          <canvas id="shell" width="900" height="900" role="img" aria-label="A three-dimensional coiled shell drawn from the current W, D and T. Drag to turn it."></canvas>
+          <span class="tag">Your shell · drag to turn</span>
+          <div class="verdict" id="verdict" aria-live="polite"></div>
+        </div>
+        <div class="v-map">
+          <canvas id="slice" width="900" height="900" role="img" aria-label="A slice of the morphospace. Horizontal axis expansion W, vertical axis D. The dot marks the current shell. Tap or drag to move it."></canvas>
+          <span class="tag" id="sliceTag">Map · slice at T = 0</span>
+        </div>
+      </div>
+      <div class="sliders">
+        <div class="field"><label for="sW">Expansion per turn<b>W</b></label><output id="oW">2.00</output><input type="range" id="sW" min="0" max="1000" step="1" value="300"><small>How many times wider the tube gets in one full turn.</small></div>
+        <div class="field"><label for="sD">Distance from the axis<b>D</b></label><output id="oD">0.50</output><input type="range" id="sD" min="0" max="0.92" step="0.005" value="0.5"><small>0: the tube hugs the axis. Near 1: a thin tube far out.</small></div>
+        <div class="field"><label for="sT">Rise along the axis<b>T</b></label><output id="oT">0.00</output><input type="range" id="sT" min="0" max="4" step="0.01" value="0"><small>0: a flat coil, like an ammonite. Higher: a spire, like a whelk.</small></div>
+      </div>
+      <div class="ctl">
+        <span class="h" style="margin:0 6px 0 0">Starting points</span>
+        <div class="presets" id="presets"></div>
+        <span class="sp"></span>
+        <button class="btn" id="grow" type="button">▶ Grow it</button>
+        <button class="btn" id="spin" type="button" aria-pressed="false">Turn slowly</button>
+        <button class="btn" id="reset" type="button">Reset</button>
+      </div>
+      <div class="ctl">
+        <span class="h" style="margin:0 6px 0 0">Layers</span>
+        <button class="btn" id="lyContact" type="button" aria-pressed="true">Whorl contact</button>
+        <button class="btn" id="lyRaup" type="button" aria-pressed="false">Raup's sketch of where shells are</button>
+        <button class="btn" id="lyMine" type="button" aria-pressed="true">My finds</button>
+        <span class="sp"></span>
+        <button class="btn" id="axes" type="button" aria-pressed="false">Slice: W against T</button>
+        <button class="btn" id="wide" type="button" aria-pressed="false">Wide range</button>
+      </div>
+      <div class="grid2">
+        <div><p class="h">Cross-section through the axis</p>
+          <canvas id="xsec" width="900" height="450" role="img" aria-label="A cut through the shell along its axis. Each circle is the tube at one turn."></canvas>
+          <p class="evid" style="margin-top:8px">Each circle is the tube one turn on. Where circles overlap, a later whorl wraps round an earlier one.</p></div>
+        <div><p class="h">What this layer is</p><div class="evid" id="evid"></div></div>
+      </div>
+      <details class="adv"><summary>For researchers: definitions, the contact equation and its checks</summary><div class="in">
+        <p><b>Model.</b> Circular generating curve in a plane containing the coiling axis; constant parameters. <span class="mono">W</span> is the linear expansion per revolution. <span class="mono">D</span> is the ratio of the inner to the outer radial margin of the generating curve. <span class="mono">T = dz/dr</span> of the generating-curve centre, following Raup (1966). Scale, camera and the number of whorls drawn are display choices.</p>
+        <p style="margin-top:8px"><b>Contact.</b> With <span class="mono">k = (1−D)/(1+D)</span>, successive whorls at one azimuth are circles of radius <span class="mono">k·r</span> and <span class="mono">k·W·r</span> whose centres are <span class="mono">r(W−1)√(1+T²)</span> apart, so they touch externally when</p>
+        <p style="margin:8px 0"><code>g(W,D,T) = (W−1)·√(1+T²) − k·(W+1) = 0</code></p>
+        <p><span class="mono">g &lt; 0</span>: whorl envelopes overlap. <span class="mono">g &gt; 0</span>: separated. At <span class="mono">T = 0</span> this is <span class="mono">W·D = 1</span>; at <span class="mono">D = 0</span> it is <span class="mono">T = 2√W/(W−1)</span>, the two labelled edges of Raup's Figure 7. This is a geometric envelope test derived for this page. It is not a quotation from Raup and it says nothing about tissue or viability. The page displays “touch” when <span class="mono">|g| &lt; 0.02</span>.</p>
+        <table class="pt" id="selftest"><tr><th>Reference case</th><th>Expected</th><th>Computed g</th><th>Pass</th></tr></table>
+        <p style="margin-top:10px">Current state: <span class="mono" id="stateLine"></span></p>
+      </div></details>
+    </div>
+    <div id="q-make"></div>
+    <div id="q-axes"></div>
+    <div id="q-contact"></div>
+    <div id="q-spirula"></div>
+    <div id="q-empty"></div>
+  </section>
+
+  <!-- ───────── SPIRALS ───────── -->
+  <section class="sec" id="spirals">
+    <p class="kicker">Step 3 · a different map for a different form</p>
+    <div class="part"><span class="n" aria-hidden="true">3</span><h2>Cones, daisies and one angle</h2></div>
+    <div class="prose"><p>A pine cone is not a shell, and W, D and T say nothing about it. It needs its own measurements, which is the point: a morphospace is made by choosing what to measure. Here each new scale or floret is placed a fixed angle round from the last and pushed outwards as the head grows. One number, the angle, sets the whole pattern. The strip beside it is this form's map: every angle from 90° to 180°, scored by how evenly the seeds end up packed.</p></div>
+    <div class="bench" aria-label="Phyllotaxis model">
+      <div class="phy">
+        <div><canvas id="phy" width="900" height="900" role="img" aria-label="Seeds placed one at a time at a fixed angle from the last, making spirals."></canvas></div>
+        <div>
+          <p class="h">Map · one axis</p>
+          <canvas id="phymap" width="900" height="450" role="img" aria-label="Packing evenness against divergence angle. Tap to choose an angle."></canvas>
+          <div class="field" style="margin-top:12px"><label for="sA">Angle between one seed and the next</label><output id="oA">137.5°</output><input type="range" id="sA" min="90" max="180" step="0.1" value="137.5"></div>
+          <div class="field"><label for="sN">Seeds grown so far</label><output id="oN">400</output><input type="range" id="sN" min="20" max="900" step="1" value="400"></div>
+          <div class="presets"><button class="btn" data-a="137.5">137.5° golden</button><button class="btn" data-a="99.5">99.5° Lucas</button><button class="btn" data-a="135">135° = 3/8 turn</button><button class="btn" data-a="120">120° = 1/3 turn</button></div>
+          <p class="evid" style="margin-top:12px" id="phyRead"></p>
+          <p class="evid" style="margin-top:8px"><span class="k">What this is</span>Vogel's 1979 placement rule: seed <i>n</i> sits at angle <i>n</i>·α and radius ∝ √<i>n</i>. The score is the smallest gap between any two of the first 180 seeds, as a share of the best gap found. It is a model of packing, not a measurement of any plant.</p>
+        </div>
+      </div>
+    </div>
+    <div id="q-phy"></div>
+  </section>
+
+  <!-- ───────── COLLECTION ───────── -->
+  <section class="sec" id="collection">
+    <p class="kicker">Step 4 · collect, place, share</p>
+    <div class="part"><span class="n" aria-hidden="true">4</span><h2>Your collection</h2></div>
+    <div class="prose"><p>Collect an example from the list above, or add something you found yourself. Then place it. For a shell, set the explorer's sliders until its shell looks like yours and press <b>Place</b>. For a cone or flower head, count the spirals running each way. Your placements appear on the maps as your own estimates, made by eye. They are not measurements, and the page labels them that way.</p></div>
+    <div class="coll" id="coll"></div>
+    <p class="empty" id="collEmpty">Nothing collected yet. Press <b>Collect</b> on any example in step 1.</p>
+    <form class="addown" id="addOwn">
+      <label>Something I found<input type="text" id="ownName" placeholder="e.g. snail on the garden wall" required maxlength="60"></label>
+      <label>What kind of form<select id="ownKind"><option value="shell">A coiled shell</option><option value="spiral">A cone or flower head</option><option value="place">A building or object</option></select></label>
+      <label>Photo (optional, stays on this device)<input type="file" id="ownPhoto" accept="image/*"></label>
+      <button class="btn primary" type="submit">Add to my collection</button>
+    </form>
+    <div class="sharebox">
+      <button class="btn" id="shareBtn" type="button">Share my collection</button>
+      <textarea id="shareText" readonly hidden aria-label="Text to share"></textarea>
+    </div>
+    <div id="shared"></div>
+  </section>
+
+  <!-- ───────── PRESSURE ───────── -->
+  <section class="sec" id="pressure">
+    <p class="kicker">Step 5 · why these forms, here</p>
+    <div class="part"><span class="n" aria-hidden="true">5</span><h2>Pressure, development and what we can now build</h2></div>
+    <div class="prose"><p>The map shows what the geometry can describe. It does not say why your street has garden snails and no ammonites. Three different kinds of answer are on offer, and each is a different layer of evidence.</p></div>
+    <h3>Different jobs favour different shells</h3>
+    <div class="prose"><p>Peterman and Ritterbush (2022) 3D-printed four swimming robots shaped like ammonoid shells, made them neutrally buoyant, and gave them a jet like a nautilus. The shapes ran from thin discs to near-spheres.</p></div>
+    <div id="q-robots"></div>
+    <h3>Development: the same genome, different heads</h3>
+    <div class="prose"><p>This is the bridge to bioelectricity. Emmons-Bell and colleagues (2015) cut the heads off <i>Girardia dorotocephala</i> flatworms and let them regrow. For the first three days some were kept in octanol, which blocks the gap junctions that let neighbouring cells exchange ions and small molecules. Their DNA was not altered.</p></div>
+    <div id="q-planaria"></div>
+    <div id="q-remodel"></div>
+    <h3>Technology: reaching places life has not been</h3>
+    <div class="prose"><p>Those robots are shells no animal grew. A printer does not care whether a form can develop from an egg, so it can put a body in any part of the map and measure how it performs. Bioelectric and other developmental interventions do something different: they change which forms a living system arrives at, without changing its genome. Both make the question on the map practical. An empty region is no longer only something to explain. It is somewhere we can now go and find out what happens.</p></div>
+    <div class="reflect">
+      <div>If a form performs well when printed but never evolved, what does that tell you?<small>That performance at one task was not what kept the region empty. Development, history or another task are still candidates.</small></div>
+      <div>If a drug changes a worm's head for a month and then it changes back, where was the “normal” shape stored?<small>The experiment shows a stable outcome the tissue returns to. It does not say what kind of thing that outcome is.</small></div>
+      <div>Who should decide which new forms get made?<small>A shell robot is harmless. A changed body plan in a living animal is not the same kind of act.</small></div>
+    </div>
+  </section>
+
+  <!-- ───────── POSITIONS ───────── -->
+  <section class="sec" id="positions">
+    <p class="kicker">Step 6 · discussion, not scored</p>
+    <div class="part"><span class="n" aria-hidden="true">6</span><h2>Where do forms come from? Nine positions</h2></div>
+    <div class="prose"><p>The map is useful. Does that mean the forms on it exist before anything makes them? Michael Levin and Hananel Hazan's Symposium on the Platonic Space (2025–26) put that question to biologists, physicists and philosophers. Joel Dietz's talk there traced the history of morphospace and asked how such claims could be made testable. Each card below gives one position in plain words, what it says about an empty patch of the map, and the strongest objection to it. Nothing here is marked right or wrong.</p></div>
+    <div class="cards" id="posCards"></div>
+  </section>
+
+  <!-- ───────── TESTS ───────── -->
+  <section class="sec" id="tests">
+    <p class="kicker">Step 7 · how would you find out?</p>
+    <div class="part"><span class="n" aria-hidden="true">7</span><h2>Eight tests, and why each might fail</h2></div>
+    <div class="prose"><p>A position earns attention when it says what would count against it. These are tests people have proposed or run. Most of them can settle a question about mechanism: what constrains form, what stores it, what changes it. So far none settles the question about what forms <i>are</i>. Seeing why is the lesson.</p></div>
+    <div class="tests" id="testCards"></div>
+  </section>
+
+  <!-- ───────── ABOUT ───────── -->
+  <section class="sec" id="about">
+    <p class="kicker">Method, limits and sources</p>
+    <h2>What is real on this page, and what is not</h2>
+    <div class="prose">
+      <p><b>Computed here:</b> the shell surface, the cross-section and the contact boundary, from the equations in the researcher panel; the seed pattern and its packing score.</p>
+      <p><b>Fetched live:</b> records from iNaturalist with each photographer's name and licence, and map features from OpenStreetMap. The Isle of Wight example is a snapshot of both taken on 11 December 2026 around Dinosaur Isle, Sandown.</p>
+      <p><b>Illustrative only:</b> the named starting shells are hand-tuned to look right. They are not measurements of any species. “Raup's sketch” is a hand-drawn outline after Figure 4 of his 1966 paper and has not yet been checked against the figure. No specimen data are plotted, because none has been obtained and reviewed.</p>
+      <p><b>Not yet done:</b> review by a specialist in theoretical morphology; a rotatable three-dimensional view of the whole map; the published figures for the robot and flatworm studies, which need their reuse terms confirmed before they are redrawn; testing with learners.</p>
+    </div>
+    <div class="api">
+      <h3 style="margin-top:0">How the server version would work</h3>
+      <p>This draft asks the public sources directly from your browser. A production version would put one small service in between, so the page makes a single request and gets back a reviewed, cached answer.</p>
+      <pre>GET /api/near?lat=50.6592&amp;lng=-1.1428&amp;radius=200
+
+{ "place":  { "name": "...", "ring_m": 200, "widened_to_m": 1000 },
+  "map":    { "lines": [...], "areas": [...] },
+  "finds":  [ { "id": "inat-...", "kind": "shell", "group": "Gastropod",
+               "title": "Garden Snail", "distance_m": 233,
+               "evidence": "record", "source": "iNaturalist",
+               "photo": "...", "attribution": "...", "licence": "CC BY-NC",
+               "lesson": "coil", "why": "A coiled shell. Find W, D and T for it." } ],
+  "trail":  [ "q-near", "q-make", "q-local-snail", ... ] }</pre>
+      <ul>
+        <li><b>Sources it would merge:</b> iNaturalist and GBIF for records, OpenStreetMap for places and geometry, and a museum-collections index for fossils held nearby.</li>
+        <li><b>What the server adds:</b> caching, so popular places load at once; a reviewed table that maps each taxon and each kind of place to a lesson step; walking distance along paths instead of straight lines; and a quiz trail assembled from what is actually there.</li>
+        <li><b>Sharing:</b> collections saved to an account or a class code, so a school can pool its finds onto one map.</li>
+        <li><b>Privacy:</b> round the position before it is logged, never store it with an identity, and keep it out of shared links.</li>
+      </ul>
+    </div>
+    <ol class="src" id="srcList"></ol>
+  </section>
+  <footer>A draft educational model proposed for Bioelectricity Nexus, following the concept prospectus “Which Forms Can Life Make?” of 11 December 2026. The shells are drawn by the page, not photographed, and the models are simplified. Preview for Joel Dietz, prepared by Alex Sabine. Records © their iNaturalist observers under the licences shown. Map data © OpenStreetMap contributors, ODbL.</footer>
+</div>
+</main>
+
+<script id="snapshot" type="application/json">{"place":{"name":"Dinosaur Isle, Sandown, Isle of Wight","lat":50.6592,"lng":-1.1428,"fetched":"2026-12-11"},"geo":{"lines":[{"k":"road2","p":[[50.66088,-1.14797],[50.66083,-1.14837],[50.661,-1.14843],[50.66142,-1.14859]]},{"k":"road1","p":[[50.658,-1.15026],[50.65799,-1.15022],[50.65798,-1.1502],[50.65797,-1.15018],[50.65796,-1.15016],[50.65793,-1.15013],[50.6579,-1.15011],[50.65773,-1.15002],[50.65769,-1.15],[50.65766,-1.14997],[50.65763,-1.14994],[50.65761,-1.1499],[50.65759,-1.14985],[50.65759,-1.14978],[50.65758,-1.14967],[50.65757,-1.14946],[50.65757,-1.14916],[50.65757,-1.149],[50.65757,-1.14899],[50.65758,-1.1488],[50.65758,-1.14879],[50.65759,-1.14859],[50.6576,-1.1485],[50.65761,-1.14835],[50.65762,-1.1482],[50.65763,-1.14809],[50.65763,-1.14795],[50.65763,-1.14783],[50.65762,-1.14766],[50.6576,-1.14739],[50.65757,-1.14717],[50.65756,-1.14706],[50.65755,-1.14698],[50.65752,-1.14683],[50.6575,-1.14675],[50.65745,-1.14655],[50.65741,-1.14642],[50.65737,-1.14633],[50.65734,-1.14629],[50.65732,-1.14625],[50.65728,-1.14622]]},{"k":"road2","p":[[50.65914,-1.14188],[50.65922,-1.14194],[50.65941,-1.14213],[50.65962,-1.14236]]},{"k":"road2","p":[[50.65966,-1.14255],[50.65958,-1.14272],[50.65943,-1.14306],[50.65936,-1.14323]]},{"k":"road1","p":[[50.65976,-1.14014],[50.65977,-1.1401],[50.6598,-1.14002],[50.65988,-1.13979],[50.66005,-1.13934],[50.66016,-1.13903],[50.66026,-1.13879],[50.66029,-1.13872],[50.66042,-1.13841],[50.66051,-1.13819],[50.66055,-1.13811],[50.6606,-1.138],[50.66065,-1.1379],[50.66072,-1.13777],[50.66082,-1.1376],[50.66089,-1.13747],[50.66098,-1.13734],[50.66112,-1.13715],[50.66121,-1.13702],[50.66126,-1.13695]]},{"k":"road2","p":[[50.65762,-1.14766],[50.65766,-1.14765],[50.65766,-1.14765],[50.65773,-1.14762]]},{"k":"road2","p":[[50.65805,-1.14814],[50.65799,-1.14813],[50.65794,-1.14814],[50.65766,-1.14819],[50.65765,-1.14819],[50.65762,-1.1482]]},{"k":"road2","p":[[50.66002,-1.13991],[50.66073,-1.1382],[50.66078,-1.1381],[50.6607,-1.13795],[50.66069,-1.13794],[50.66067,-1.13792],[50.66065,-1.1379]]},{"k":"road2","p":[[50.65973,-1.14255],[50.65975,-1.14253],[50.65977,-1.1425],[50.65978,-1.14246],[50.65978,-1.14241],[50.65977,-1.14237],[50.65975,-1.14233],[50.65973,-1.14231],[50.65971,-1.14229],[50.65968,-1.14229],[50.65966,-1.1423],[50.65964,-1.14233],[50.65962,-1.14236]]},{"k":"road2","p":[[50.65941,-1.14213],[50.65938,-1.14221],[50.65932,-1.1424]]},{"k":"road2","p":[[50.65914,-1.14225],[50.65928,-1.14237],[50.65932,-1.1424],[50.65935,-1.14243],[50.65949,-1.14255]]},{"k":"coast","p":[[50.64925,-1.16057],[50.64961,-1.16013],[50.64999,-1.15951],[50.65046,-1.15865],[50.65078,-1.15814],[50.65141,-1.15722],[50.65155,-1.15691],[50.65193,-1.15644],[50.65311,-1.15427],[50.65372,-1.15329],[50.65414,-1.15241],[50.65497,-1.15076],[50.6554,-1.14975],[50.65615,-1.14798],[50.65633,-1.14813],[50.65673,-1.14706],[50.65676,-1.14698],[50.65683,-1.14694],[50.65715,-1.14615],[50.65729,-1.14581],[50.65751,-1.14529],[50.65767,-1.14491],[50.65805,-1.144],[50.65807,-1.14401],[50.65843,-1.14317],[50.65846,-1.1432]]},{"k":"path","p":[[50.65888,-1.14477],[50.65869,-1.14462],[50.6584,-1.14423],[50.65841,-1.14398],[50.65853,-1.14376],[50.65872,-1.1433],[50.65875,-1.14323],[50.65886,-1.14306],[50.65898,-1.14309],[50.65904,-1.14302]]},{"k":"path","p":[[50.65757,-1.14609],[50.65792,-1.14534],[50.65795,-1.14527],[50.65799,-1.14512],[50.65811,-1.14484],[50.65814,-1.14478],[50.65827,-1.14448],[50.6584,-1.14423]]},{"k":"path","p":[[50.6579,-1.14593],[50.65793,-1.14594],[50.65796,-1.14596],[50.65798,-1.146],[50.65799,-1.14605],[50.65799,-1.14607],[50.65799,-1.1461],[50.65798,-1.14614],[50.65796,-1.14618],[50.65794,-1.14621],[50.65791,-1.14622],[50.65788,-1.14622],[50.65786,-1.1462],[50.65783,-1.14618],[50.65782,-1.14614],[50.65781,-1.14609],[50.65781,-1.14607],[50.65781,-1.14605],[50.65782,-1.14601],[50.65784,-1.14597],[50.65787,-1.14594],[50.6579,-1.14593]]},{"k":"path","p":[[50.65799,-1.14607],[50.65817,-1.14606],[50.65818,-1.14711],[50.65818,-1.14714],[50.6582,-1.14747]]},{"k":"path","p":[[50.65852,-1.14605],[50.65817,-1.14606],[50.65814,-1.14478],[50.65851,-1.14475],[50.65851,-1.14569]]},{"k":"road2","p":[[50.65781,-1.14607],[50.65757,-1.14609],[50.65739,-1.1461],[50.65733,-1.1461]]},{"k":"path","p":[[50.65757,-1.14609],[50.65758,-1.1462],[50.65784,-1.14654],[50.65792,-1.14666],[50.65799,-1.14685],[50.6581,-1.14695],[50.65814,-1.14706],[50.65818,-1.14711]]},{"k":"stream","p":[[50.65833,-1.14897],[50.65852,-1.14817],[50.65844,-1.14797],[50.65845,-1.14771],[50.65858,-1.14734],[50.65862,-1.147],[50.65876,-1.14657],[50.65878,-1.14655],[50.65896,-1.14626],[50.65911,-1.14603],[50.65938,-1.14564],[50.65948,-1.14548]]},{"k":"stream","p":[[50.65948,-1.14548],[50.65999,-1.1458],[50.66083,-1.14611],[50.6613,-1.14608],[50.66251,-1.146],[50.66254,-1.14605],[50.6625,-1.14617],[50.66234,-1.14632],[50.6623,-1.14649],[50.66239,-1.14733],[50.6623,-1.14785],[50.66204,-1.14815],[50.66222,-1.1487],[50.6626,-1.14948],[50.6632,-1.14975]]},{"k":"groyne","p":[[50.65809,-1.14403],[50.65794,-1.14386],[50.65786,-1.14377],[50.65784,-1.14374]]},{"k":"groyne","p":[[50.65846,-1.14319],[50.65821,-1.14293],[50.65819,-1.14291]]},{"k":"groyne","p":[[50.65884,-1.14218],[50.65864,-1.14198]]},{"k":"groyne","p":[[50.65912,-1.14141],[50.6589,-1.14121]]},{"k":"groyne","p":[[50.65942,-1.14061],[50.65916,-1.14036]]},{"k":"groyne","p":[[50.65961,-1.14005],[50.65928,-1.13983]]},{"k":"groyne","p":[[50.65992,-1.13922],[50.65963,-1.13898],[50.6596,-1.13895]]},{"k":"groyne","p":[[50.66015,-1.13857],[50.65986,-1.13834]]},{"k":"groyne","p":[[50.66047,-1.13788],[50.66021,-1.13762]]},{"k":"groyne","p":[[50.65768,-1.14498],[50.65745,-1.14472]]},{"k":"groyne","p":[[50.65728,-1.14596],[50.65703,-1.14568]]},{"k":"groyne","p":[[50.65682,-1.14709],[50.6565,-1.14678]]},{"k":"road2","p":[[50.65929,-1.14884],[50.65917,-1.14883]]},{"k":"road2","p":[[50.65895,-1.15034],[50.65897,-1.15028],[50.659,-1.14994],[50.65904,-1.14939],[50.65904,-1.14886]]},{"k":"stream","p":[[50.65959,-1.14511],[50.65948,-1.14548]]},{"k":"road2","p":[[50.65973,-1.14255],[50.6598,-1.14268],[50.65982,-1.14272]]},{"k":"road2","p":[[50.65975,-1.14233],[50.65978,-1.14228]]},{"k":"road1","p":[[50.65728,-1.14622],[50.65733,-1.1461],[50.65774,-1.14513],[50.65817,-1.14419],[50.65839,-1.14369],[50.65855,-1.1433],[50.65873,-1.14289],[50.65905,-1.14213]]},{"k":"stream","p":[[50.65915,-1.1469],[50.6607,-1.14732],[50.66083,-1.14611]]},{"k":"stream","p":[[50.66069,-1.14391],[50.66116,-1.14391],[50.66142,-1.1439],[50.6613,-1.14608]]},{"k":"stream","p":[[50.66232,-1.14304],[50.66311,-1.1426],[50.66405,-1.14274],[50.66477,-1.14285],[50.66564,-1.14297]]},{"k":"road2","p":[[50.65933,-1.14942],[50.65931,-1.14934],[50.65931,-1.14894],[50.65929,-1.14884],[50.6593,-1.14875],[50.6593,-1.14834]]},{"k":"coast","p":[[50.65846,-1.1432],[50.65884,-1.14223],[50.65913,-1.14146],[50.65942,-1.14065],[50.65963,-1.14007],[50.65992,-1.13923],[50.65994,-1.13917],[50.66015,-1.13859],[50.66021,-1.13857],[50.6605,-1.1379],[50.66065,-1.13757]]},{"k":"coast","p":[[50.66065,-1.13757],[50.66118,-1.13593],[50.66125,-1.13572],[50.66127,-1.13565],[50.66125,-1.13558],[50.66134,-1.13539],[50.66154,-1.13481],[50.66164,-1.13451],[50.66166,-1.13429],[50.66173,-1.1343]]},{"k":"road2","p":[[50.66055,-1.14869],[50.66027,-1.14852]]},{"k":"road2","p":[[50.66024,-1.14833],[50.66032,-1.14801],[50.66043,-1.1476]]},{"k":"road2","p":[[50.66083,-1.14837],[50.66064,-1.1483],[50.66064,-1.14818],[50.66032,-1.14801]]},{"k":"road2","p":[[50.66064,-1.1483],[50.66055,-1.14869],[50.66049,-1.14895],[50.66071,-1.14905]]},{"k":"road2","p":[[50.66126,-1.13695],[50.66128,-1.13699],[50.66132,-1.13711],[50.66141,-1.13749],[50.66142,-1.13766],[50.66138,-1.13779],[50.66128,-1.13795],[50.66125,-1.13798],[50.66096,-1.13832],[50.66089,-1.13835],[50.66078,-1.1381]]},{"k":"road2","p":[[50.65773,-1.14762],[50.65776,-1.14766],[50.65779,-1.14769],[50.65784,-1.1477],[50.65804,-1.14767],[50.65807,-1.14771],[50.65807,-1.14777],[50.65805,-1.14814],[50.65803,-1.14834],[50.65805,-1.1484],[50.65812,-1.14862],[50.65815,-1.14867],[50.65824,-1.14877],[50.65829,-1.14872],[50.65835,-1.14775],[50.65833,-1.14771],[50.65821,-1.14769],[50.65817,-1.14764],[50.65813,-1.14751],[50.6581,-1.1475],[50.65783,-1.14752],[50.65776,-1.14756],[50.65773,-1.14762]]},{"k":"road2","p":[[50.65812,-1.14862],[50.65815,-1.14861],[50.65816,-1.14856],[50.65821,-1.14773],[50.65821,-1.14769]]},{"k":"road2","p":[[50.65729,-1.1472],[50.65723,-1.14743],[50.6573,-1.14783],[50.65741,-1.1479],[50.6576,-1.14783],[50.65763,-1.14783]]},{"k":"path","p":[[50.65874,-1.14685],[50.65881,-1.14688],[50.65897,-1.14695],[50.65893,-1.14717],[50.65893,-1.14755],[50.65894,-1.14759],[50.65894,-1.14803],[50.65893,-1.14807],[50.65869,-1.14808],[50.65861,-1.14808]]},{"k":"path","p":[[50.66007,-1.14102],[50.66006,-1.1411],[50.66004,-1.14115],[50.65999,-1.14118],[50.65993,-1.14118],[50.65987,-1.14121],[50.65982,-1.14114],[50.65976,-1.14105],[50.65969,-1.141],[50.65964,-1.14093],[50.65957,-1.14087],[50.65952,-1.14082]]},{"k":"path","p":[[50.65926,-1.14184],[50.65926,-1.14185],[50.65927,-1.14188],[50.65933,-1.14197],[50.65938,-1.14198],[50.65951,-1.14209],[50.65956,-1.14209],[50.6596,-1.14209],[50.65963,-1.14212],[50.65966,-1.1422],[50.65969,-1.14221],[50.65971,-1.14219],[50.65974,-1.14213],[50.65975,-1.14207],[50.65975,-1.14199],[50.65973,-1.14186],[50.65972,-1.14176],[50.65961,-1.14172],[50.65955,-1.14168],[50.65951,-1.14167],[50.65947,-1.14166],[50.6594,-1.14169],[50.6593,-1.14177],[50.65926,-1.14185]]},{"k":"path","p":[[50.65893,-1.14755],[50.65868,-1.14756]]},{"k":"road2","p":[[50.65992,-1.14014],[50.66021,-1.14035]]},{"k":"path","p":[[50.65813,-1.14751],[50.6582,-1.14747],[50.65853,-1.14735]]},{"k":"path","p":[[50.65983,-1.14005],[50.65971,-1.14038],[50.6597,-1.14043],[50.65969,-1.14049],[50.65966,-1.14056],[50.65957,-1.14087],[50.65938,-1.14145],[50.65926,-1.14181],[50.65926,-1.14184],[50.65922,-1.14194],[50.65919,-1.14204]]},{"k":"path","p":[[50.65881,-1.14688],[50.65872,-1.14733],[50.65868,-1.14734],[50.65868,-1.14756],[50.65869,-1.14808]]},{"k":"path","p":[[50.65818,-1.14714],[50.65854,-1.14713],[50.65852,-1.14605],[50.65851,-1.14591],[50.65851,-1.14569]]},{"k":"path","p":[[50.65851,-1.14591],[50.65854,-1.14591],[50.6589,-1.14587],[50.65889,-1.14531],[50.65853,-1.14535],[50.65854,-1.14591]]},{"k":"path","p":[[50.65972,-1.14176],[50.65976,-1.14167],[50.65975,-1.14157],[50.65975,-1.14148],[50.65977,-1.14141],[50.65983,-1.14136],[50.65987,-1.14121]]},{"k":"road2","p":[[50.65968,-1.14036],[50.65971,-1.14038],[50.65979,-1.14045],[50.65984,-1.14039],[50.65992,-1.14014],[50.65983,-1.14005],[50.6598,-1.14002]]},{"k":"path","p":[[50.65965,-1.14045],[50.65969,-1.14049],[50.66004,-1.14082],[50.66037,-1.14111]]},{"k":"path","p":[[50.65854,-1.14713],[50.65853,-1.14735]]},{"k":"path","p":[[50.661,-1.13895],[50.66083,-1.13887],[50.66065,-1.13898]]},{"k":"path","p":[[50.66125,-1.14065],[50.661,-1.14044]]},{"k":"path","p":[[50.66089,-1.14084],[50.66083,-1.14077],[50.66078,-1.14071],[50.66069,-1.14058],[50.66068,-1.1405],[50.66067,-1.14041]]},{"k":"path","p":[[50.66077,-1.13958],[50.66091,-1.13973],[50.66095,-1.13985],[50.66108,-1.14002],[50.66109,-1.14005],[50.6611,-1.14009],[50.66103,-1.14038],[50.661,-1.14044],[50.66094,-1.14057],[50.66083,-1.14077]]},{"k":"path","p":[[50.66067,-1.14041],[50.66055,-1.14033],[50.66037,-1.14017],[50.66036,-1.1399],[50.66042,-1.13967],[50.66045,-1.13955],[50.66048,-1.13945],[50.66049,-1.13941],[50.66054,-1.13926],[50.6606,-1.13913],[50.66065,-1.13898]]},{"k":"path","p":[[50.66078,-1.13939],[50.66075,-1.13951],[50.66071,-1.13958],[50.66074,-1.13965],[50.66078,-1.13976],[50.66066,-1.13998],[50.66055,-1.14033]]},{"k":"road2","p":[[50.65966,-1.1404],[50.6597,-1.14043],[50.66032,-1.14101]]},{"k":"path","p":[[50.66092,-1.13912],[50.66087,-1.13901],[50.6608,-1.139],[50.66068,-1.13914],[50.66061,-1.13932],[50.66057,-1.13946]]},{"k":"path","p":[[50.66078,-1.13939],[50.66092,-1.13912],[50.661,-1.13895]]},{"k":"path","p":[[50.66177,-1.13908],[50.6616,-1.13893],[50.66156,-1.13898],[50.6615,-1.13893],[50.66149,-1.13886],[50.66129,-1.1387],[50.66117,-1.1386],[50.661,-1.13895]]},{"k":"path","p":[[50.66099,-1.1387],[50.661,-1.13885],[50.661,-1.13895],[50.66111,-1.13902]]},{"k":"road2","p":[[50.66148,-1.13791],[50.66139,-1.13837]]},{"k":"road2","p":[[50.66138,-1.13779],[50.66142,-1.13783],[50.66148,-1.13791],[50.6615,-1.13794],[50.66159,-1.13798],[50.66169,-1.13823],[50.66179,-1.13844],[50.66189,-1.13859],[50.66199,-1.13875],[50.66196,-1.13882]]},{"k":"path","p":[[50.66144,-1.14055],[50.66164,-1.13994],[50.66162,-1.13961],[50.66184,-1.13906],[50.66196,-1.13882]]},{"k":"path","p":[[50.66089,-1.13835],[50.66093,-1.13859]]},{"k":"path","p":[[50.66071,-1.13958],[50.66066,-1.13962]]},{"k":"path","p":[[50.6613,-1.13962],[50.66123,-1.13962]]},{"k":"path","p":[[50.66138,-1.13941],[50.66141,-1.13931],[50.66144,-1.13932],[50.66145,-1.13938]]},{"k":"path","p":[[50.66127,-1.13971],[50.66123,-1.13962],[50.66119,-1.13955],[50.66114,-1.13952],[50.66108,-1.13958],[50.66103,-1.13966],[50.66095,-1.13985]]},{"k":"path","p":[[50.66133,-1.1399],[50.66128,-1.13979],[50.66127,-1.13971],[50.6613,-1.13962],[50.66136,-1.13942],[50.66138,-1.13941],[50.6614,-1.13939],[50.66145,-1.13938],[50.66152,-1.13944],[50.6616,-1.13951]]},{"k":"path","p":[[50.6614,-1.14023],[50.66134,-1.14017],[50.66124,-1.14007],[50.66115,-1.14004],[50.66109,-1.14005]]},{"k":"path","p":[[50.66045,-1.13955],[50.66057,-1.1396],[50.6606,-1.13956]]},{"k":"path","p":[[50.66057,-1.13946],[50.66049,-1.13941]]},{"k":"road2","p":[[50.65958,-1.14272],[50.65975,-1.14283]]},{"k":"road2","p":[[50.66022,-1.14354],[50.66022,-1.14344],[50.66022,-1.14337]]},{"k":"road2","p":[[50.66012,-1.14326],[50.66014,-1.14344],[50.66022,-1.14354],[50.66029,-1.14362],[50.66033,-1.14361],[50.66038,-1.1435],[50.66037,-1.14341],[50.66036,-1.14333],[50.66031,-1.14326]]},{"k":"road2","p":[[50.66031,-1.14326],[50.6603,-1.14316],[50.65985,-1.14271],[50.65982,-1.14272],[50.65979,-1.14273],[50.65975,-1.14283],[50.65978,-1.14291],[50.66012,-1.14326],[50.66022,-1.14337],[50.66027,-1.14335],[50.66031,-1.14326]]},{"k":"road2","p":[[50.65768,-1.14708],[50.65771,-1.14745],[50.65773,-1.14762]]},{"k":"road2","p":[[50.6576,-1.1485],[50.65763,-1.1485],[50.65781,-1.14847]]},{"k":"path","p":[[50.6591,-1.14237],[50.65909,-1.14218],[50.6591,-1.14212]]},{"k":"path","p":[[50.6591,-1.14237],[50.65914,-1.14225]]},{"k":"road2","p":[[50.65762,-1.1468],[50.65758,-1.14674],[50.65755,-1.14679],[50.65752,-1.14683]]},{"k":"path","p":[[50.65873,-1.14289],[50.65875,-1.14291],[50.65877,-1.14293],[50.65878,-1.14295],[50.65877,-1.14301],[50.65875,-1.14306],[50.65873,-1.14313],[50.65872,-1.14317],[50.65872,-1.14319],[50.65874,-1.14321],[50.65875,-1.14323]]},{"k":"road1","p":[[50.65931,-1.14143],[50.65952,-1.14082],[50.65962,-1.14052],[50.65965,-1.14045],[50.65966,-1.1404],[50.65968,-1.14036],[50.65976,-1.14014]]},{"k":"path","p":[[50.65878,-1.14295],[50.65886,-1.14306]]},{"k":"path","p":[[50.65904,-1.14302],[50.6591,-1.14294],[50.65894,-1.14268]]},{"k":"path","p":[[50.65894,-1.14268],[50.65905,-1.14252],[50.6591,-1.14237]]},{"k":"path","p":[[50.66129,-1.1387],[50.66139,-1.13837]]},{"k":"path","p":[[50.66057,-1.13946],[50.66057,-1.1395],[50.6606,-1.13956],[50.66066,-1.13962],[50.66069,-1.13964],[50.66074,-1.13965]]},{"k":"path","p":[[50.66074,-1.13965],[50.66077,-1.13958],[50.66085,-1.13941],[50.66095,-1.13925],[50.66104,-1.1392]]},{"k":"path","p":[[50.66104,-1.1392],[50.66111,-1.13902],[50.66129,-1.1387]]},{"k":"path","p":[[50.6608,-1.14042],[50.66068,-1.1405]]},{"k":"path","p":[[50.66092,-1.14054],[50.6608,-1.14042]]},{"k":"path","p":[[50.66094,-1.14057],[50.66092,-1.14054]]},{"k":"path","p":[[50.66098,-1.13856],[50.66089,-1.13835]]},{"k":"path","p":[[50.66089,-1.14094],[50.66089,-1.14084]]},{"k":"path","p":[[50.66111,-1.14114],[50.66089,-1.14094]]},{"k":"path","p":[[50.65758,-1.14674],[50.65771,-1.14666],[50.6578,-1.14659],[50.65784,-1.14654]]},{"k":"path","p":[[50.65778,-1.14673],[50.65781,-1.14671],[50.65784,-1.14654]]},{"k":"path","p":[[50.65605,-1.14965],[50.65609,-1.14955],[50.65637,-1.14885],[50.65646,-1.14859],[50.65646,-1.14859],[50.6565,-1.14848],[50.65652,-1.14842],[50.65653,-1.1484],[50.65653,-1.14839],[50.65667,-1.1479],[50.65693,-1.14713],[50.65713,-1.14645],[50.65716,-1.14634],[50.65718,-1.14628],[50.6573,-1.14598],[50.6577,-1.14502],[50.65794,-1.14447],[50.65848,-1.14322],[50.65895,-1.14204],[50.65945,-1.14066],[50.65963,-1.14012],[50.65994,-1.13924],[50.66016,-1.13862],[50.66022,-1.13859],[50.66023,-1.13858],[50.66024,-1.13856],[50.66052,-1.13792],[50.66086,-1.13721],[50.66093,-1.13718],[50.66106,-1.13685],[50.66112,-1.13691],[50.66113,-1.13682],[50.66113,-1.13669],[50.66122,-1.13635],[50.66131,-1.13595],[50.66134,-1.13576],[50.66138,-1.13559],[50.66144,-1.13546],[50.66152,-1.13526],[50.66162,-1.13496],[50.66175,-1.13458],[50.66187,-1.1348]]},{"k":"road2","p":[[50.65755,-1.14698],[50.65753,-1.14701],[50.65751,-1.14703],[50.65729,-1.1472]]},{"k":"path","p":[[50.65817,-1.14606],[50.65784,-1.14654]]},{"k":"path","p":[[50.65824,-1.14422],[50.6582,-1.1442],[50.65817,-1.14419]]},{"k":"path","p":[[50.65827,-1.14448],[50.6582,-1.14431],[50.65824,-1.14422],[50.65829,-1.14411],[50.65841,-1.14398]]},{"k":"path","p":[[50.65783,-1.14523],[50.65792,-1.14534]]},{"k":"road1","p":[[50.65599,-1.15005],[50.656,-1.14999],[50.65602,-1.14989],[50.65608,-1.14969],[50.65612,-1.14958],[50.65641,-1.14885],[50.65656,-1.14842],[50.65657,-1.1484],[50.65671,-1.148],[50.65686,-1.14753],[50.65696,-1.14721],[50.65699,-1.14713],[50.65714,-1.14664],[50.65719,-1.14649],[50.65722,-1.14638],[50.65728,-1.14622]]},{"k":"path","p":[[50.659,-1.14209],[50.65897,-1.14206]]},{"k":"path","p":[[50.6591,-1.14212],[50.65907,-1.14208],[50.65903,-1.14204]]},{"k":"road1","p":[[50.65914,-1.14188],[50.65931,-1.14143]]},{"k":"path","p":[[50.65903,-1.14204],[50.65901,-1.14208]]},{"k":"path","p":[[50.65897,-1.14206],[50.65895,-1.14204]]},{"k":"path","p":[[50.65901,-1.14208],[50.659,-1.14209]]},{"k":"path","p":[[50.66055,-1.13811],[50.66053,-1.13809]]},{"k":"path","p":[[50.66029,-1.13872],[50.66027,-1.13869]]},{"k":"road1","p":[[50.65907,-1.14208],[50.65909,-1.14204],[50.65914,-1.14188]]},{"k":"road1","p":[[50.65905,-1.14213],[50.65907,-1.14208]]},{"k":"road2","p":[[50.65962,-1.14236],[50.65961,-1.1424],[50.65961,-1.14245],[50.65962,-1.14249],[50.65964,-1.14252],[50.65966,-1.14255],[50.65968,-1.14256],[50.6597,-1.14256],[50.65973,-1.14255]]},{"k":"path","p":[[50.65713,-1.14645],[50.65719,-1.14649],[50.65722,-1.14651]]},{"k":"path","p":[[50.65716,-1.14634],[50.65713,-1.14631],[50.65706,-1.14647]]},{"k":"path","p":[[50.65713,-1.14631],[50.65714,-1.14628]]},{"k":"path","p":[[50.65714,-1.14628],[50.65716,-1.14623]]},{"k":"path","p":[[50.66024,-1.13856],[50.66029,-1.13861]]},{"k":"path","p":[[50.66027,-1.13869],[50.66028,-1.13866],[50.66029,-1.13861],[50.66034,-1.13845],[50.66038,-1.13834],[50.6604,-1.13829],[50.66052,-1.13811],[50.66053,-1.13809]]},{"k":"path","p":[[50.66128,-1.13699],[50.66114,-1.13718],[50.66102,-1.13734],[50.66089,-1.13754],[50.66081,-1.13768],[50.66069,-1.13794]]},{"k":"path","p":[[50.66069,-1.13794],[50.66061,-1.13812],[50.6606,-1.13816],[50.66041,-1.13859],[50.66034,-1.13876],[50.66023,-1.13902],[50.66009,-1.13935],[50.65991,-1.13983],[50.65983,-1.14005]]},{"k":"path","p":[[50.66055,-1.13811],[50.6606,-1.13816]]},{"k":"path","p":[[50.66029,-1.13872],[50.66034,-1.13876]]},{"k":"path","p":[[50.65977,-1.1401],[50.65973,-1.14011],[50.65959,-1.14049],[50.65953,-1.14066],[50.6593,-1.14131],[50.65906,-1.14195],[50.65903,-1.14204]]},{"k":"path","p":[[50.65966,-1.14056],[50.65962,-1.14052],[50.65959,-1.14049]]},{"k":"path","p":[[50.6591,-1.14212],[50.65912,-1.14209],[50.65915,-1.14205],[50.65919,-1.14204],[50.65922,-1.14204],[50.65925,-1.14206],[50.65933,-1.14214],[50.65934,-1.14217],[50.65934,-1.14221],[50.65928,-1.14237]]},{"k":"path","p":[[50.65935,-1.14243],[50.65938,-1.14233],[50.6594,-1.14227],[50.65942,-1.14225],[50.65943,-1.14224],[50.65945,-1.14225],[50.65952,-1.14233],[50.65955,-1.14236],[50.65956,-1.14238],[50.65957,-1.14244],[50.65958,-1.14251],[50.65958,-1.14255],[50.65958,-1.14259],[50.65956,-1.14265],[50.6595,-1.14278],[50.65947,-1.14286],[50.6594,-1.14303],[50.65934,-1.14302]]},{"k":"path","p":[[50.65941,-1.14282],[50.65944,-1.14279],[50.65946,-1.14277],[50.65948,-1.14277],[50.6595,-1.14278]]},{"k":"path","p":[[50.6594,-1.14303],[50.65943,-1.14306]]},{"k":"path","p":[[50.65942,-1.14225],[50.65938,-1.14221],[50.65934,-1.14217]]},{"k":"path","p":[[50.6591,-1.14212],[50.65901,-1.14233],[50.65891,-1.14254],[50.65885,-1.14269],[50.65875,-1.14291],[50.6586,-1.14328],[50.65829,-1.14399],[50.6582,-1.1442],[50.65807,-1.1445],[50.6579,-1.14488],[50.65784,-1.14508],[50.65783,-1.14512],[50.6578,-1.14519],[50.65777,-1.14523],[50.65766,-1.14543],[50.65742,-1.14601],[50.65739,-1.1461],[50.65738,-1.14614],[50.65739,-1.14618],[50.65739,-1.1462],[50.65742,-1.1463],[50.65744,-1.14637],[50.65755,-1.14679],[50.65757,-1.14688],[50.65759,-1.14699],[50.6576,-1.1471],[50.65765,-1.14752],[50.65766,-1.14765],[50.65767,-1.1478],[50.65767,-1.14789],[50.65767,-1.14799],[50.65766,-1.14813],[50.65765,-1.14819],[50.65764,-1.14836],[50.65763,-1.1485],[50.65761,-1.1487],[50.65761,-1.14879],[50.65761,-1.14883],[50.6576,-1.14895],[50.6576,-1.14899],[50.6576,-1.14901],[50.65759,-1.14909],[50.65759,-1.14926],[50.6576,-1.14945],[50.65761,-1.1496],[50.65761,-1.14974],[50.65762,-1.1498],[50.65763,-1.14985],[50.65764,-1.14989],[50.65768,-1.14994],[50.65771,-1.14997],[50.65787,-1.15005],[50.65794,-1.15008],[50.65803,-1.1501],[50.65809,-1.1501],[50.65816,-1.15009],[50.65827,-1.15009],[50.65833,-1.15008],[50.65842,-1.15008],[50.65843,-1.15009],[50.65858,-1.15013],[50.65871,-1.15017],[50.65874,-1.15018],[50.65897,-1.15028]]},{"k":"path","p":[[50.6578,-1.14519],[50.65783,-1.14523]]},{"k":"path","p":[[50.65695,-1.14886],[50.6572,-1.14872],[50.65745,-1.14858],[50.65754,-1.14853],[50.65756,-1.14852],[50.65757,-1.14849],[50.65757,-1.14844],[50.65759,-1.14822],[50.65761,-1.14794],[50.6576,-1.14783],[50.6576,-1.14772],[50.65759,-1.14761],[50.65757,-1.14741],[50.65755,-1.14718],[50.65753,-1.14701],[50.65754,-1.14697],[50.65744,-1.14655],[50.65739,-1.14642],[50.65738,-1.14639]]},{"k":"path","p":[[50.65699,-1.14723],[50.65696,-1.14721]]},{"k":"path","p":[[50.65731,-1.14638],[50.65734,-1.14629],[50.65739,-1.14618]]},{"k":"path","p":[[50.66038,-1.1435],[50.66048,-1.14357],[50.66069,-1.14348],[50.6608,-1.14356],[50.66087,-1.14372],[50.6609,-1.14387],[50.66092,-1.14393],[50.66156,-1.14397],[50.66223,-1.14421],[50.66243,-1.14424],[50.66251,-1.14418],[50.66263,-1.14375],[50.66264,-1.14362],[50.66273,-1.14346],[50.66271,-1.14304],[50.66274,-1.14293],[50.66311,-1.14271]]},{"k":"path","p":[[50.65738,-1.14639],[50.65735,-1.1464],[50.65733,-1.14638],[50.65731,-1.14638],[50.65729,-1.14638],[50.65727,-1.14639],[50.65726,-1.14641],[50.65724,-1.14645],[50.65722,-1.14651],[50.65714,-1.14674],[50.65699,-1.14723],[50.65694,-1.14738],[50.65681,-1.14778],[50.65663,-1.14832],[50.65659,-1.14842]]}],"areas":[{"k":"green","p":[[50.65954,-1.14511],[50.65944,-1.14545],[50.65907,-1.146],[50.65897,-1.14615],[50.65893,-1.14623],[50.65875,-1.14654],[50.65861,-1.14699],[50.65855,-1.14733],[50.65848,-1.14757],[50.65845,-1.14764],[50.6582,-1.14757],[50.65818,-1.14738],[50.65805,-1.14709],[50.65798,-1.14696],[50.65778,-1.14662],[50.65764,-1.14673],[50.65756,-1.1468],[50.65745,-1.14637],[50.65741,-1.14621],[50.65741,-1.14607],[50.65742,-1.14602],[50.65753,-1.14576],[50.65768,-1.1454],[50.65778,-1.14526],[50.65785,-1.1451],[50.65789,-1.14487],[50.65813,-1.14434],[50.65832,-1.14392],[50.65864,-1.14319],[50.65913,-1.14202],[50.65957,-1.1424],[50.65958,-1.14249],[50.65962,-1.14258],[50.65967,-1.14262],[50.65958,-1.14282],[50.66005,-1.14332],[50.66001,-1.14341],[50.66005,-1.14345],[50.66002,-1.14351],[50.66033,-1.14384],[50.66031,-1.14408],[50.6603,-1.14434],[50.65961,-1.14514],[50.65954,-1.14511]]},{"k":"wet","p":[[50.66579,-1.14194],[50.66429,-1.13915],[50.66399,-1.1381],[50.66388,-1.13775],[50.66379,-1.13783],[50.66255,-1.13892],[50.66223,-1.13824],[50.66218,-1.13897],[50.66267,-1.13961],[50.66314,-1.14239],[50.66302,-1.14247],[50.66328,-1.1439],[50.66444,-1.14492],[50.66563,-1.14589],[50.66563,-1.14883]]},{"k":"beach","p":[[50.64658,-1.16362],[50.64666,-1.16356],[50.64675,-1.16352],[50.64732,-1.16298],[50.64734,-1.16296],[50.64731,-1.1629],[50.64738,-1.16283],[50.64766,-1.16254],[50.64797,-1.1622],[50.64844,-1.1617],[50.64911,-1.16087],[50.64937,-1.16055],[50.64969,-1.16015],[50.65022,-1.15951],[50.6502,-1.15946],[50.65023,-1.15942],[50.65032,-1.15938],[50.65054,-1.15912],[50.65085,-1.15871],[50.65137,-1.15793],[50.65139,-1.15778],[50.65144,-1.1577],[50.65197,-1.15687],[50.65259,-1.1558],[50.65261,-1.1557],[50.65269,-1.15555],[50.65272,-1.15551],[50.65277,-1.15542],[50.65281,-1.15535],[50.65283,-1.15539],[50.65355,-1.15413],[50.65401,-1.15319],[50.65446,-1.15218],[50.65445,-1.15216],[50.65442,-1.15214],[50.65446,-1.15207],[50.65444,-1.15201],[50.65444,-1.15194],[50.65446,-1.1519],[50.6545,-1.15189],[50.65453,-1.15192],[50.65455,-1.15187],[50.65457,-1.15189],[50.65458,-1.1519],[50.65526,-1.15038],[50.65547,-1.14991],[50.65543,-1.14987],[50.65544,-1.14985],[50.6555,-1.14972],[50.65554,-1.14976],[50.6556,-1.14969],[50.65564,-1.14958],[50.65568,-1.14961],[50.65572,-1.14959],[50.65588,-1.14918],[50.65599,-1.14927],[50.65605,-1.14913],[50.65621,-1.14874],[50.65627,-1.14856],[50.65628,-1.14854],[50.65631,-1.14844],[50.65633,-1.14839],[50.65637,-1.14827],[50.65643,-1.14833],[50.65644,-1.14831],[50.65644,-1.14829],[50.65651,-1.14835],[50.65665,-1.1479],[50.65663,-1.14789],[50.65664,-1.14788],[50.65678,-1.14743],[50.65676,-1.14742],[50.65694,-1.14681],[50.65709,-1.14641],[50.65728,-1.14596],[50.65768,-1.14501],[50.6581,-1.14404],[50.65846,-1.1432]]},{"k":"beach","p":[[50.64925,-1.16057],[50.64961,-1.16013],[50.64999,-1.15951],[50.65046,-1.15865],[50.65078,-1.15814],[50.65141,-1.15722],[50.65155,-1.15691],[50.65193,-1.15644],[50.65311,-1.15427],[50.65372,-1.15329],[50.65414,-1.15241],[50.65497,-1.15076],[50.6554,-1.14975],[50.65615,-1.14798],[50.65633,-1.14813],[50.65673,-1.14706],[50.65676,-1.14698],[50.65683,-1.14694],[50.65715,-1.14615],[50.65729,-1.14581],[50.65751,-1.14529],[50.65767,-1.14491],[50.65805,-1.144],[50.65807,-1.14401],[50.65843,-1.14317],[50.65846,-1.1432]]},{"k":"beach","p":[[50.66065,-1.13757],[50.66083,-1.13718],[50.66092,-1.13716],[50.66106,-1.13683],[50.66109,-1.13677],[50.66111,-1.1366],[50.6612,-1.13635],[50.6613,-1.13593],[50.66133,-1.13578],[50.66134,-1.13566],[50.66132,-1.13562],[50.66132,-1.13555],[50.66137,-1.13553],[50.66142,-1.13545],[50.66151,-1.13523],[50.66161,-1.13494],[50.66177,-1.13445],[50.66174,-1.13442],[50.66177,-1.13433],[50.66182,-1.13437],[50.66185,-1.13441],[50.66208,-1.13374],[50.66226,-1.13308],[50.66255,-1.13201],[50.66282,-1.13085],[50.66337,-1.12784],[50.66365,-1.12708],[50.6641,-1.1249],[50.66437,-1.12326],[50.66461,-1.12193],[50.66479,-1.12107],[50.6648,-1.12068],[50.66502,-1.11914],[50.66505,-1.1183],[50.66533,-1.11645],[50.6655,-1.11523],[50.66574,-1.11359],[50.66585,-1.11204],[50.66589,-1.11089],[50.66586,-1.11048],[50.66559,-1.11023],[50.66536,-1.11021],[50.66522,-1.11005],[50.6653,-1.11114],[50.66529,-1.11158],[50.66517,-1.11305],[50.66489,-1.11507],[50.66462,-1.11729],[50.66446,-1.11839],[50.66434,-1.11987],[50.66406,-1.12141],[50.66368,-1.12373],[50.6633,-1.12575],[50.66297,-1.12705],[50.66236,-1.12939],[50.66201,-1.13107],[50.66158,-1.13252],[50.66113,-1.13395],[50.6605,-1.13611],[50.6605,-1.13651],[50.66041,-1.13671],[50.66018,-1.13768],[50.66002,-1.13759],[50.66015,-1.1378],[50.65983,-1.13833],[50.65963,-1.13898],[50.65958,-1.13895],[50.65957,-1.13903],[50.65928,-1.13983],[50.6593,-1.13998],[50.65907,-1.14028],[50.6591,-1.14041],[50.65891,-1.1412],[50.6587,-1.14203],[50.65864,-1.14198],[50.65864,-1.14211],[50.65827,-1.14301],[50.65821,-1.14293],[50.65794,-1.14386],[50.65807,-1.14401],[50.65843,-1.14317],[50.65846,-1.1432],[50.65994,-1.13917],[50.66015,-1.13859],[50.66021,-1.13857],[50.66065,-1.13757]]},{"k":"green","p":[[50.66053,-1.14067],[50.66025,-1.1404],[50.66023,-1.14027],[50.65987,-1.13996],[50.6599,-1.1399],[50.66035,-1.13877],[50.6607,-1.13795],[50.66072,-1.1379],[50.66085,-1.13763],[50.66123,-1.13707],[50.66159,-1.13658],[50.6618,-1.13708],[50.66186,-1.13724],[50.66223,-1.13824],[50.66218,-1.13897],[50.66199,-1.13924],[50.66183,-1.13973],[50.66166,-1.14009],[50.66155,-1.1406],[50.66125,-1.14142],[50.66108,-1.14124],[50.66086,-1.14102],[50.66063,-1.14077],[50.66053,-1.14067]]},{"k":"water","p":[[50.65943,-1.14504],[50.65955,-1.14509],[50.65959,-1.14511],[50.66014,-1.1445],[50.66011,-1.14421],[50.65897,-1.14324],[50.65882,-1.14317],[50.65876,-1.14328],[50.65867,-1.14357],[50.65853,-1.14388],[50.65849,-1.14393],[50.65846,-1.14411],[50.65845,-1.14427],[50.6587,-1.14459],[50.65889,-1.14475],[50.65943,-1.14504]]},{"k":"bld","p":[[50.65925,-1.14317],[50.65908,-1.14288],[50.65895,-1.14268],[50.65904,-1.14254],[50.65913,-1.14258],[50.65922,-1.14245],[50.6594,-1.14274],[50.65931,-1.14288],[50.65934,-1.14302],[50.65934,-1.14304],[50.65925,-1.14317]]},{"k":"green","p":[[50.66043,-1.14317],[50.66058,-1.14331],[50.66112,-1.14354],[50.66149,-1.14387],[50.66148,-1.14401],[50.66145,-1.14499],[50.66183,-1.14498],[50.66191,-1.14519],[50.66212,-1.14511],[50.66227,-1.14488],[50.66229,-1.14467],[50.66223,-1.14421],[50.66221,-1.14403],[50.66231,-1.14346],[50.66232,-1.14304],[50.66295,-1.14262],[50.66302,-1.14247],[50.66265,-1.14088],[50.66247,-1.14036],[50.66232,-1.1402],[50.66218,-1.14014],[50.662,-1.14021],[50.66178,-1.14037],[50.66155,-1.1406],[50.66125,-1.14142],[50.66108,-1.14182],[50.66041,-1.14121],[50.66038,-1.14119],[50.65969,-1.14051],[50.65938,-1.14145],[50.65928,-1.14176],[50.65927,-1.14184],[50.6596,-1.14226],[50.65972,-1.14224],[50.65978,-1.14228],[50.65982,-1.14239],[50.65983,-1.14244],[50.65983,-1.14249],[50.65982,-1.14253],[50.66043,-1.14317]]},{"k":"green","p":[[50.6585,-1.14601],[50.65849,-1.14549],[50.65818,-1.1455],[50.65819,-1.14602],[50.6585,-1.14601]]},{"k":"green","p":[[50.65819,-1.1461],[50.6585,-1.14608],[50.65851,-1.1465],[50.65851,-1.14671],[50.65852,-1.14711],[50.65821,-1.14712],[50.6582,-1.14672],[50.6582,-1.1465],[50.65819,-1.1461]]},{"k":"green","p":[[50.65889,-1.14585],[50.65889,-1.14533],[50.65855,-1.14536],[50.65856,-1.14589],[50.65889,-1.14585]]},{"k":"bld","p":[[50.65691,-1.14717],[50.65696,-1.14698],[50.65691,-1.14694],[50.65686,-1.14714],[50.65691,-1.14717]]},{"k":"bld","p":[[50.6575,-1.14603],[50.65757,-1.14584],[50.65752,-1.14579],[50.65745,-1.14598],[50.6575,-1.14603]]},{"k":"bld","p":[[50.65677,-1.14745],[50.6568,-1.14747],[50.65683,-1.14737],[50.65681,-1.14735],[50.65677,-1.14745]]},{"k":"bld","p":[[50.65693,-1.14769],[50.65689,-1.14777],[50.65696,-1.14784],[50.657,-1.14777],[50.65693,-1.14769]]},{"k":"bld","p":[[50.66046,-1.13906],[50.66037,-1.13927],[50.66018,-1.13991],[50.66023,-1.14027],[50.66025,-1.1404],[50.66036,-1.14037],[50.66042,-1.14035],[50.6604,-1.14026],[50.66035,-1.14028],[50.66031,-1.14004],[50.66033,-1.14003],[50.66033,-1.13987],[50.66036,-1.13979],[50.66034,-1.13977],[50.66036,-1.13968],[50.66036,-1.13968],[50.66037,-1.13967],[50.66036,-1.13966],[50.66039,-1.13958],[50.66039,-1.13959],[50.66042,-1.13949],[50.66044,-1.13948],[50.66048,-1.13932],[50.66051,-1.13925],[50.66049,-1.13921],[50.66052,-1.13914],[50.66046,-1.13906]]},{"k":"green","p":[[50.66098,-1.13729],[50.66093,-1.13721],[50.66086,-1.13724],[50.66054,-1.13794],[50.66037,-1.13832],[50.66055,-1.13806],[50.66062,-1.13789],[50.66086,-1.13748],[50.66098,-1.13729]]},{"k":"green","p":[[50.66027,-1.13873],[50.66025,-1.13871],[50.66027,-1.13863],[50.66024,-1.13861],[50.66017,-1.13865],[50.65995,-1.13925],[50.65968,-1.14004],[50.65973,-1.14009],[50.66027,-1.13873]]},{"k":"wood","p":[[50.66265,-1.14088],[50.66302,-1.14247],[50.66314,-1.14239],[50.66267,-1.13961],[50.66218,-1.13897],[50.66199,-1.13924],[50.66183,-1.13973],[50.66166,-1.14009],[50.66155,-1.1406],[50.66178,-1.14037],[50.662,-1.14021],[50.66218,-1.14014],[50.66232,-1.1402],[50.66247,-1.14036],[50.66265,-1.14088]]},{"k":"bld","p":[[50.65758,-1.14663],[50.65761,-1.14655],[50.6576,-1.14654],[50.65763,-1.14642],[50.65757,-1.14637],[50.65755,-1.14643],[50.65752,-1.14641],[50.6575,-1.14648],[50.65753,-1.1465],[50.65751,-1.14657],[50.65758,-1.14663]]},{"k":"bld","p":[[50.65779,-1.14657],[50.65777,-1.1465],[50.6577,-1.14655],[50.65765,-1.14659],[50.65767,-1.14665],[50.65779,-1.14657]]},{"k":"bld","p":[[50.65993,-1.14186],[50.66002,-1.14151],[50.65994,-1.14146],[50.65993,-1.14151],[50.65983,-1.14144],[50.65978,-1.14162],[50.65984,-1.14166],[50.65982,-1.14176],[50.65981,-1.14179],[50.65993,-1.14186]]},{"k":"green","p":[[50.66032,-1.14972],[50.66037,-1.14886],[50.66012,-1.1486],[50.66002,-1.14854],[50.65981,-1.14868],[50.65969,-1.14936],[50.66032,-1.14972]]},{"k":"bld","p":[[50.66053,-1.14857],[50.66059,-1.14826],[50.66036,-1.14815],[50.66029,-1.14844],[50.66053,-1.14857]]},{"k":"bld","p":[[50.66071,-1.1481],[50.66078,-1.14775],[50.66072,-1.14772],[50.66071,-1.14776],[50.66065,-1.14773],[50.66064,-1.14777],[50.66059,-1.14774],[50.66058,-1.14779],[50.66052,-1.14776],[50.66051,-1.14779],[50.66045,-1.14776],[50.66041,-1.14795],[50.66071,-1.1481]]},{"k":"bld","p":[[50.66081,-1.14828],[50.66086,-1.14787],[50.66078,-1.14784],[50.66073,-1.14825],[50.66081,-1.14828]]},{"k":"bld","p":[[50.66123,-1.14827],[50.66127,-1.14799],[50.66116,-1.14795],[50.66112,-1.14823],[50.66123,-1.14827]]},{"k":"wood","p":[[50.66234,-1.14922],[50.66196,-1.14829],[50.66203,-1.14768],[50.66232,-1.14787],[50.66242,-1.14734],[50.66232,-1.1465],[50.66236,-1.14634],[50.66251,-1.14619],[50.6626,-1.14592],[50.66259,-1.14485],[50.66259,-1.14401],[50.66283,-1.14385],[50.66328,-1.1439],[50.66402,-1.14456],[50.66358,-1.14679],[50.6631,-1.14924],[50.66281,-1.14834],[50.66249,-1.14893],[50.66283,-1.1494],[50.66321,-1.14968],[50.66318,-1.14979],[50.66259,-1.14951],[50.66234,-1.14922]]},{"k":"wet","p":[[50.66232,-1.14787],[50.66242,-1.14734],[50.66232,-1.1465],[50.66236,-1.14634],[50.66251,-1.14619],[50.6626,-1.14592],[50.66259,-1.14401],[50.66283,-1.14385],[50.66328,-1.1439],[50.66302,-1.14247],[50.66295,-1.14262],[50.66232,-1.14304],[50.66231,-1.14346],[50.66221,-1.14403],[50.66223,-1.14421],[50.66229,-1.14467],[50.66227,-1.14488],[50.66212,-1.14511],[50.66191,-1.14519],[50.66183,-1.14498],[50.66145,-1.14499],[50.66148,-1.14401],[50.66119,-1.14404],[50.66065,-1.14403],[50.66041,-1.14401],[50.66031,-1.14408],[50.6603,-1.14434],[50.65961,-1.14514],[50.65954,-1.14511],[50.65944,-1.14545],[50.65897,-1.14615],[50.65875,-1.14654],[50.65878,-1.14655],[50.65913,-1.14669],[50.65912,-1.14695],[50.65927,-1.14696],[50.65939,-1.1483],[50.65954,-1.14831],[50.65954,-1.14927],[50.65969,-1.14936],[50.65981,-1.14868],[50.66002,-1.14854],[50.66012,-1.1486],[50.6604,-1.1475],[50.66099,-1.14781],[50.66142,-1.14772],[50.66148,-1.1466],[50.66171,-1.14663],[50.66203,-1.14768],[50.66232,-1.14787]]},{"k":"wood","p":[[50.66031,-1.14408],[50.66033,-1.14384],[50.66046,-1.14354],[50.66052,-1.1435],[50.66058,-1.14331],[50.66112,-1.14354],[50.66149,-1.14387],[50.66148,-1.14401],[50.66119,-1.14404],[50.66065,-1.14403],[50.66041,-1.14401],[50.66031,-1.14408]]},{"k":"wood","p":[[50.66036,-1.14462],[50.66062,-1.14466],[50.66067,-1.14501],[50.6606,-1.14541],[50.66033,-1.14529],[50.6602,-1.14505],[50.66036,-1.14462]]},{"k":"wood","p":[[50.66113,-1.14437],[50.66118,-1.14432],[50.66115,-1.1442],[50.66104,-1.14417],[50.66097,-1.14424],[50.661,-1.14441],[50.66113,-1.14437]]},{"k":"wood","p":[[50.66084,-1.14503],[50.66087,-1.1449],[50.66093,-1.14485],[50.6609,-1.14474],[50.66081,-1.14479],[50.66079,-1.14495],[50.66084,-1.14503]]},{"k":"wood","p":[[50.66247,-1.14401],[50.66245,-1.14416],[50.66234,-1.14417],[50.66228,-1.14404],[50.66232,-1.1439],[50.66241,-1.14392],[50.66247,-1.14401]]},{"k":"wood","p":[[50.66248,-1.14193],[50.66251,-1.14209],[50.66245,-1.14224],[50.66237,-1.14216],[50.6624,-1.14199],[50.66248,-1.14193]]},{"k":"wood","p":[[50.66246,-1.14306],[50.66246,-1.14324],[50.6624,-1.14326],[50.66235,-1.1432],[50.66234,-1.14312],[50.6624,-1.14306],[50.66246,-1.14306]]},{"k":"wood","p":[[50.66152,-1.14641],[50.66157,-1.14633],[50.66153,-1.14626],[50.66149,-1.1463],[50.66148,-1.14637],[50.66152,-1.14641]]},{"k":"wood","p":[[50.66128,-1.14755],[50.66136,-1.147],[50.66136,-1.14678],[50.66124,-1.14666],[50.66116,-1.14677],[50.66123,-1.14699],[50.66119,-1.14723],[50.66116,-1.14748],[50.6612,-1.14765],[50.66128,-1.14755]]},{"k":"wet","p":[[50.65882,-1.14319],[50.65897,-1.14325],[50.6601,-1.14421],[50.66013,-1.1445],[50.65959,-1.1451],[50.65944,-1.14503],[50.65889,-1.14474],[50.65871,-1.14458],[50.65846,-1.14427],[50.65846,-1.14411],[50.65849,-1.1441],[50.65852,-1.14413],[50.65867,-1.14437],[50.6589,-1.1446],[50.65945,-1.14492],[50.65956,-1.14499],[50.65964,-1.14495],[50.66,-1.14452],[50.66006,-1.14445],[50.66001,-1.14428],[50.65964,-1.144],[50.65896,-1.14334],[50.65884,-1.14334],[50.65879,-1.14325],[50.65882,-1.14319]]},{"k":"bld","p":[[50.66017,-1.14113],[50.6602,-1.14103],[50.66013,-1.14096],[50.66009,-1.14106],[50.66017,-1.14113]]},{"k":"bld","p":[[50.65999,-1.14104],[50.66005,-1.14098],[50.65998,-1.14083],[50.65993,-1.14091],[50.65999,-1.14104]]},{"k":"wood","p":[[50.66215,-1.14398],[50.66218,-1.14403],[50.66218,-1.14413],[50.66214,-1.14414],[50.6621,-1.1441],[50.66211,-1.14401],[50.66215,-1.14398]]},{"k":"bld","p":[[50.66006,-1.14076],[50.66018,-1.14043],[50.66004,-1.14028],[50.65997,-1.14025],[50.65992,-1.14031],[50.65988,-1.14043],[50.65988,-1.14055],[50.65991,-1.14061],[50.66006,-1.14076]]},{"k":"bld","p":[[50.65754,-1.1482],[50.65755,-1.14812],[50.65745,-1.14812],[50.65744,-1.14819],[50.65754,-1.1482]]},{"k":"bld","p":[[50.65755,-1.14812],[50.65755,-1.14805],[50.65745,-1.14804],[50.65745,-1.14812],[50.65755,-1.14812]]},{"k":"bld","p":[[50.65804,-1.1487],[50.65796,-1.14876],[50.65789,-1.14849],[50.65792,-1.14846],[50.65793,-1.1485],[50.65797,-1.14847],[50.65804,-1.1487]]},{"k":"bld","p":[[50.66111,-1.14804],[50.66113,-1.1479],[50.66108,-1.14788],[50.66106,-1.14795],[50.66099,-1.14793],[50.66098,-1.148],[50.66111,-1.14804]]},{"k":"green","p":[[50.65927,-1.14725],[50.65911,-1.14724],[50.65911,-1.14697],[50.65925,-1.14698],[50.65927,-1.14725]]},{"k":"bld","p":[[50.65873,-1.14736],[50.65873,-1.14752],[50.65869,-1.14752],[50.65869,-1.14736],[50.65873,-1.14736]]},{"k":"bld","p":[[50.65897,-1.14675],[50.65894,-1.1469],[50.6589,-1.14688],[50.65893,-1.14673],[50.65897,-1.14675]]},{"k":"bld","p":[[50.65906,-1.14804],[50.65896,-1.14804],[50.65896,-1.14797],[50.65906,-1.14797],[50.65906,-1.14804]]},{"k":"bld","p":[[50.65876,-1.14845],[50.65867,-1.1485],[50.65865,-1.14844],[50.65875,-1.14839],[50.65876,-1.14845]]},{"k":"bld","p":[[50.65877,-1.14812],[50.65877,-1.14827],[50.65873,-1.14827],[50.65873,-1.14812],[50.65877,-1.14812]]},{"k":"bld","p":[[50.65881,-1.14668],[50.65878,-1.14683],[50.65874,-1.1468],[50.65877,-1.14666],[50.65881,-1.14668]]},{"k":"bld","p":[[50.6585,-1.148],[50.6585,-1.14784],[50.65854,-1.14784],[50.65854,-1.148],[50.6585,-1.148]]},{"k":"bld","p":[[50.65891,-1.14787],[50.65891,-1.14803],[50.65887,-1.14803],[50.65887,-1.14787],[50.65891,-1.14787]]},{"k":"bld","p":[[50.6609,-1.14058],[50.66079,-1.14045],[50.6608,-1.14042],[50.66081,-1.14038],[50.66093,-1.1405],[50.66092,-1.14054],[50.6609,-1.14058]]},{"k":"bld","p":[[50.65867,-1.14698],[50.65876,-1.14702],[50.65875,-1.14708],[50.65866,-1.14704],[50.65867,-1.14698]]},{"k":"bld","p":[[50.65905,-1.14791],[50.65896,-1.14791],[50.65896,-1.14784],[50.65905,-1.14784],[50.65905,-1.14791]]},{"k":"bld","p":[[50.65862,-1.1472],[50.65872,-1.14724],[50.65871,-1.1473],[50.65861,-1.14726],[50.65862,-1.1472]]},{"k":"bld","p":[[50.65904,-1.1474],[50.65894,-1.1474],[50.65894,-1.14733],[50.65904,-1.14733],[50.65904,-1.1474]]},{"k":"bld","p":[[50.65906,-1.14778],[50.65896,-1.14778],[50.65896,-1.14771],[50.65906,-1.14771],[50.65906,-1.14778]]},{"k":"bld","p":[[50.65904,-1.14727],[50.65894,-1.14727],[50.65894,-1.14721],[50.65904,-1.1472],[50.65904,-1.14727]]},{"k":"bld","p":[[50.65882,-1.14736],[50.65882,-1.14751],[50.65878,-1.14751],[50.65878,-1.14736],[50.65882,-1.14736]]},{"k":"bld","p":[[50.66137,-1.13999],[50.6614,-1.13994],[50.66135,-1.13988],[50.66133,-1.1399],[50.66132,-1.13993],[50.66132,-1.13993],[50.66137,-1.13999]]},{"k":"bld","p":[[50.65857,-1.14773],[50.65867,-1.14773],[50.65867,-1.14779],[50.65857,-1.14779],[50.65857,-1.14773]]},{"k":"bld","p":[[50.65905,-1.14849],[50.65895,-1.14849],[50.65895,-1.14843],[50.65905,-1.14843],[50.65905,-1.14849]]},{"k":"bld","p":[[50.65864,-1.14603],[50.65854,-1.14604],[50.65853,-1.14594],[50.65863,-1.14593],[50.65864,-1.14596],[50.65864,-1.14603]]},{"k":"bld","p":[[50.65882,-1.1476],[50.65882,-1.14776],[50.65878,-1.14776],[50.65878,-1.1476],[50.65882,-1.1476]]},{"k":"bld","p":[[50.6614,-1.14055],[50.66134,-1.14049],[50.6614,-1.1403],[50.66146,-1.14036],[50.6614,-1.14055]]},{"k":"bld","p":[[50.66038,-1.14069],[50.66021,-1.14053],[50.66024,-1.14044],[50.66042,-1.1406],[50.66038,-1.14069]]},{"k":"bld","p":[[50.65866,-1.14737],[50.65866,-1.14753],[50.65862,-1.14753],[50.65862,-1.14737],[50.65866,-1.14737]]},{"k":"bld","p":[[50.65875,-1.14761],[50.65875,-1.14776],[50.65871,-1.14776],[50.65871,-1.14761],[50.65875,-1.14761]]},{"k":"bld","p":[[50.66077,-1.14013],[50.66073,-1.14008],[50.66075,-1.14004],[50.66079,-1.14009],[50.66077,-1.14013]]},{"k":"bld","p":[[50.65905,-1.14765],[50.65895,-1.14765],[50.65895,-1.14759],[50.65905,-1.14759],[50.65905,-1.14765]]},{"k":"bld","p":[[50.65857,-1.14797],[50.65867,-1.14797],[50.65867,-1.14804],[50.65857,-1.14804],[50.65857,-1.14797]]},{"k":"bld","p":[[50.65902,-1.14702],[50.65899,-1.14716],[50.65895,-1.14714],[50.65898,-1.147],[50.65902,-1.14702]]},{"k":"bld","p":[[50.65857,-1.14785],[50.65867,-1.14785],[50.65867,-1.14792],[50.65857,-1.14792],[50.65857,-1.14785]]},{"k":"bld","p":[[50.66118,-1.13887],[50.66113,-1.13879],[50.6612,-1.13865],[50.66126,-1.13873],[50.66118,-1.13887]]},{"k":"bld","p":[[50.66056,-1.14021],[50.66053,-1.14018],[50.66059,-1.13998],[50.66063,-1.14002],[50.66056,-1.14021]]},{"k":"bld","p":[[50.65895,-1.14701],[50.65892,-1.14716],[50.65888,-1.14713],[50.65891,-1.14699],[50.65895,-1.14701]]},{"k":"bld","p":[[50.65904,-1.14752],[50.65894,-1.14752],[50.65894,-1.14746],[50.65904,-1.14746],[50.65904,-1.14752]]},{"k":"bld","p":[[50.66124,-1.13903],[50.66119,-1.13898],[50.66126,-1.13881],[50.66131,-1.13887],[50.66124,-1.13903]]},{"k":"bld","p":[[50.65885,-1.14812],[50.65885,-1.14827],[50.65881,-1.14827],[50.65881,-1.14812],[50.65885,-1.14812]]},{"k":"bld","p":[[50.6587,-1.14688],[50.65879,-1.14692],[50.65878,-1.14698],[50.65869,-1.14694],[50.6587,-1.14688]]},{"k":"bld","p":[[50.65889,-1.14736],[50.6589,-1.14751],[50.65885,-1.14751],[50.65885,-1.14736],[50.65889,-1.14736]]},{"k":"bld","p":[[50.65868,-1.14812],[50.65869,-1.14828],[50.65864,-1.14828],[50.65864,-1.14812],[50.65868,-1.14812]]},{"k":"bld","p":[[50.66157,-1.14006],[50.66151,-1.14002],[50.66155,-1.13989],[50.66161,-1.13993],[50.66157,-1.14006]]},{"k":"bld","p":[[50.65857,-1.14759],[50.65866,-1.14759],[50.65866,-1.14766],[50.65856,-1.14766],[50.65857,-1.14759]]},{"k":"bld","p":[[50.6604,-1.14094],[50.66036,-1.1409],[50.66043,-1.14071],[50.66047,-1.14075],[50.6604,-1.14094]]},{"k":"bld","p":[[50.65904,-1.14836],[50.65894,-1.14836],[50.65894,-1.1483],[50.65904,-1.1483],[50.65904,-1.14836]]},{"k":"bld","p":[[50.6588,-1.14858],[50.65871,-1.14863],[50.6587,-1.14857],[50.65879,-1.14852],[50.6588,-1.14858]]},{"k":"bld","p":[[50.65864,-1.1471],[50.65874,-1.14714],[50.65873,-1.14721],[50.65863,-1.14716],[50.65864,-1.1471]]},{"k":"bld","p":[[50.65889,-1.14672],[50.65886,-1.14686],[50.65882,-1.14684],[50.65885,-1.14669],[50.65889,-1.14672]]},{"k":"bld","p":[[50.65904,-1.14679],[50.65901,-1.14694],[50.65897,-1.14691],[50.659,-1.14677],[50.65904,-1.14679]]},{"k":"bld","p":[[50.6589,-1.1476],[50.6589,-1.14776],[50.65886,-1.14776],[50.65886,-1.1476],[50.6589,-1.1476]]},{"k":"bld","p":[[50.65882,-1.1487],[50.65873,-1.14874],[50.65872,-1.14868],[50.65881,-1.14864],[50.65882,-1.1487]]},{"k":"bld","p":[[50.65893,-1.14811],[50.65893,-1.14826],[50.65888,-1.14826],[50.65888,-1.14811],[50.65893,-1.14811]]},{"k":"bld","p":[[50.65904,-1.14861],[50.65894,-1.14861],[50.65894,-1.14854],[50.65904,-1.14854],[50.65904,-1.14861]]},{"k":"bld","p":[[50.65904,-1.14873],[50.65894,-1.14873],[50.65894,-1.14866],[50.65904,-1.14866],[50.65904,-1.14873]]},{"k":"bld","p":[[50.66072,-1.14007],[50.66068,-1.14001],[50.6607,-1.13998],[50.66074,-1.14003],[50.66072,-1.14007]]},{"k":"bld","p":[[50.65883,-1.14786],[50.65883,-1.14802],[50.65879,-1.14802],[50.65879,-1.14787],[50.65883,-1.14786]]},{"k":"bld","p":[[50.65874,-1.14787],[50.65875,-1.14803],[50.6587,-1.14803],[50.6587,-1.14787],[50.65874,-1.14787]]},{"k":"bld","p":[[50.65887,-1.14698],[50.65884,-1.14712],[50.6588,-1.1471],[50.65883,-1.14695],[50.65887,-1.14698]]},{"k":"bld","p":[[50.66021,-1.14071],[50.66037,-1.14086],[50.66033,-1.14098],[50.66021,-1.14087],[50.66023,-1.14082],[50.66019,-1.14078],[50.66021,-1.14071]]},{"k":"bld","p":[[50.66051,-1.1435],[50.66046,-1.14351],[50.66044,-1.14334],[50.6605,-1.14333],[50.66051,-1.1435]]},{"k":"bld","p":[[50.66121,-1.14168],[50.66119,-1.14167],[50.66122,-1.14159],[50.66123,-1.14161],[50.66121,-1.14168]]},{"k":"bld","p":[[50.66175,-1.13823],[50.66172,-1.13819],[50.66177,-1.13808],[50.6618,-1.13812],[50.66175,-1.13823]]},{"k":"water","p":[[50.66123,-1.14046],[50.66122,-1.14049],[50.6612,-1.1405],[50.66118,-1.14049],[50.66116,-1.14049],[50.66112,-1.14044],[50.66111,-1.1404],[50.66112,-1.14033],[50.66117,-1.14021],[50.6612,-1.14018],[50.66122,-1.14019],[50.66124,-1.14024],[50.66124,-1.14027],[50.66124,-1.14031],[50.66123,-1.14037],[50.66123,-1.14041],[50.66123,-1.14043],[50.66123,-1.14046]]},{"k":"bld","p":[[50.66063,-1.13924],[50.66059,-1.13931],[50.66055,-1.13927],[50.66058,-1.13919],[50.66063,-1.13924]]},{"k":"bld","p":[[50.66073,-1.13904],[50.66068,-1.1391],[50.66065,-1.13905],[50.6607,-1.13898],[50.6607,-1.13899],[50.66073,-1.13904]]},{"k":"bld","p":[[50.66103,-1.13912],[50.661,-1.13915],[50.66097,-1.13909],[50.661,-1.13905],[50.66103,-1.13912]]},{"k":"bld","p":[[50.66133,-1.13822],[50.66129,-1.13814],[50.66135,-1.13808],[50.66139,-1.13816],[50.66133,-1.13822]]},{"k":"bld","p":[[50.66179,-1.1385],[50.66175,-1.13858],[50.66158,-1.1384],[50.66161,-1.13832],[50.66179,-1.1385]]},{"k":"bld","p":[[50.66106,-1.13843],[50.66102,-1.13845],[50.661,-1.13846],[50.66099,-1.13841],[50.661,-1.1384],[50.66105,-1.13837],[50.66106,-1.13843]]},{"k":"bld","p":[[50.65788,-1.14608],[50.65789,-1.14609],[50.6579,-1.14609],[50.65791,-1.14607],[50.65791,-1.14606],[50.6579,-1.14605],[50.65789,-1.14605],[50.65788,-1.14607],[50.65788,-1.14608]]},{"k":"bld","p":[[50.65924,-1.14852],[50.65924,-1.14859],[50.65916,-1.14858],[50.65916,-1.14851],[50.65924,-1.14852]]},{"k":"bld","p":[[50.65949,-1.14886],[50.65948,-1.14892],[50.65941,-1.14891],[50.6594,-1.14891],[50.65941,-1.14884],[50.65949,-1.14886]]},{"k":"bld","p":[[50.65949,-1.14851],[50.65949,-1.14858],[50.65941,-1.14857],[50.65941,-1.1485],[50.65949,-1.14851]]},{"k":"bld","p":[[50.66055,-1.13985],[50.66061,-1.13991],[50.66062,-1.13987],[50.66056,-1.13981],[50.66055,-1.13985]]},{"k":"water","p":[[50.66165,-1.13935],[50.66164,-1.13933],[50.66162,-1.13931],[50.66161,-1.13931],[50.66159,-1.13931],[50.66159,-1.13933],[50.6616,-1.13936],[50.6616,-1.13938],[50.66159,-1.1394],[50.66159,-1.13942],[50.6616,-1.13944],[50.66162,-1.13946],[50.66163,-1.13944],[50.66164,-1.13941],[50.66165,-1.13938],[50.66165,-1.13935]]},{"k":"water","p":[[50.66162,-1.13916],[50.66164,-1.13913],[50.66164,-1.1391],[50.66163,-1.13908],[50.66161,-1.13907],[50.66159,-1.13908],[50.66158,-1.13913],[50.66157,-1.13917],[50.66158,-1.13919],[50.66161,-1.1392],[50.66162,-1.13919],[50.66162,-1.13916]]},{"k":"bld","p":[[50.66096,-1.13878],[50.66091,-1.1388],[50.66092,-1.13888],[50.66098,-1.13886],[50.66096,-1.13878]]},{"k":"bld","p":[[50.66132,-1.13993],[50.6613,-1.13997],[50.66135,-1.14004],[50.66137,-1.13999],[50.66137,-1.13999],[50.66132,-1.13993]]},{"k":"bld","p":[[50.66137,-1.1383],[50.66133,-1.13824],[50.66131,-1.13827],[50.66135,-1.13834],[50.66137,-1.1383]]},{"k":"bld","p":[[50.66154,-1.13823],[50.66158,-1.13828],[50.66163,-1.1382],[50.66159,-1.13815],[50.66154,-1.13823]]},{"k":"green","p":[[50.66117,-1.13856],[50.66131,-1.13862],[50.66137,-1.1384],[50.66123,-1.13816],[50.66112,-1.13833],[50.6611,-1.13844],[50.66103,-1.13851],[50.66108,-1.13867],[50.66117,-1.13856]]},{"k":"water","p":[[50.66053,-1.13947],[50.66053,-1.13946],[50.66051,-1.13945],[50.6605,-1.13945],[50.66049,-1.13947],[50.66049,-1.13949],[50.6605,-1.1395],[50.66051,-1.13951],[50.66052,-1.13951],[50.66053,-1.13949],[50.66053,-1.13947]]},{"k":"green","p":[[50.65851,-1.14706],[50.65851,-1.14675],[50.65821,-1.14677],[50.65822,-1.14707],[50.65851,-1.14706]]},{"k":"green","p":[[50.65851,-1.14671],[50.65851,-1.1465],[50.6582,-1.1465],[50.6582,-1.14672],[50.65851,-1.14671]]},{"k":"bld","p":[[50.66042,-1.14016],[50.66044,-1.1401],[50.66053,-1.14018],[50.66051,-1.14024],[50.66042,-1.14016]]},{"k":"bld","p":[[50.65755,-1.14578],[50.65757,-1.1458],[50.65758,-1.14576],[50.65756,-1.14574],[50.65755,-1.14578]]},{"k":"bld","p":[[50.65714,-1.14686],[50.65711,-1.14696],[50.65721,-1.14704],[50.65724,-1.14694],[50.65714,-1.14686]]},{"k":"bld","p":[[50.65704,-1.1472],[50.65701,-1.14728],[50.65711,-1.14736],[50.65714,-1.14728],[50.65704,-1.1472]]},{"k":"bld","p":[[50.65706,-1.14712],[50.65704,-1.1472],[50.65714,-1.14728],[50.65716,-1.1472],[50.65706,-1.14712]]},{"k":"bld","p":[[50.65708,-1.14704],[50.65706,-1.14712],[50.65716,-1.1472],[50.65719,-1.14712],[50.65708,-1.14704]]},{"k":"bld","p":[[50.65711,-1.14696],[50.65708,-1.14704],[50.65719,-1.14712],[50.65721,-1.14704],[50.65711,-1.14696]]},{"k":"bld","p":[[50.65717,-1.14676],[50.65714,-1.14686],[50.65724,-1.14694],[50.65727,-1.14684],[50.65717,-1.14676]]},{"k":"bld","p":[[50.65711,-1.14752],[50.65713,-1.14746],[50.65707,-1.14738],[50.65704,-1.14744],[50.65711,-1.14752]]},{"k":"bld","p":[[50.65708,-1.14758],[50.65711,-1.14752],[50.65704,-1.14744],[50.65701,-1.1475],[50.65708,-1.14758]]},{"k":"bld","p":[[50.65705,-1.14764],[50.65708,-1.14758],[50.65701,-1.1475],[50.65698,-1.14757],[50.65705,-1.14764]]},{"k":"bld","p":[[50.65702,-1.14771],[50.65705,-1.14764],[50.65698,-1.14757],[50.65695,-1.14763],[50.65702,-1.14771]]},{"k":"bld","p":[[50.657,-1.14777],[50.65702,-1.14771],[50.65695,-1.14763],[50.65693,-1.14769],[50.657,-1.14777]]},{"k":"bld","p":[[50.66052,-1.13914],[50.66055,-1.13917],[50.66062,-1.13903],[50.66057,-1.13898],[50.66061,-1.13889],[50.66099,-1.1387],[50.66104,-1.13867],[50.66101,-1.13855],[50.66098,-1.13856],[50.66093,-1.13859],[50.66086,-1.13862],[50.66067,-1.13871],[50.66058,-1.13877],[50.66046,-1.13906],[50.66052,-1.13914]]},{"k":"green","p":[[50.66091,-1.14088],[50.66114,-1.14111],[50.66108,-1.14124],[50.66086,-1.14102],[50.66091,-1.14088]]},{"k":"green","p":[[50.65806,-1.14726],[50.65804,-1.14729],[50.65802,-1.1473],[50.65798,-1.1473],[50.65795,-1.1473],[50.65792,-1.14733],[50.65789,-1.14734],[50.65786,-1.14733],[50.65784,-1.14727],[50.65785,-1.14719],[50.65786,-1.14713],[50.65789,-1.14708],[50.65793,-1.14707],[50.65797,-1.1471],[50.658,-1.14712],[50.65802,-1.14715],[50.65804,-1.14719],[50.65806,-1.14724],[50.65806,-1.14726]]},{"k":"green","p":[[50.66076,-1.14072],[50.66071,-1.14063],[50.66061,-1.14071],[50.66082,-1.14094],[50.66087,-1.14084],[50.66076,-1.14072]]},{"k":"bld","p":[[50.6571,-1.14805],[50.65709,-1.14797],[50.65716,-1.14793],[50.65717,-1.14797],[50.65719,-1.14796],[50.6572,-1.148],[50.6571,-1.14805]]},{"k":"bld","p":[[50.65709,-1.14797],[50.65707,-1.14789],[50.65716,-1.14784],[50.65717,-1.14788],[50.65715,-1.14789],[50.65716,-1.14793],[50.65709,-1.14797]]},{"k":"bld","p":[[50.65707,-1.14789],[50.65706,-1.14784],[50.65712,-1.1477],[50.65714,-1.14773],[50.65713,-1.14777],[50.65714,-1.14781],[50.65716,-1.1478],[50.65716,-1.14784],[50.65707,-1.14789]]},{"k":"bld","p":[[50.6572,-1.148],[50.65721,-1.14803],[50.65719,-1.14804],[50.6572,-1.1481],[50.65719,-1.1481],[50.65719,-1.14813],[50.65715,-1.14815],[50.65715,-1.14812],[50.65712,-1.14814],[50.6571,-1.14805],[50.6572,-1.148]]},{"k":"bld","p":[[50.65674,-1.14756],[50.65676,-1.14758],[50.65679,-1.14748],[50.65677,-1.14747],[50.65674,-1.14756]]},{"k":"bld","p":[[50.65941,-1.14884],[50.65941,-1.14878],[50.65949,-1.14879],[50.65949,-1.14886],[50.65941,-1.14884]]},{"k":"bld","p":[[50.65949,-1.14866],[50.65948,-1.14873],[50.6594,-1.14872],[50.6594,-1.14865],[50.65949,-1.14866]]},{"k":"bld","p":[[50.65949,-1.14858],[50.65949,-1.14866],[50.6594,-1.14865],[50.65941,-1.14857],[50.65949,-1.14858]]},{"k":"bld","p":[[50.65924,-1.14859],[50.65924,-1.14866],[50.65915,-1.14865],[50.65916,-1.14858],[50.65924,-1.14859]]},{"k":"bld","p":[[50.66168,-1.14417],[50.6617,-1.14405],[50.66158,-1.14401],[50.66157,-1.14413],[50.66168,-1.14417]]},{"k":"bld","p":[[50.66123,-1.13814],[50.66121,-1.13811],[50.66114,-1.1382],[50.66115,-1.13823],[50.66123,-1.13814]]},{"k":"bld","p":[[50.661,-1.13931],[50.66111,-1.13946],[50.66114,-1.1394],[50.66103,-1.13926],[50.661,-1.13931]]},{"k":"bld","p":[[50.66103,-1.13941],[50.66093,-1.13959],[50.66097,-1.13963],[50.66106,-1.13945],[50.66103,-1.13941]]},{"k":"bld","p":[[50.66107,-1.13971],[50.66106,-1.13971],[50.66105,-1.13973],[50.66104,-1.13976],[50.66105,-1.13978],[50.66106,-1.1398],[50.66107,-1.1398],[50.66109,-1.13979],[50.6611,-1.13977],[50.6611,-1.13975],[50.6611,-1.13974],[50.66109,-1.13972],[50.66107,-1.13971]]},{"k":"bld","p":[[50.65729,-1.14685],[50.65736,-1.14665],[50.65745,-1.14702],[50.65754,-1.14697],[50.65743,-1.14655],[50.65743,-1.14652],[50.65738,-1.14641],[50.65734,-1.14643],[50.65732,-1.14641],[50.6572,-1.14678],[50.65729,-1.14685]]},{"k":"bld","p":[[50.65749,-1.14764],[50.65741,-1.14768],[50.65742,-1.14774],[50.6575,-1.1477],[50.65749,-1.14764]]},{"k":"bld","p":[[50.65746,-1.14731],[50.65744,-1.1472],[50.65735,-1.14724],[50.65737,-1.14735],[50.65746,-1.14731]]},{"k":"bld","p":[[50.65747,-1.14739],[50.65746,-1.14731],[50.65737,-1.14735],[50.65739,-1.14743],[50.65747,-1.14739]]},{"k":"bld","p":[[50.65746,-1.14745],[50.65749,-1.14744],[50.65747,-1.14739],[50.65739,-1.14743],[50.6574,-1.14748],[50.65737,-1.14749],[50.65738,-1.14752],[50.65746,-1.14748],[50.65746,-1.14745]]},{"k":"bld","p":[[50.65748,-1.14756],[50.65746,-1.14748],[50.65738,-1.14752],[50.65739,-1.1476],[50.65748,-1.14756]]},{"k":"bld","p":[[50.65749,-1.14762],[50.65748,-1.14756],[50.65739,-1.1476],[50.65741,-1.14768],[50.65749,-1.14764],[50.65749,-1.14762],[50.65749,-1.14762]]}],"trees":[[50.6607,-1.14323],[50.66044,-1.1431],[50.66067,-1.14288],[50.66076,-1.14257],[50.66085,-1.1426],[50.66081,-1.14283],[50.66075,-1.1431],[50.66235,-1.14271],[50.66049,-1.14087],[50.65808,-1.1473],[50.65844,-1.1472],[50.6581,-1.14709],[50.65833,-1.14757],[50.65834,-1.14723],[50.65827,-1.14756],[50.65838,-1.14758],[50.66119,-1.13947],[50.6613,-1.14024],[50.66142,-1.13959],[50.66148,-1.13978],[50.66158,-1.13887],[50.65892,-1.14828],[50.65879,-1.14873]]},"finds":[{"id":"osm-w110864558","kind":"place","grp":"museum","title":"Dinosaur Isle","sub":"Museum","lat":50.65921,"lng":-1.14283,"src":"OpenStreetMap","url":"https://www.openstreetmap.org/way/110864558","why":"MUSEUM"},{"id":"osm-r5835613","kind":"place","grp":"green","title":"Sandham Gardens","sub":"Park","lat":50.65931,"lng":-1.14288,"src":"OpenStreetMap","url":"https://www.openstreetmap.org/relation/5835613","why":"GREEN"},{"id":"osm-r6834888","kind":"place","grp":"beach","title":"Sandy beach","sub":"Beach, sand","lat":50.65846,"lng":-1.1432,"src":"OpenStreetMap","url":"https://www.openstreetmap.org/relation/6834888","why":"BEACH"},{"id":"osm-r6834889","kind":"place","grp":"beach","title":"Sandy beach","sub":"Beach, sand","lat":50.6587,"lng":-1.14203,"src":"OpenStreetMap","url":"https://www.openstreetmap.org/relation/6834889","why":"BEACH"},{"id":"inat-186703945","kind":"shell","grp":"Gastropod","title":"Black-footed Limpet","sub":"Patella depressa","lat":50.65863,"lng":-1.14242,"src":"iNaturalist","url":"https://www.inaturalist.org/observations/186703945","photo":"https://inaturalist-open-data.s3.amazonaws.com/photos/326337516/small.jpg","att":"no rights reserved","date":"2021-07-18","grade":"research","blur":false},{"id":"inat-379130479","kind":"shell","grp":"Gastropod","title":"Common European Limpet","sub":"Patella vulgata","lat":50.65825,"lng":-1.14393,"src":"iNaturalist","url":"https://www.inaturalist.org/observations/379130479","photo":"https://inaturalist-open-data.s3.amazonaws.com/photos/693475131/small.jpg","att":"(c) natros01, some rights reserved (CC BY-NC)","date":"2020-02-19","grade":"research","blur":false},{"id":"inat-123282322","kind":"spiral","grp":"Daisy family","title":"chicory","sub":"Cichorium intybus","lat":50.65911,"lng":-1.14235,"src":"iNaturalist","url":"https://www.inaturalist.org/observations/123282322","photo":"https://inaturalist-open-data.s3.amazonaws.com/photos/208821175/small.jpeg","att":"(c) D. J. King, some rights reserved (CC BY-NC)","date":"2022-06-24","grade":"research","blur":false},{"id":"inat-402963660","kind":"spiral","grp":"Daisy family","title":"chicory","sub":"Cichorium intybus","lat":50.65948,"lng":-1.14157,"src":"iNaturalist","url":"https://www.inaturalist.org/observations/402963660","photo":"https://inaturalist-open-data.s3.amazonaws.com/photos/739824431/small.jpg","att":"(c) eggle, some rights reserved (CC BY-NC)","date":"2026-09-24","grade":"research","blur":false},{"id":"inat-162450107","kind":"spiral","grp":"Daisy family","title":"Bull Thistle","sub":"Cirsium vulgare","lat":50.65855,"lng":-1.14391,"src":"iNaturalist","url":"https://www.inaturalist.org/observations/162450107","photo":"https://inaturalist-open-data.s3.amazonaws.com/photos/280897891/small.jpeg","att":"(c) Kaz, some rights reserved (CC BY-NC)","date":"2023-05-19","grade":"research","blur":false},{"id":"inat-91942343","kind":"spiral","grp":"Daisy family","title":"Common Fleabane","sub":"Pulicaria dysenterica","lat":50.65842,"lng":-1.14393,"src":"iNaturalist","url":"https://www.inaturalist.org/observations/91942343","photo":"https://inaturalist-open-data.s3.amazonaws.com/photos/152160654/small.jpeg","att":"(c) khj17, some rights reserved (CC BY-NC)","date":"2021-08-21","grade":"research","blur":false},{"id":"inat-374213530","kind":"spiral","grp":"Daisy family","title":"chicory","sub":"Cichorium intybus","lat":50.65968,"lng":-1.14093,"src":"iNaturalist","url":"https://www.inaturalist.org/observations/374213530","photo":"https://inaturalist-open-data.s3.amazonaws.com/photos/683965794/small.jpg","att":"(c) Stephen, some rights reserved (CC BY-NC)","date":"2026-06-21","grade":"research","blur":false},{"id":"inat-136137153","kind":"shell","grp":"Gastropod","title":"Garden Snail","sub":"Cornu aspersum","lat":50.66042,"lng":-1.14011,"src":"iNaturalist","url":"https://www.inaturalist.org/observations/136137153","photo":"https://inaturalist-open-data.s3.amazonaws.com/photos/232300621/small.jpg","att":"(c) lilly_bloomer, some rights reserved (CC BY-NC)","date":"2022-09-23","grade":"research","blur":false},{"id":"inat-157518213","kind":"shell","grp":"Gastropod","title":"Helicina","sub":"Helicina","lat":50.66104,"lng":-1.14016,"src":"iNaturalist","url":"https://www.inaturalist.org/observations/157518213","photo":"https://inaturalist-open-data.s3.amazonaws.com/photos/272344488/small.jpg","att":"(c) karenh100, some rights reserved (CC BY-NC)","date":"2023-04-29","grade":"needs_id","blur":false},{"id":"inat-158589391","kind":"shell","grp":"Gastropod","title":"Smooth Land Slugs","sub":"Deroceras","lat":50.66096,"lng":-1.1397,"src":"iNaturalist","url":"https://www.inaturalist.org/observations/158589391","photo":"https://inaturalist-open-data.s3.amazonaws.com/photos/274062081/small.jpg","att":"(c) cherylbuggy, some rights reserved (CC BY-NC)","date":"2023-05-01","grade":"needs_id","blur":false},{"id":"inat-180115547","kind":"shell","grp":"Gastropod","title":"Tree slug","sub":"Lehmannia marginata","lat":50.66111,"lng":-1.13975,"src":"iNaturalist","url":"https://www.inaturalist.org/observations/180115547","photo":"https://inaturalist-open-data.s3.amazonaws.com/photos/313689717/small.jpg","att":"(c) lilywildheart, some rights reserved (CC BY-NC)","date":"2023-08-25","grade":"research","blur":false},{"id":"inat-234219961","kind":"shell","grp":"Gastropod","title":"Garden Snail","sub":"Cornu aspersum","lat":50.66029,"lng":-1.1388,"src":"iNaturalist","url":"https://www.inaturalist.org/observations/234219961","photo":"https://inaturalist-open-data.s3.amazonaws.com/photos/416345128/small.jpeg","att":"(c) kirstyrs, some rights reserved (CC BY-NC)","date":"2024-08-06","grade":"research","blur":false},{"id":"inat-185135017","kind":"shell","grp":"Gastropod","title":"Garden Snail","sub":"Cornu aspersum","lat":50.66106,"lng":-1.1395,"src":"iNaturalist","url":"https://www.inaturalist.org/observations/185135017","photo":"https://inaturalist-open-data.s3.amazonaws.com/photos/323284690/small.jpeg","att":"(c) wildheartanimalsanctuaryld, some rights reserved (CC BY-NC)","date":"2023-09-27","grade":"research","blur":false},{"id":"inat-138238607","kind":"shell","grp":"Gastropod","title":"Heath Snail","sub":"Helicella itala","lat":50.66088,"lng":-1.13922,"src":"iNaturalist","url":"https://www.inaturalist.org/observations/138238607","photo":"https://inaturalist-open-data.s3.amazonaws.com/photos/236243224/small.jpg","att":"(c) twins16, some rights reserved (CC BY-NC)","date":"2022-10-10","grade":"needs_id","blur":false},{"id":"inat-234220078","kind":"shell","grp":"Gastropod","title":"Garden Snail","sub":"Cornu aspersum","lat":50.66044,"lng":-1.13859,"src":"iNaturalist","url":"https://www.inaturalist.org/observations/234220078","photo":"https://inaturalist-open-data.s3.amazonaws.com/photos/416345298/small.jpeg","att":"(c) kirstyrs, some rights reserved (CC BY-NC)","date":"2024-08-06","grade":"research","blur":false},{"id":"inat-158621844","kind":"shell","grp":"Gastropod","title":"Threeband Slugs","sub":"Ambigolimax","lat":50.66095,"lng":-1.13861,"src":"iNaturalist","url":"https://www.inaturalist.org/observations/158621844","photo":"https://inaturalist-open-data.s3.amazonaws.com/photos/274112060/small.jpeg","att":"(c) Anousha Steen, some rights reserved (CC BY-NC)","date":"2023-05-01","grade":"needs_id","blur":false},{"id":"inat-243084315","kind":"spiral","grp":"Daisy family","title":"Artichoke Thistle","sub":"Cynara cardunculus","lat":50.66084,"lng":-1.13973,"src":"iNaturalist","url":"https://www.inaturalist.org/observations/243084315","photo":"https://inaturalist-open-data.s3.amazonaws.com/photos/433415326/small.jpeg","att":"(c) tedpoppy, some rights reserved (CC BY-NC)","date":"2024-09-21","grade":"needs_id","blur":false},{"id":"inat-243598935","kind":"spiral","grp":"Daisy family","title":"Artichoke Thistle","sub":"Cynara cardunculus","lat":50.66077,"lng":-1.13956,"src":"iNaturalist","url":"https://www.inaturalist.org/observations/243598935","photo":"https://inaturalist-open-data.s3.amazonaws.com/photos/434393632/small.jpeg","att":"(c) tedpoppy, some rights reserved (CC BY-NC)","date":"2024-09-23","grade":"research","blur":false},{"id":"inat-214782012","kind":"spiral","grp":"Daisy family","title":"pot marigold","sub":"Calendula officinalis","lat":50.66101,"lng":-1.13981,"src":"iNaturalist","url":"https://www.inaturalist.org/observations/214782012","photo":"https://inaturalist-open-data.s3.amazonaws.com/photos/380243421/small.jpg","att":"(c) hywrd_iow, some rights reserved (CC BY-NC)","date":"2024-05-10","grade":"casual","blur":false},{"id":"inat-186974343","kind":"spiral","grp":"Daisy family","title":"Elegant Zinnia","sub":"Zinnia elegans","lat":50.66099,"lng":-1.1397,"src":"iNaturalist","url":"https://www.inaturalist.org/observations/186974343","photo":"https://inaturalist-open-data.s3.amazonaws.com/photos/326875143/small.jpeg","att":"(c) wildheartanimalsanctuaryld, some rights reserved (CC BY-NC)","date":"2023-09-27","grade":"casual","blur":false},{"id":"inat-403519324","kind":"spiral","grp":"Daisy family","title":"sunflowers","sub":"Helianthus","lat":50.66085,"lng":-1.13942,"src":"iNaturalist","url":"https://www.inaturalist.org/observations/403519324","photo":"https://inaturalist-open-data.s3.amazonaws.com/photos/740901754/small.jpg","att":"(c) The Happy Cheese, some rights reserved (CC BY-NC)","date":"2026-09-26","grade":"needs_id","blur":false},{"id":"inat-290219789","kind":"spiral","grp":"Daisy family","title":"common yarrow","sub":"Achillea millefolium","lat":50.66103,"lng":-1.13965,"src":"iNaturalist","url":"https://www.inaturalist.org/observations/290219789","photo":"https://inaturalist-open-data.s3.amazonaws.com/photos/522063904/small.jpg","att":"(c) Keyhaven, some rights reserved (CC BY-NC)","date":"2025-06-16","grade":"research","blur":false},{"id":"inat-185136310","kind":"spiral","grp":"Daisy family","title":"hemp agrimony","sub":"Eupatorium cannabinum","lat":50.6613,"lng":-1.14007,"src":"iNaturalist","url":"https://www.inaturalist.org/observations/185136310","photo":"https://inaturalist-open-data.s3.amazonaws.com/photos/323287085/small.jpeg","att":"(c) wildheartanimalsanctuaryld, some rights reserved (CC BY-NC)","date":"2023-09-27","grade":"research","blur":false},{"id":"inat-178134950","kind":"shell","grp":"Ammonoid","title":"Ammonites","sub":"Ammonitida","lat":50.61371,"lng":-1.11834,"src":"iNaturalist","url":"https://www.inaturalist.org/observations/178134950","photo":"https://inaturalist-open-data.s3.amazonaws.com/photos/309921333/small.jpeg","att":"(c) wychelm, some rights reserved (CC BY-NC)","date":"2023-08-12","grade":"casual","blur":true},{"id":"inat-153817103","kind":"shell","grp":"Ammonoid","title":"Ammonites","sub":"Ammonitida","lat":50.77682,"lng":-1.14763,"src":"iNaturalist","url":"https://www.inaturalist.org/observations/153817103","photo":"https://inaturalist-open-data.s3.amazonaws.com/photos/265707719/small.jpeg","att":"(c) D. J. King, some rights reserved (CC BY-NC)","date":"2023-04-07","grade":"casual","blur":true}]}</script>
+<script>
+(function(){
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const TAU=Math.PI*2;
+function h(tag,attrs,...kids){const e=document.createElement(tag);
+  if(attrs)for(const k in attrs){const v=attrs[k]; if(v==null||v===false)continue;
+    if(k==='class')e.className=v; else if(k==='text')e.textContent=v; else if(k.startsWith('on'))e.addEventListener(k.slice(2),v); else e.setAttribute(k,v===true?'':v);}
+  for(const c of kids.flat()){ if(c==null||c===false)continue; e.append(c.nodeType?c:document.createTextNode(c)); }
+  return e;}
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function fitCanvas(c){const r=c.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);const w=Math.max(2,Math.round(r.width*d)),hh=Math.max(2,Math.round(r.height*d));if(c.width!==w||c.height!==hh){c.width=w;c.height=hh;}return d;}
+
+/* ════════ shell model ════════ */
+const W_MIN=1.05, W_TEACH=10, W_WIDE=1e5, D_MAX=0.92, T_MAX=4;
+const S={W:2,D:0.5,T:0,wide:false,axes:'WD',grow:1,contact:true,raup:false,mine:true};
+const kOf=D=>(1-D)/(1+D);
+function g(W,D,T){return (W-1)*Math.sqrt(1+T*T)-kOf(D)*(W+1);}
+function contactD(W,T){const k=(W-1)*Math.sqrt(1+T*T)/(W+1);return (1-k)/(1+k);}
+function contactT(W,D){const q=kOf(D)*(W+1)/(W-1);return q>1?Math.sqrt(q*q-1):-1;}
+function verdictOf(v){return Math.abs(v)<0.02?'touch':v<0?'overlap':'apart';}
+function fmtW(W){return W<10?W.toFixed(2):W<1000?W.toFixed(0):'10^'+Math.log10(W).toFixed(1);}
+const wMax=()=>S.wide?W_WIDE:W_TEACH;
+const w2s=W=>1000*Math.log(W/W_MIN)/Math.log(wMax()/W_MIN);
+const s2w=s=>W_MIN*Math.pow(wMax()/W_MIN,s/1000);
+function turnsFor(W){return clamp(Math.log(150)/Math.log(W),0.75,7);}
+
+const PRESETS=[
+ {n:'Nautilus-like',W:3.2,D:0.03,T:0},
+ {n:'Ammonite-like',W:1.7,D:0.5,T:0},
+ {n:'Open coil',W:2.2,D:0.62,T:0},
+ {n:'Garden snail-like',W:1.9,D:0.08,T:1.6},
+ {n:'Turret-like',W:1.35,D:0.1,T:3.6},
+ {n:'Limpet-like cone',W:30000,D:0,T:0.9},
+ {n:'Cockle valve-like',W:900,D:0,T:0.35}
+];
+/* Hand-drawn outlines after Raup (1966) Fig. 4. Approximate. Not data. */
+const RAUP=[
+ {n:'coiled cephalopods',W:[1.3,4.5],D:[0,0.65],T:[0,0.12],c:'#7dd3fc'},
+ {n:'gastropods',W:[1.15,3],D:[0,0.38],T:[0.25,4],c:'#fcd34d'},
+ {n:'bivalves',W:[30,1e5],D:[0,0.12],T:[0.1,1.6],c:'#fda4af'},
+ {n:'brachiopods',W:[100,1e5],D:[0,0.12],T:[0,0.12],c:'#c4b5fd'}
+];
+
+/* ════════ WebGL shell ════════ */
+const shellC=$('#shell'); let gl=null,prog=null,buf={},nIdx=0,yaw=0.6,pitch=0.5,dirty=true,spin=false,growAnim=null;
+const VS=`attribute vec3 aP;attribute vec3 aN;attribute float aU;uniform mat3 uR;uniform vec3 uC;uniform float uS,uAsp;varying vec3 vN;varying float vU;varying vec3 vP;
+void main(){vec3 p=uR*((aP-uC)*uS);vN=uR*aN;vU=aU;vP=p;float w=1.0-p.z*0.2;gl_Position=vec4(p.x*0.86/max(uAsp,1.0),p.y*0.86*min(uAsp,1.0),-p.z*0.4*w,w);}`;
+const FS=`precision mediump float;varying vec3 vN;varying float vU;varying vec3 vP;uniform float uT0,uT1;
+void main(){vec3 n=normalize(vN);bool inside=!gl_FrontFacing;if(inside)n=-n;
+vec3 L=normalize(vec3(-0.45,0.7,0.6));vec3 L2=normalize(vec3(0.7,-0.2,0.4));
+float dif=max(dot(n,L),0.0),dif2=max(dot(n,L2),0.0);
+vec3 V=vec3(0.0,0.0,1.0);vec3 H=normalize(L+V);float sp=pow(max(dot(n,H),0.0),48.0);
+float age=clamp((vU-uT0)/max(uT1-uT0,0.001),0.0,1.0);
+vec3 a=vec3(0.93,0.80,0.60),b=vec3(0.10,0.62,0.56);vec3 base=mix(a,b,smoothstep(0.0,1.0,age));
+float line=0.5+0.5*sin(vU*17.0);base*=0.86+0.14*smoothstep(0.3,0.7,line);
+float rim=pow(1.0-max(dot(n,V),0.0),3.0);
+vec3 col=base*(0.24+0.82*dif+0.22*dif2)+vec3(1.0,0.97,0.9)*sp*0.38+vec3(0.37,0.92,0.83)*rim*0.3;
+if(inside)col=mix(col*0.42,vec3(0.35,0.16,0.12),0.3);
+gl_FragColor=vec4(col,1.0);}`;
+function initGL(){
+  try{gl=shellC.getContext('webgl',{antialias:true,alpha:true,premultipliedAlpha:false})||shellC.getContext('experimental-webgl');}catch(e){gl=null}
+  if(!gl)return false;
+  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o;};
+  try{prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,VS));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prog);
+    if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw new Error('link');}catch(e){console.error(e);gl=null;return false;}
+  buf.p=gl.createBuffer();buf.n=gl.createBuffer();buf.u=gl.createBuffer();buf.i=gl.createBuffer();
+  gl.enable(gl.DEPTH_TEST);gl.clearColor(0,0,0,0);return true;
+}
+let meshInfo={c:[0,0,0],s:1,t0:0,t1:1};
+function buildMesh(){
+  if(!gl)return;
+  const {W,D,T}=S,k=kOf(D),N=turnsFor(W),nT=Math.max(24,Math.min(400,Math.ceil(N*60))),nP=30;
+  const th0=-TAU*N, th1=th0+TAU*N*clamp(S.grow,0.02,1), b=Math.log(W)/TAU;
+  const P=new Float32Array((nT+1)*(nP+1)*3),Nn=new Float32Array(P.length),U=new Float32Array((nT+1)*(nP+1));
+  let o=0,q=0;
+  for(let i=0;i<=nT;i++){const th=th0+(th1-th0)*i/nT,s=Math.pow(W,th/TAU),ct=Math.cos(th),st=Math.sin(th);
+    for(let j=0;j<=nP;j++){const ph=TAU*j/nP,cp=Math.cos(ph),sp=Math.sin(ph);
+      const R=s*(1+k*cp), z=s*(-T+k*sp);
+      P[o]=R*ct;P[o+1]=R*st;P[o+2]=z;
+      const ax=-s*k*sp*ct, ay=-s*k*sp*st, az=s*k*cp;
+      const bx=b*R*ct-R*st, by=b*R*st+R*ct, bz=b*z;
+      let nx=ay*bz-az*by, ny=az*bx-ax*bz, nz=ax*by-ay*bx;
+      const l=Math.hypot(nx,ny,nz)||1; nx/=l;ny/=l;nz/=l;
+      if(nx*cp*ct+ny*cp*st+nz*sp<0){nx=-nx;ny=-ny;nz=-nz;}
+      Nn[o]=nx;Nn[o+1]=ny;Nn[o+2]=nz;o+=3;U[q++]=th;}}
+  const I=new Uint16Array(nT*nP*6);let ii=0;
+  for(let i=0;i<nT;i++)for(let j=0;j<nP;j++){const a=i*(nP+1)+j,c=a+nP+1;I[ii++]=a;I[ii++]=c;I[ii++]=a+1;I[ii++]=a+1;I[ii++]=c;I[ii++]=c+1;}
+  nIdx=I.length;
+  gl.bindBuffer(gl.ARRAY_BUFFER,buf.p);gl.bufferData(gl.ARRAY_BUFFER,P,gl.DYNAMIC_DRAW);
+  gl.bindBuffer(gl.ARRAY_BUFFER,buf.n);gl.bufferData(gl.ARRAY_BUFFER,Nn,gl.DYNAMIC_DRAW);
+  gl.bindBuffer(gl.ARRAY_BUFFER,buf.u);gl.bufferData(gl.ARRAY_BUFFER,U,gl.DYNAMIC_DRAW);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,buf.i);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,I,gl.DYNAMIC_DRAW);
+  const zlo=-T-k, zhi=Math.max(0,k-T), rad=1+k;
+  meshInfo={c:[0,0,(zlo+zhi)/2],s:1/Math.max(rad,(zhi-zlo)/2*1.05,0.6),t0:th0,t1:0};
+}
+function drawShell(){
+  if(!gl)return; fitCanvas(shellC);
+  gl.viewport(0,0,shellC.width,shellC.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.useProgram(prog);
+  const ca=Math.cos(yaw),sa=Math.sin(yaw),cb=Math.cos(pitch),sb=Math.sin(pitch);
+  // model (x,y,z up) -> yaw about z -> view (X=x, Y=z, Z=-y) -> pitch about X
+  const col=(x,y,z)=>{const x1=x*ca-y*sa,y1=x*sa+y*ca,z1=z;const X=x1,Y=z1,Z=-y1;return [X,Y*cb-Z*sb,Y*sb+Z*cb];};
+  const c0=col(1,0,0),c1=col(0,1,0),c2=col(0,0,1);
+  gl.uniformMatrix3fv(gl.getUniformLocation(prog,'uR'),false,new Float32Array([...c0,...c1,...c2]));
+  gl.uniform3fv(gl.getUniformLocation(prog,'uC'),meshInfo.c);
+  gl.uniform1f(gl.getUniformLocation(prog,'uS'),meshInfo.s);
+  gl.uniform1f(gl.getUniformLocation(prog,'uAsp'),shellC.width/shellC.height);
+  gl.uniform1f(gl.getUniformLocation(prog,'uT0'),meshInfo.t0);gl.uniform1f(gl.getUniformLocation(prog,'uT1'),meshInfo.t1);
+  const at=(name,b,n)=>{const l=gl.getAttribLocation(prog,name);if(l<0)return;gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,n,gl.FLOAT,false,0,0);};
+  at('aP',buf.p,3);at('aN',buf.n,3);at('aU',buf.u,1);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,buf.i);gl.drawElements(gl.TRIANGLES,nIdx,gl.UNSIGNED_SHORT,0);
+}
+function shellFallback(){const c=shellC.getContext('2d');if(!c)return;fitCanvas(shellC);const w=shellC.width,hh=shellC.height;c.clearRect(0,0,w,hh);
+  c.strokeStyle='#5eead4';c.lineWidth=2;c.beginPath();const {W,D}=S,k=kOf(D),N=turnsFor(W),sc=w*0.4/(1+k);
+  for(let i=0;i<=400;i++){const th=-TAU*N+TAU*N*S.grow*i/400,s=Math.pow(W,th/TAU)*(1+k);const x=w/2+sc*s*Math.cos(th),y=hh/2-sc*s*Math.sin(th);i?c.lineTo(x,y):c.moveTo(x,y);}c.stroke();
+  c.fillStyle='#9fb0c4';c.font=(13*w/450)+'px Inter,sans-serif';c.fillText('Live 3D is not available here. This is the outline seen along the axis.',12*w/450,hh-14*w/450);}
+(function drag(){let on=false,px=0,py=0;
+  shellC.addEventListener('pointerdown',e=>{on=true;px=e.clientX;py=e.clientY;shellC.setPointerCapture(e.pointerId);shellC.style.cursor='grabbing';});
+  shellC.addEventListener('pointermove',e=>{if(!on)return;yaw-=(e.clientX-px)*0.01;if(e.pointerType!=='touch')pitch=clamp(pitch+(e.clientY-py)*0.01,-1.4,1.5);px=e.clientX;py=e.clientY;dirty=true;});
+  const up=()=>{on=false;shellC.style.cursor='grab'};shellC.addEventListener('pointerup',up);shellC.addEventListener('pointercancel',up);
+  shellC.tabIndex=0;shellC.addEventListener('keydown',e=>{const k={ArrowLeft:[.12,0],ArrowRight:[-.12,0],ArrowUp:[0,-.1],ArrowDown:[0,.1]}[e.key];if(!k)return;e.preventDefault();yaw+=k[0];pitch=clamp(pitch+k[1],-1.4,1.5);dirty=true;});
+})();
+
+/* ════════ map slice ════════ */
+const sliceC=$('#slice');
+function sliceGeom(){const w=sliceC.width,hh=sliceC.height,u=w/450;const m={l:52*u,r:16*u,t:44*u,b:44*u};return {w,hh,u,m,pw:w-m.l-m.r,ph:hh-m.t-m.b};}
+const xOfW=(W,G)=>G.m.l+G.pw*Math.log(W/W_MIN)/Math.log(wMax()/W_MIN);
+const wOfX=(x,G)=>W_MIN*Math.pow(wMax()/W_MIN,clamp((x-G.m.l)/G.pw,0,1));
+const yMax=()=>S.axes==='WD'?0.95:T_MAX;
+const yOf=(v,G)=>G.m.t+G.ph*(1-v/yMax());
+const vOfY=(y,G)=>clamp((1-(y-G.m.t)/G.ph)*yMax(),0,S.axes==='WD'?D_MAX:T_MAX);
+function drawSlice(){
+  fitCanvas(sliceC);const c=sliceC.getContext('2d'),G=sliceGeom(),{w,hh,u,m,pw,ph}=G;c.clearRect(0,0,w,hh);
+  const WD=S.axes==='WD';
+  c.save();c.beginPath();c.rect(m.l,m.t,pw,ph);c.clip();
+  c.fillStyle=S.contact?'#2a2413':'#0b1626';c.fillRect(m.l,m.t,pw,ph);
+  if(S.contact){ c.beginPath();c.moveTo(m.l,m.t+ph);
+    const pts=[];for(let i=0;i<=160;i++){const x=m.l+pw*i/160,W=wOfX(x,G);let v=WD?contactD(W,S.T):contactT(W,S.D);v=clamp(v,0,yMax());pts.push([x,yOf(v,G)]);}
+    for(const p of pts)c.lineTo(p[0],p[1]);c.lineTo(m.l+pw,m.t+ph);c.closePath();c.fillStyle='#0d3a3a';c.fill();
+    c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.strokeStyle='#5eead4';c.lineWidth=2*u;c.stroke();
+    // hatch separated region for non-colour cue
+    c.save();c.beginPath();c.moveTo(m.l,m.t);for(const p of pts)c.lineTo(p[0],p[1]);c.lineTo(m.l+pw,m.t);c.closePath();c.clip();c.strokeStyle='rgba(252,211,77,.13)';c.lineWidth=1*u;
+    for(let x=-hh;x<w;x+=12*u){c.beginPath();c.moveTo(x,m.t+ph);c.lineTo(x+hh,m.t+ph-hh);c.stroke();}c.restore();
+  }
+  // grid
+  c.strokeStyle='rgba(255,255,255,.07)';c.lineWidth=1;
+  const wt=S.wide?[1.1,2,10,100,1000,1e4,1e5]:[1.1,1.5,2,3,4,6,10];
+  for(const W of wt){const x=xOfW(W,G);c.beginPath();c.moveTo(x,m.t);c.lineTo(x,m.t+ph);c.stroke();}
+  const yt=WD?[0,0.25,0.5,0.75]:[0,1,2,3,4];
+  for(const v of yt){const y=yOf(v,G);c.beginPath();c.moveTo(m.l,y);c.lineTo(m.l+pw,y);c.stroke();}
+  // Raup sketch
+  if(S.raup){for(const r of RAUP){const other=WD?S.T:S.D,rng=WD?r.T:r.D;const inSlice=other>=rng[0]-1e-9&&other<=rng[1]+1e-9;
+      const yr=WD?r.D:r.T;const x0=xOfW(Math.max(r.W[0],W_MIN),G),x1=xOfW(Math.min(r.W[1],wMax()),G);if(r.W[0]>wMax())continue;
+      const y0=yOf(Math.min(yr[1],yMax()),G),y1=yOf(yr[0],G);
+      c.setLineDash([6*u,5*u]);c.strokeStyle=r.c;c.globalAlpha=inSlice?1:0.28;c.lineWidth=1.6*u;c.strokeRect(x0,y0,x1-x0,y1-y0);c.setLineDash([]);
+      c.fillStyle=r.c;c.font=`500 ${10.5*u}px "JetBrains Mono",monospace`;c.fillText(r.n+(inSlice?'':' (other slice)'),x0+4*u,y0+13*u);c.globalAlpha=1;}}
+  // my finds
+  if(S.mine){for(const it of collection){if(!it.placed||it.kind!=='shell')continue;const x=xOfW(clamp(it.placed.W,W_MIN,wMax()),G),y=yOf(WD?it.placed.D:it.placed.T,G);
+      c.fillStyle='#fcd34d';c.beginPath();c.moveTo(x,y-7*u);c.lineTo(x+6*u,y);c.lineTo(x,y+7*u);c.lineTo(x-6*u,y);c.closePath();c.fill();c.strokeStyle='#07101f';c.lineWidth=1.5*u;c.stroke();
+      c.fillStyle='#fcd34d';c.font=`500 ${10.5*u}px "JetBrains Mono",monospace`;c.fillText(it.title.slice(0,18),x+9*u,y+4*u);}}
+  // marker
+  const mx=xOfW(clamp(S.W,W_MIN,wMax()),G),my=yOf(WD?S.D:S.T,G);
+  c.strokeStyle='rgba(255,255,255,.35)';c.lineWidth=1;c.beginPath();c.moveTo(mx,m.t);c.lineTo(mx,m.t+ph);c.moveTo(m.l,my);c.lineTo(m.l+pw,my);c.stroke();
+  c.fillStyle='#fff';c.beginPath();c.arc(mx,my,7*u,0,TAU);c.fill();c.strokeStyle='#07101f';c.lineWidth=2.5*u;c.stroke();
+  c.restore();
+  // axes
+  c.strokeStyle='rgba(255,255,255,.3)';c.lineWidth=1;c.strokeRect(m.l,m.t,pw,ph);
+  c.fillStyle='#9fb0c4';c.font=`500 ${10.5*u}px "JetBrains Mono",monospace`;c.textAlign='center';
+  for(const W of wt)c.fillText(W>=1000?'10^'+Math.round(Math.log10(W)):String(W),xOfW(W,G),m.t+ph+15*u);
+  c.textAlign='right';for(const v of yt)c.fillText(String(v),m.l-7*u,yOf(v,G)+4*u);
+  c.textAlign='center';c.fillStyle='#e6f0fb';c.font=`500 ${12*u}px "Space Grotesk",sans-serif`;
+  c.fillText('Expansion per turn, W'+(S.wide?' (log scale)':''),m.l+pw/2,hh-8*u);
+  c.save();c.translate(14*u,m.t+ph/2);c.rotate(-Math.PI/2);c.fillText(WD?'Distance from axis, D':'Rise along axis, T',0,0);c.restore();
+  if(S.contact){c.textAlign='left';c.font=`500 ${11*u}px "Space Grotesk",sans-serif`;
+    c.fillStyle='#5eead4';c.fillText('whorls overlap',m.l+8*u,m.t+ph-9*u);c.fillStyle='#fcd34d';c.textAlign='right';c.fillText('whorls separated',m.l+pw-8*u,m.t+16*u);}
+  c.textAlign='left';
+  $('#sliceTag').textContent='Map · slice at '+(WD?'T = '+S.T.toFixed(2):'D = '+S.D.toFixed(2))+' · tap to move';
+}
+(function slicePtr(){let on=false;
+  const set=e=>{const r=sliceC.getBoundingClientRect(),G=sliceGeom();const x=(e.clientX-r.left)/r.width*G.w,y=(e.clientY-r.top)/r.height*G.hh;
+    const p={W:wOfX(x,G)};if(S.axes==='WD')p.D=vOfY(y,G);else p.T=vOfY(y,G);setS(p);};
+  sliceC.addEventListener('pointerdown',e=>{on=true;sliceC.setPointerCapture(e.pointerId);set(e);});
+  sliceC.addEventListener('pointermove',e=>{if(on)set(e)});
+  const up=()=>on=false;sliceC.addEventListener('pointerup',up);sliceC.addEventListener('pointercancel',up);
+})();
+
+/* ════════ cross-section ════════ */
+function drawXsec(){const cv=$('#xsec');fitCanvas(cv);const c=cv.getContext('2d'),w=cv.width,hh=cv.height,u=w/450;c.clearRect(0,0,w,hh);
+  const {W,D,T}=S,k=kOf(D),N=Math.min(turnsFor(W),5);
+  const zlo=-T-k,zhi=Math.max(0.05,k-T),rad=1+k;const sc=Math.min((w*0.46)/rad,(hh*0.84)/(zhi-zlo));const cx=w/2,cy=hh/2+sc*(zhi+zlo)/2;
+  c.strokeStyle='rgba(255,255,255,.35)';c.setLineDash([5*u,5*u]);c.beginPath();c.moveTo(cx,6*u);c.lineTo(cx,hh-6*u);c.stroke();c.setLineDash([]);
+  c.fillStyle='#9fb0c4';c.font=`500 ${10*u}px "JetBrains Mono",monospace`;c.fillText('axis',cx+5*u,14*u);
+  for(let side=0;side<2;side++){for(let j=Math.ceil(N*2);j>=0;j--){if((j%2)!==side)continue;const s=Math.pow(W,-j/2);if(s*sc*k<0.4)continue;
+      const x=cx+(side?-1:1)*sc*s,y=cy+sc*T*s,r=sc*k*s;
+      c.beginPath();c.arc(x,y,r,0,TAU);c.fillStyle=j<2?'rgba(94,234,212,.26)':'rgba(125,211,252,.16)';c.fill();c.strokeStyle=j<2?'#5eead4':'#7dd3fc';c.lineWidth=(j<2?2:1.2)*u;c.stroke();}}
+}
+
+/* ════════ evidence card, verdict, state ════════ */
+function evidence(){
+  const v=verdictOf(g(S.W,S.D,S.T)),e=$('#evid');e.textContent='';
+  const add=(k,html)=>{const d=h('div',{style:'margin-bottom:12px'});d.append(h('span',{class:'k',text:k}));const p=h('span');p.innerHTML=html;d.append(p);e.append(d);};
+  add('Generated geometry','<b>Described by this model.</b> The page can draw this shell. That is all the drawing claims. It does not say an animal could grow it.');
+  if(S.contact)add('Whorl contact','<b>'+(v==='overlap'?'The whorls overlap.':v==='touch'?'The whorls just touch.':'The whorls are separated.')+'</b> This is a geometric test on idealised tubes. Passing or failing it does not establish whether a shell is viable. Raup suggested the boundary matters for a hinged, two-valved shell; that reading depends on how the shell is built.');
+  if(S.raup)add('Raup’s sketch','<b>Hand-drawn outlines after Raup (1966), Figure 4.</b> Roughly where four groups sit in his cube. Approximate, unmeasured and not yet checked against the figure. Faded boxes lie in a different slice from the one shown.');
+  if(S.mine&&collection.some(i=>i.placed&&i.kind==='shell'))add('My finds','<b>Your estimates, placed by eye.</b> Yellow diamonds. They are not measurements.');
+  const V=$('#verdict');V.textContent='';V.append(v==='overlap'?'Whorls overlap':v==='touch'?'On the contact boundary':'Whorls separated',h('small',{text:'under this model · W '+fmtW(S.W)+' · D '+S.D.toFixed(2)+' · T '+S.T.toFixed(2)}));
+  $('#stateLine').textContent=`W=${S.W.toPrecision(5)} D=${S.D.toFixed(3)} T=${S.T.toFixed(3)} g=${g(S.W,S.D,S.T).toFixed(4)} whorls drawn=${turnsFor(S.W).toFixed(2)} model=raup-circ-1`;
+}
+function syncInputs(){$('#sW').value=w2s(clamp(S.W,W_MIN,wMax()));$('#sD').value=S.D;$('#sT').value=S.T;$('#oW').textContent=fmtW(S.W);$('#oD').textContent=S.D.toFixed(2);$('#oT').textContent=S.T.toFixed(2);
+  $('#lyContact').setAttribute('aria-pressed',S.contact);$('#lyRaup').setAttribute('aria-pressed',S.raup);$('#lyMine').setAttribute('aria-pressed',S.mine);$('#wide').setAttribute('aria-pressed',S.wide);$('#axes').setAttribute('aria-pressed',S.axes==='WT');
+  $('#axes').textContent=S.axes==='WT'?'Slice: W against D':'Slice: W against T';}
+let meshDirty=true;
+function setS(p){Object.assign(S,p);S.W=clamp(S.W,W_MIN,W_WIDE);S.D=clamp(S.D,0,D_MAX);S.T=clamp(S.T,0,T_MAX);if(S.W>W_TEACH*1.001&&!S.wide)S.wide=true;meshDirty=true;dirty=true;syncInputs();drawSlice();drawXsec();evidence();}
+function frame(t){
+  if(spin&&!reduced){yaw+=0.004;dirty=true;}
+  if(growAnim){const f=clamp((t-growAnim.t0)/growAnim.dur,0,1);S.grow=0.03+0.97*f;meshDirty=true;dirty=true;if(f>=1){growAnim=null;$('#grow').textContent='▶ Grow it';}}
+  if(dirty){if(gl){if(meshDirty){buildMesh();meshDirty=false;}drawShell();}else shellFallback();dirty=false;}
+  requestAnimationFrame(frame);
+}
+$('#sW').addEventListener('input',e=>setS({W:s2w(+e.target.value)}));
+$('#sD').addEventListener('input',e=>setS({D:+e.target.value}));
+$('#sT').addEventListener('input',e=>setS({T:+e.target.value}));
+$('#lyContact').onclick=()=>setS({contact:!S.contact});
+$('#lyRaup').onclick=()=>setS({raup:!S.raup});
+$('#lyMine').onclick=()=>setS({mine:!S.mine});
+$('#wide').onclick=()=>setS({wide:!S.wide,W:(S.wide&&S.W>W_TEACH)?W_TEACH:S.W});
+$('#axes').onclick=()=>setS({axes:S.axes==='WD'?'WT':'WD'});
+$('#reset').onclick=()=>{yaw=0.6;pitch=0.5;setS({W:2,D:0.5,T:0,wide:false,axes:'WD',grow:1});};
+$('#spin').onclick=e=>{spin=!spin;e.currentTarget.setAttribute('aria-pressed',spin);};
+$('#grow').onclick=e=>{growAnim={t0:performance.now(),dur:reduced?1:5200};e.currentTarget.textContent='Growing…';};
+for(const p of PRESETS)$('#presets').append(h('button',{class:'btn',type:'button',title:'Hand-tuned to look right. Not a measurement of any species.',text:p.n,onclick:()=>setS({W:p.W,D:p.D,T:p.T,wide:p.W>W_TEACH?true:S.wide})}));
+$$('.tabs .btn').forEach(b=>b.onclick=()=>{$('#views').dataset.show=b.dataset.show;$$('.tabs .btn').forEach(x=>x.setAttribute('aria-pressed',x===b));dirty=true;drawSlice();});
+(function selftest(){const cases=[['W=2, D=0.5, T=0','contact',2,.5,0,0],['W=3, D=0, T=√3','contact',3,0,Math.sqrt(3),0],['W=2, D=0.4, T=0','overlap',2,.4,0,-1],['W=2, D=0.6, T=0','separated',2,.6,0,1],['W=4, D=0, T=4/3','contact',4,0,4/3,0]];
+  for(const c of cases){const v=g(c[2],c[3],c[4]);const ok=c[5]===0?Math.abs(v)<1e-9:Math.sign(v)===c[5];$('#selftest').append(h('tr',null,h('td',{text:c[0]}),h('td',{text:c[1]}),h('td',{text:v.toFixed(6)}),h('td',{text:ok?'yes':'NO'})));}})();
+
+/* ════════ phyllotaxis ════════ */
+const PH={a:137.5,n:400,score:null,best:1};
+function drawPhy(){const cv=$('#phy');fitCanvas(cv);const c=cv.getContext('2d'),w=cv.width,hh=cv.height;c.clearRect(0,0,w,hh);
+  const a=PH.a*Math.PI/180,R=Math.min(w,hh)*0.46,cs=R/Math.sqrt(PH.n+1),r0=clamp(cs*0.46,1.2,R*0.06);
+  for(let i=PH.n;i>=1;i--){const r=cs*Math.sqrt(i),th=i*a,x=w/2+r*Math.cos(th),y=hh/2+r*Math.sin(th),f=i/PH.n;
+    c.fillStyle=`hsl(${38+f*118},${62-f*10}%,${62-f*22}%)`;c.beginPath();c.arc(x,y,r0*(0.75+0.45*f),0,TAU);c.fill();}
+  $('#oA').textContent=PH.a.toFixed(1)+'°';$('#oN').textContent=PH.n;
+  const frac=PH.a/360;let best=null;const special=Math.abs(PH.a-137.5)<0.35||Math.abs(PH.a-99.5)<0.35;if(!special)for(let q=2;q<=12;q++){const p=Math.round(frac*q);const err=Math.abs(frac-p/q);if(err<0.0008&&(!best||q<best.q))best={p,q};}
+  $('#phyRead').textContent='';$('#phyRead').append(h('span',{class:'k',text:'What you see'}),best?`This angle is almost exactly ${best.p}/${best.q} of a turn, so every ${best.q}th seed lines up with an earlier one. The seeds fall into ${best.q} straight spokes and the space between them is wasted.`:(Math.abs(PH.a-137.5)<0.35?'Close to the golden angle, 137.5°. No seed ever lines up with an earlier one. Count the spirals each way and you get neighbouring Fibonacci numbers, such as 13 and 21.':Math.abs(PH.a-99.5)<0.35?'Close to 99.5°, the Lucas angle. The packing is almost as even, but the spiral counts are 4, 7, 11, 18. A minority of real cones and flower heads do this.':'The seeds fall into curved arms. How even the packing is depends very finely on the angle: look at the map.'));
+  drawPhyMap();}
+function phyScore(){const N=180,out=[];let i=0;const A=[];for(let a=90;a<=180.001;a+=0.25)A.push(a);
+  function chunk(){const t=performance.now();while(i<A.length&&performance.now()-t<12){const a=A[i]*Math.PI/180,xs=new Float32Array(N),ys=new Float32Array(N);for(let n=0;n<N;n++){const r=Math.sqrt(n+1);xs[n]=r*Math.cos((n+1)*a);ys[n]=r*Math.sin((n+1)*a);}
+      let m=1e9;for(let p=0;p<N;p++)for(let q=p+1;q<N;q++){const dx=xs[p]-xs[q],dy=ys[p]-ys[q],d=dx*dx+dy*dy;if(d<m)m=d;}out.push(Math.sqrt(m));i++;}
+    if(i<A.length)setTimeout(chunk,0);else{PH.score=out;PH.best=Math.max(...out);drawPhyMap();}}
+  chunk();}
+function drawPhyMap(){const cv=$('#phymap');fitCanvas(cv);const c=cv.getContext('2d'),w=cv.width,hh=cv.height,u=w/450;c.clearRect(0,0,w,hh);
+  const m={l:14*u,r:14*u,t:14*u,b:34*u},pw=w-m.l-m.r,ph=hh-m.t-m.b,X=a=>m.l+pw*(a-90)/90;
+  c.strokeStyle='rgba(255,255,255,.25)';c.strokeRect(m.l,m.t,pw,ph);
+  if(PH.score){c.beginPath();c.moveTo(m.l,m.t+ph);PH.score.forEach((s,i)=>c.lineTo(m.l+pw*i/(PH.score.length-1),m.t+ph*(1-s/PH.best*0.94)));c.lineTo(m.l+pw,m.t+ph);c.closePath();c.fillStyle='rgba(94,234,212,.22)';c.fill();c.strokeStyle='#5eead4';c.lineWidth=1.4*u;c.stroke();}
+  else{c.fillStyle='#9fb0c4';c.font=`500 ${11*u}px "JetBrains Mono",monospace`;c.fillText('scoring every angle…',m.l+8*u,m.t+20*u);}
+  c.fillStyle='#9fb0c4';c.font=`500 ${10.5*u}px "JetBrains Mono",monospace`;c.textAlign='center';for(const a of [90,99.5,120,137.5,150,180]){c.fillText(a+'°',X(a),hh-18*u);c.strokeStyle='rgba(255,255,255,.1)';c.beginPath();c.moveTo(X(a),m.t);c.lineTo(X(a),m.t+ph);c.stroke();}
+  c.fillStyle='#e6f0fb';c.font=`500 ${11.5*u}px "Space Grotesk",sans-serif`;c.fillText('taller = more evenly packed · dips = seeds lining up',m.l+pw/2,hh-4*u);c.textAlign='left';
+  if(S.mine)for(const it of collection){if(!it.placed||it.kind!=='spiral'||!it.placed.angle)continue;const x=X(it.placed.angle);c.fillStyle='#fcd34d';c.beginPath();c.moveTo(x,m.t+4*u);c.lineTo(x+5*u,m.t+12*u);c.lineTo(x-5*u,m.t+12*u);c.closePath();c.fill();}
+  const x=X(PH.a);c.strokeStyle='#fff';c.lineWidth=2*u;c.beginPath();c.moveTo(x,m.t);c.lineTo(x,m.t+ph);c.stroke();}
+$('#sA').addEventListener('input',e=>{PH.a=+e.target.value;drawPhy();});
+$('#sN').addEventListener('input',e=>{PH.n=+e.target.value;drawPhy();});
+$$('[data-a]').forEach(b=>b.onclick=()=>{PH.a=+b.dataset.a;$('#sA').value=PH.a;drawPhy();});
+(function(){const cv=$('#phymap');let on=false;const set=e=>{const r=cv.getBoundingClientRect();const f=clamp(((e.clientX-r.left)/r.width*450-14)/(450-28),0,1);PH.a=Math.round((90+90*f)*10)/10;$('#sA').value=PH.a;drawPhy();};
+  cv.addEventListener('pointerdown',e=>{on=true;cv.setPointerCapture(e.pointerId);set(e)});cv.addEventListener('pointermove',e=>on&&set(e));cv.addEventListener('pointerup',()=>on=false);cv.addEventListener('pointercancel',()=>on=false);})();
+
+/* ════════ local examples ════════ */
+const SNAP=JSON.parse($('#snapshot').textContent);
+const SH={47114:'Gastropod',47584:'Bivalve',339398:'Ammonoid',194746:'Nautiloid',122158:'Brachiopod'}, PL={47375:'Conifer',47604:'Daisy family'};
+const RINGS=[0.2,1,5,25];
+let L={place:null,geo:null,finds:[],filter:'all',sel:null,live:false,notes:[]},showAll=false;
+function distM(a,b,c,d){const p=Math.PI/180,x=(d-b)*p*Math.cos((a+c)/2*p),y=(c-a)*p;return 6371000*Math.hypot(x,y);}
+function fmtDist(m){return m<950?Math.round(m/5)*5+' m':m<10000?(m/1000).toFixed(1)+' km':Math.round(m/1000)+' km';}
+function whyOf(f){const t=(f.title+' '+f.sub).toLowerCase();
+  if(f.kind==='place')return {museum:'A museum. Look for shells, fossils and models, and ask what is in the stores.',beach:'A beach. Shells wash up along the strand line: coiled gastropods and two-valved bivalves.',green:'A park or garden. Look for snails on walls and stems, and for daisies and thistles in flower.',conifer:'Conifers. Look under them for cones and count the spirals of scales.',lighthouse:'A lighthouse. Most are climbed by a spiral stair: a coil with W = 1 and a steady rise.',geo:'A mapped geological or fossil site. Read the local rules before collecting anything.',castle:'A castle or tower. Many hold a stone spiral stair: a helix, which is a coil that never widens.'}[f.grp]||'A place to look.';
+  if(f.grp==='Gastropod'){if(/slug|limax|deroceras|arion|lehmannia|ambigolimax/.test(t))return 'A gastropod whose lineage reduced or lost its coiled shell. It has left this map altogether.';
+    if(/limpet|patell/.test(t))return 'A gastropod shell that barely coils: a cone. In Raup’s terms, an enormous W. Try the limpet-like starting point.';
+    return 'A coiled shell. Find the W, D and T that make the explorer’s shell look like it.';}
+  if(f.grp==='Bivalve')return 'Two valves, each a coil that widens enormously in less than one turn: a very large W.';
+  if(f.grp==='Ammonoid')return 'An extinct coiled cephalopod, preserved as a fossil: the classic flat spiral, T = 0.';
+  if(f.grp==='Nautiloid')return 'A coiled cephalopod. The living nautilus is the only one that still has an outer shell.';
+  if(f.grp==='Brachiopod')return 'A lamp shell: two valves, each a fast-widening flat coil.';
+  if(f.grp==='Conifer')return 'A conifer. Its cone scales sit in two sets of crossing spirals. Count each set.';
+  if(f.grp==='Daisy family')return 'The flower head is hundreds of tiny florets packed in crossing spirals. Count each way.';
+  return '';}
+async function getJSON(url,opt,ms){const ac=new AbortController(),t=setTimeout(()=>ac.abort(),ms||20000);try{const r=await fetch(url,Object.assign({signal:ac.signal},opt||{}));if(!r.ok)throw new Error('HTTP '+r.status);return await r.json();}finally{clearTimeout(t);}}
+function inatParse(d,lat,lng,seen){const out=[];for(const o of d.results||[]){if(seen.has(o.id)||!o.location||!o.taxon||!(o.photos&&o.photos.length))continue;const [la,ln]=o.location.split(',').map(Number),anc=o.taxon.ancestor_ids||[];
+    let grp=null,kind='shell';for(const k in SH)if(anc.includes(+k)){grp=SH[k];break;}if(!grp){kind='spiral';for(const k in PL)if(anc.includes(+k)){grp=PL[k];break;}}if(!grp)continue;seen.add(o.id);const ph=o.photos[0];
+    out.push({id:'inat-'+o.id,kind,grp,title:o.taxon.preferred_common_name||o.taxon.name,sub:o.taxon.name,lat:la,lng:ln,src:'iNaturalist',url:o.uri,photo:String(ph.url||'').replace('square','small'),att:ph.attribution,date:o.observed_on,blur:!!o.obscured});}
+  return out;}
+async function inatNear(lat,lng,notes){const seen=new Set(),all=[];
+  const q=(ids,r,n)=>getJSON(`https://api.inaturalist.org/v1/observations?lat=${lat}&lng=${lng}&radius=${r}&taxon_id=${ids}&photos=true&photo_licensed=true&per_page=${n}&order_by=observed_on`);
+  for(const [name,ids] of [['shells','47114,47584,194746,122158'],['cones and flower heads','47375,47604']]){let got=[];
+    for(const r of RINGS){const d=await q(ids,r,r<=0.2?30:40);got=got.concat(inatParse(d,lat,lng,seen));if(got.length>=4||r===25){if(r>0.2)notes.push(`${name}: fewer than four records within ${fmtDist(RINGS[RINGS.indexOf(r)-1]*1000)}, so the search widened to ${fmtDist(r*1000)}`);break;}}
+    got.forEach(f=>f.d=distM(lat,lng,f.lat,f.lng));got.sort((a,b)=>a.d-b.d);all.push(...got.slice(0,12));}
+  try{const d=await q('339398',25,10);const am=inatParse(d,lat,lng,seen);am.forEach(f=>f.d=distM(lat,lng,f.lat,f.lng));am.sort((a,b)=>a.d-b.d);all.push(...am.slice(0,3));}catch(e){}
+  return all;}
+const OVERPASS=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://overpass.private.coffee/api/interpreter'];
+async function osmNear(lat,lng){const a=`(around:450,${lat},${lng})`,b=r=>`(around:${r},${lat},${lng})`;
+  const ql=`[out:json][timeout:25];(way${a}[highway];way${a}[building];way${a}[natural];way${a}[waterway];way${a}[leisure];way${a}[landuse];way${a}[man_made=groyne];relation${a}[type=multipolygon][natural];node${a}[natural=tree];
+nwr${b(2500)}[tourism=museum];nwr${b(6000)}[man_made=lighthouse];nwr${b(6000)}[geological];nwr${b(1500)}[natural=beach];nwr${b(1200)}[leisure~"^(park|garden)$"][name];nwr${b(2000)}[natural=wood][leaf_type=needleleaved];nwr${b(2000)}[landuse=forest][leaf_type=needleleaved];nwr${b(4000)}[historic=castle];);out tags geom;`;
+  let last;for(const ep of OVERPASS){try{const d=await getJSON(ep,{method:'POST',body:'data='+encodeURIComponent(ql),headers:{'Content-Type':'application/x-www-form-urlencoded'}},28000);return osmParse(d,lat,lng);}catch(e){last=e;}}throw last;}
+function osmParse(d,lat,lng){const lines=[],areas=[],trees=[],finds=[];
+  const cls=t=>{const hw=t.highway;if(/^(primary|secondary|tertiary|trunk)/.test(hw||''))return ['l','road1'];if(/^(residential|unclassified|service|pedestrian|living_street)$/.test(hw||''))return ['l','road2'];if(/^(footway|path|steps|track|cycleway|bridleway)$/.test(hw||''))return ['l','path'];
+    if(t.waterway)return ['l','stream'];if(t.natural==='coastline')return ['l','coast'];if(t.man_made==='groyne')return ['l','groyne'];if(t.building)return ['a','bld'];if(t.natural==='water')return ['a','water'];if(t.natural==='beach')return ['a','beach'];
+    if(t.natural==='wood'||t.natural==='scrub'||t.landuse==='forest')return ['a','wood'];if(t.natural==='wetland')return ['a','wet'];if(/^(park|golf_course|pitch|garden|playground)$/.test(t.leisure||'')||/^(grass|meadow|allotments)$/.test(t.landuse||''))return ['a','green'];return null;};
+  const poi=t=>t.tourism==='museum'?['museum','Museum']:t.man_made==='lighthouse'?['lighthouse','Lighthouse']:t.geological?['geo','Geological site']:t.natural==='beach'?['beach','Beach']:(t.leaf_type==='needleleaved'&&(t.natural==='wood'||t.landuse==='forest'))?['conifer','Conifer wood']:t.historic==='castle'?['castle','Castle']:(/^(park|garden)$/.test(t.leisure||'')&&t.name)?['green',t.leisure==='garden'?'Garden':'Park']:null;
+  for(const e of d.elements||[]){const t=e.tags||{};let geoms=[];
+    if(e.type==='node'){if(t.natural==='tree'&&distM(lat,lng,e.lat,e.lon)<460)trees.push([e.lat,e.lon]);geoms=[[[e.lat,e.lon]]];}
+    else if(e.type==='way'&&e.geometry)geoms=[e.geometry.map(p=>[p.lat,p.lon])];
+    else if(e.type==='relation')geoms=(e.members||[]).filter(m=>m.geometry&&m.role!=='inner').map(m=>m.geometry.map(p=>[p.lat,p.lon]));
+    const c=cls(t);if(c&&e.type!=='node')for(const p of geoms){if(p.length<2||!p.some(q=>distM(lat,lng,q[0],q[1])<460))continue;(c[0]==='l'?lines:areas).push({k:c[1],p});}
+    const pp=poi(t);if(pp){let best=null,bd=1e12;for(const p of geoms)for(const q of p){const dd=distM(lat,lng,q[0],q[1]);if(dd<bd){bd=dd;best=q;}}
+      if(best)finds.push({id:'osm-'+e.type[0]+e.id,kind:'place',grp:pp[0],title:t.name||pp[1],sub:pp[1],lat:best[0],lng:best[1],src:'OpenStreetMap',url:`https://www.openstreetmap.org/${e.type}/${e.id}`,d:bd});}}
+  finds.sort((a,b)=>a.d-b.d);const per={},keep=[];for(const f of finds){per[f.grp]=(per[f.grp]||0)+1;if(per[f.grp]<=2)keep.push(f);}
+  return {geo:{lines,areas,trees},finds:keep};}
+function setStatus(main,small){const s=$('#status');s.textContent=main;if(small)s.append(h('small',{text:small}));}
+function showSnapshot(reason){const p=SNAP.place;L={place:p,geo:SNAP.geo,finds:SNAP.finds.map(f=>Object.assign({},f,{d:distM(p.lat,p.lng,f.lat,f.lng)})),filter:L.filter,sel:null,live:false,notes:reason?[reason]:[]};renderLocal();}
+async function loadPlace(lat,lng,name){lat=Math.round(lat*1e4)/1e4;lng=Math.round(lng*1e4)/1e4;setStatus('Looking for records and places near '+name+'…');$('#mapTag').textContent='Searching';
+  const notes=[];const [inat,osm]=await Promise.allSettled([inatNear(lat,lng,notes),osmNear(lat,lng)]);
+  if(inat.status==='rejected'&&osm.status==='rejected'){showSnapshot('The live lookup could not be reached from this viewer, so this is the saved Isle of Wight example. On the hosted page the lookup works for anywhere.');return;}
+  if(inat.status==='rejected')notes.push('iNaturalist could not be reached, so no records are shown');
+  if(osm.status==='rejected')notes.push('The OpenStreetMap query server could not be reached, so the map has no streets and no places to look');
+  const finds=[...(osm.status==='fulfilled'?osm.value.finds:[]),...(inat.status==='fulfilled'?inat.value:[])];finds.forEach(f=>f.d=distM(lat,lng,f.lat,f.lng));
+  L={place:{name,lat,lng,fetched:new Date().toISOString().slice(0,10)},geo:osm.status==='fulfilled'?osm.value.geo:{lines:[],areas:[],trees:[]},finds,filter:L.filter,sel:null,live:true,notes};renderLocal();}
+function renderLocal(){const p=L.place;L.finds.sort((a,b)=>a.d-b.d);L.finds.forEach((f,i)=>f.no=i+1);
+  const inRing=L.finds.filter(f=>f.d<=200),rec=inRing.filter(f=>f.kind!=='place').length,pl=inRing.length-rec;const am=L.finds.find(f=>f.grp==='Ammonoid');
+  let main=`${p.name}. Within 200 m: ${rec} record${rec===1?'':'s'} and ${pl} place${pl===1?'':'s'} to look.`;
+  main+=am?` Nearest ammonite record: ${fmtDist(am.d)} away${am.blur?' (position blurred by iNaturalist)':''}.`:' No ammonite record within 25 km.';
+  setStatus(main,(L.live?'Live lookup, '+p.fetched+'. ':'Saved example, fetched '+p.fetched+'. ')+(L.notes.length?L.notes.join('. ')+'. ':'')+'No record does not mean none is there: this is only what people have photographed and uploaded.');
+  $('#mapTag').textContent=(L.live?'Live':'Saved example')+' · circle = 200 m';
+  const ul=$('#findList');ul.textContent='';const shown=L.finds.filter(f=>L.filter==='all'||f.kind===L.filter);
+  if(!shown.length)ul.append(h('li',{class:'find'},h('p',{style:'grid-column:1/-1',text:'Nothing of this kind was found, even after widening the search.'})));
+  const cap=showAll?shown.length:8,selIdx=shown.findIndex(f=>f.id===L.sel);const vis=shown.filter((f,i)=>i<cap||i===selIdx);
+  for(const f of vis){const got=collection.some(c=>c.id===f.id);
+    const ph=h('div',{class:'ph'},h('b',{text:String(f.no)}),f.kind==='place'?'◎':f.kind==='shell'?'@':'✻');
+    if(f.photo){const im=h('img',{src:f.photo,alt:'',loading:'lazy',referrerpolicy:'no-referrer'});im.onerror=()=>im.remove();ph.append(im);}
+    const li=h('li',{class:'find'+(L.sel===f.id?' sel':''),id:'f-'+f.id},ph,
+      h('div',null,h('h4',null,f.title+' ',f.sub&&f.sub!==f.title?h('i',{text:f.sub}):null),h('p',{text:whyOf(f)}),
+        h('div',{class:'meta'},h('span',{class:f.kind==='place'?'look':'rec',text:f.kind==='place'?'PLACE TO LOOK':'RECORD'},),' · '+fmtDist(f.d)+(f.d<=200?' · inside the circle':'')+(f.blur?' · position blurred':'')+(f.date?' · seen '+f.date:'')+' · ',h('a',{href:f.url,target:'_blank',rel:'noopener',text:f.src}),f.att?' · photo '+f.att:'')),
+      h('div',{class:'row'},h('button',{class:'btn small',type:'button',disabled:got,text:got?'Collected':'Collect',onclick:()=>collect(f)}),h('button',{class:'btn small',type:'button',text:'Show on map',onclick:()=>{L.sel=f.id;renderLocal();$('#lmap').scrollIntoView({block:'nearest',behavior:reduced?'auto':'smooth'});}})));
+    ul.append(li);}
+  if(vis.length<shown.length)ul.append(h('li',{class:'find'},h('div',{class:'row'},h('button',{class:'btn',type:'button',text:`Show all ${shown.length}, out to ${fmtDist(shown[shown.length-1].d)}`,onclick:()=>{showAll=true;renderLocal();}}))));
+  drawLocal();}
+function drawLocal(){const cv=$('#lmap');fitCanvas(cv);const c=cv.getContext('2d'),w=cv.width,hh=cv.height,u=w/450,p=L.place;c.clearRect(0,0,w,hh);if(!p)return;
+  const view=310,sc=(w/2)/view,kx=111320*Math.cos(p.lat*Math.PI/180),ky=110540;
+  const X=ln=>w/2+(ln-p.lng)*kx*sc,Y=la=>hh/2-(la-p.lat)*ky*sc;
+  c.fillStyle='#101b2b';c.fillRect(0,0,w,hh);
+  const path=pts=>{c.beginPath();pts.forEach((q,i)=>i?c.lineTo(X(q[1]),Y(q[0])):c.moveTo(X(q[1]),Y(q[0])));};
+  // sea: extrude each coastline segment to its right-hand side
+  c.fillStyle='#0a2a47';for(const l of L.geo.lines){if(l.k!=='coast')continue;for(let i=0;i<l.p.length-1;i++){const ax=X(l.p[i][1]),ay=Y(l.p[i][0]),bx=X(l.p[i+1][1]),by=Y(l.p[i+1][0]);const dx=bx-ax,dy=by-ay,ln=Math.hypot(dx,dy)||1,nx=-dy/ln*w*2,ny=dx/ln*w*2;c.beginPath();c.moveTo(ax,ay);c.lineTo(bx,by);c.lineTo(bx+nx,by+ny);c.lineTo(ax+nx,ay+ny);c.closePath();c.fill();c.strokeStyle='#0a2a47';c.lineWidth=1;c.stroke();}}
+  const fills={green:'#12301f',wood:'#0f3a26',wet:'#12333a',beach:'#4a4326',water:'#0d3558',bld:'#23344e'};
+  for(const k of ['green','wet','wood','beach','water','bld'])for(const a of L.geo.areas){if(a.k!==k)continue;path(a.p);c.closePath();c.fillStyle=fills[k];c.fill();}
+  const strokes={stream:['#1d5f8f',1.5],groyne:['#6b6240',1.5],path:['#56657d',1.2],road2:['#6f7f98',2.6],road1:['#93a3bb',4],coast:['#2c6ea0',1.5]};
+  for(const k of ['stream','groyne','coast','path','road2','road1'])for(const l of L.geo.lines){if(l.k!==k)continue;path(l.p);c.strokeStyle=strokes[k][0];c.lineWidth=strokes[k][1]*u;c.lineJoin='round';if(k==='path')c.setLineDash([4*u,3*u]);c.stroke();c.setLineDash([]);}
+  c.fillStyle='#1f6a45';for(const t of L.geo.trees||[]){c.beginPath();c.arc(X(t[1]),Y(t[0]),3*u,0,TAU);c.fill();}
+  // ring
+  c.strokeStyle='#5eead4';c.lineWidth=2*u;c.setLineDash([8*u,6*u]);c.beginPath();c.arc(w/2,hh/2,200*sc,0,TAU);c.stroke();c.setLineDash([]);
+  c.fillStyle='#5eead4';c.font=`600 ${11*u}px "JetBrains Mono",monospace`;c.textAlign='center';c.fillText('200 m',w/2,hh/2-200*sc-6*u);
+  c.fillStyle='#fff';c.beginPath();c.arc(w/2,hh/2,5*u,0,TAU);c.fill();c.strokeStyle='#07101f';c.lineWidth=2*u;c.stroke();
+  // pins
+  const shown=L.finds.filter(f=>L.filter==='all'||f.kind===L.filter);const colr={shell:'#5eead4',spiral:'#fcd34d',place:'#fda4af'};
+  for(const f of shown.slice().reverse()){let x=X(f.lng),y=Y(f.lat);const off=Math.abs(x-w/2)>w/2-16*u||Math.abs(y-hh/2)>hh/2-16*u;const sel=L.sel===f.id,r=(sel?13:10)*u;
+    if(off){const an=Math.atan2(y-hh/2,x-w/2),ed=w/2-20*u,tt=Math.min(ed/Math.abs(Math.cos(an)||1e-9),ed/Math.abs(Math.sin(an)||1e-9));x=w/2+Math.cos(an)*tt;y=hh/2+Math.sin(an)*tt;}
+    c.beginPath();if(f.kind==='place')c.rect(x-r,y-r,2*r,2*r);else c.arc(x,y,r,0,TAU);c.fillStyle=off?'#07101f':colr[f.kind];c.fill();c.strokeStyle=sel?'#fff':off?colr[f.kind]:'#07101f';c.lineWidth=(sel?3:1.6)*u;c.stroke();
+    c.fillStyle=off?colr[f.kind]:'#07101f';c.font=`700 ${10.5*u}px "JetBrains Mono",monospace`;c.textAlign='center';c.fillText(String(f.no),x,y+3.8*u);
+    if(off){c.fillStyle='#c5d2e2';c.font=`500 ${9*u}px "JetBrains Mono",monospace`;const ox=x>w-60*u?-1:x<60*u?1:0,oy=y<40*u?1:-1;c.fillText(fmtDist(f.d),x+ox*26*u,y+(ox?3*u:oy*16*u));}
+    f._x=x;f._y=y;f._r=r;}
+  // scale + north
+  c.textAlign='left';c.strokeStyle='#e6f0fb';c.lineWidth=2*u;const bx=14*u,by=hh-18*u;c.beginPath();c.moveTo(bx,by-4*u);c.lineTo(bx,by);c.lineTo(bx+100*sc,by);c.lineTo(bx+100*sc,by-4*u);c.stroke();c.fillStyle='#e6f0fb';c.font=`500 ${10*u}px "JetBrains Mono",monospace`;c.fillText('100 m',bx,by-8*u);
+  c.textAlign='center';c.fillText('N',w-20*u,44*u);c.beginPath();c.moveTo(w-20*u,50*u);c.lineTo(w-20*u,70*u);c.moveTo(w-24*u,56*u);c.lineTo(w-20*u,50*u);c.lineTo(w-16*u,56*u);c.stroke();c.textAlign='left';
+  if(!L.geo.lines.length&&!L.geo.areas.length){c.fillStyle='#9fb0c4';c.font=`500 ${12*u}px "Space Grotesk",sans-serif`;c.textAlign='center';c.fillText('No street map could be loaded for this place.',w/2,hh-40*u);c.textAlign='left';}
+}
+$('#lmap').addEventListener('click',e=>{const cv=e.currentTarget,r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*cv.width,y=(e.clientY-r.top)/r.height*cv.height;let best=null,bd=1e9;for(const f of L.finds){if(f._x==null)continue;const d=Math.hypot(f._x-x,f._y-y);if(d<bd&&d<f._r*2.2){bd=d;best=f;}}
+  if(best){L.sel=best.id;if(L.filter!=='all'&&best.kind!==L.filter)L.filter='all';renderLocal();const el=document.getElementById('f-'+best.id);if(el)el.scrollIntoView({block:'nearest',behavior:reduced?'auto':'smooth'});}});
+$$('.chips .btn').forEach(b=>b.onclick=()=>{L.filter=b.dataset.f;$$('.chips .btn').forEach(x=>x.setAttribute('aria-pressed',x===b));renderLocal();});
+$('#useDemo').onclick=()=>showSnapshot('');
+$('#useLoc').onclick=()=>{if(!navigator.geolocation){setStatus('This browser cannot give a position. Type a place instead.');return;}setStatus('Asking your browser for your position…');
+  try{navigator.geolocation.getCurrentPosition(p=>loadPlace(p.coords.latitude,p.coords.longitude,'Where you are'),()=>setStatus('Your position was not shared, or this viewer does not allow it. Type a place instead, or use the example.'),{enableHighAccuracy:true,timeout:12000,maximumAge:60000});}catch(e){setStatus('Position is not available in this viewer. Type a place instead.');}};
+$('#placeForm').addEventListener('submit',async e=>{e.preventDefault();const q=$('#placeQ').value.trim();if(!q)return;setStatus('Looking up “'+q+'”…');
+  try{const d=await getJSON('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q='+encodeURIComponent(q),null,15000);if(!d.length){setStatus('No place found for “'+q+'”. Try a town or a postcode.');return;}
+    loadPlace(+d[0].lat,+d[0].lon,String(d[0].display_name).split(',').slice(0,2).join(','));}catch(err){setStatus('The place lookup could not be reached from this viewer.','On the hosted page it works for anywhere. The Isle of Wight example is still shown.');}});
+
+/* ════════ collection ════════ */
+let collection=store.get('wf.collection.v1',[]);
+function saveColl(){store.set('wf.collection.v1',collection);renderColl();renderLocal();drawSlice();drawPhyMap();evidence();}
+function collect(f){if(collection.some(c=>c.id===f.id))return;collection.push({id:f.id,title:f.title,sub:f.sub||'',grp:f.grp,kind:f.kind,src:f.src,url:f.url||'',photo:f.photo||'',att:f.att||'',placed:null});saveColl();}
+const FIB=[1,2,3,5,8,13,21,34,55,89,144],LUC=[1,3,4,7,11,18,29,47,76,123];
+function classifySpirals(m,n){const a=Math.min(m,n),b=Math.max(m,n);const adj=(s)=>{const i=s.indexOf(a);return i>=0&&s[i+1]===b;};
+  if(adj(FIB))return {m:a,n:b,fam:'Fibonacci',angle:137.5,say:`${a} and ${b} are neighbouring Fibonacci numbers: the pattern the golden angle makes.`};
+  if(adj(LUC))return {m:a,n:b,fam:'Lucas',angle:99.5,say:`${a} and ${b} are neighbouring Lucas numbers: the rarer pattern made near 99.5°.`};
+  return {m:a,n:b,fam:'other',angle:null,say:`${a} and ${b} are not neighbours in the Fibonacci or Lucas series. Count again along a different pair of spirals, or you may have found an unusual one. Both happen.`};}
+function renderColl(){const box=$('#coll');box.textContent='';$('#collEmpty').hidden=collection.length>0;
+  for(const it of collection){const ph=h('div',{class:'ph'},it.kind==='place'?'◎':it.kind==='shell'?'@':'✻');const src=it.img||it.photo;if(src){const im=h('img',{src,alt:'',loading:'lazy',referrerpolicy:'no-referrer'});im.onerror=()=>im.remove();ph.append(im);}
+    const el=h('div',{class:'item'},h('div',{class:'top2'},ph,h('div',null,h('h4',{text:it.title}),h('small',{text:(it.sub?it.sub+' · ':'')+(it.own?'found by you':it.src)}))));
+    if(it.kind==='shell'){
+      if(it.placed)el.append(h('div',{class:'placed',text:`Your estimate: W ${fmtW(it.placed.W)} · D ${it.placed.D.toFixed(2)} · T ${it.placed.T.toFixed(2)} · ${ {overlap:'whorls overlap',touch:'whorls touch',apart:'whorls separated'}[verdictOf(g(it.placed.W,it.placed.D,it.placed.T))]}`}));
+      el.append(h('div',{class:'row'},h('button',{class:'btn small primary',type:'button',text:it.placed?'Place again from explorer':'Place from explorer',onclick:()=>{it.placed={W:S.W,D:S.D,T:S.T};saveColl();}}),
+        it.placed?h('button',{class:'btn small',type:'button',text:'Show it',onclick:()=>{setS(Object.assign({},it.placed));$('#bench').scrollIntoView({behavior:reduced?'auto':'smooth'});}}):h('a',{class:'btn small',href:'#bench',text:'Open explorer'})));
+      if(!it.placed)el.append(h('small',{text:'Set the sliders until the explorer’s shell looks like this one, then press Place.'}));
+    }else if(it.kind==='spiral'){
+      const a=h('input',{type:'number',min:1,max:150,'aria-label':'Spirals one way',value:it.placed?it.placed.m:''}),b=h('input',{type:'number',min:1,max:150,'aria-label':'Spirals the other way',value:it.placed?it.placed.n:''});
+      el.append(h('div',{class:'row'},a,'and',b,h('button',{class:'btn small primary',type:'button',text:'Place',onclick:()=>{const m=+a.value|0,n=+b.value|0;if(m>0&&n>0){it.placed=classifySpirals(m,n);saveColl();}}})));
+      el.append(h('small',{text:it.placed?it.placed.say:'Count the spirals running clockwise, then the ones running anticlockwise.'}));
+    }else el.append(h('small',{text:'A place to visit. Add what you find there below.'}));
+    if(it.att)el.append(h('small',{text:'Photo '+it.att}));
+    el.append(h('div',{class:'row'},it.url?h('a',{class:'btn small',href:it.url,target:'_blank',rel:'noopener',text:'Source'}):null,h('button',{class:'btn small',type:'button',text:'Remove',onclick:()=>{collection=collection.filter(c=>c!==it);saveColl();}})));
+    box.append(el);}
+}
+$('#addOwn').addEventListener('submit',e=>{e.preventDefault();const name=$('#ownName').value.trim();if(!name)return;const it={id:'own-'+Date.now(),title:name,sub:'',grp:'Own find',kind:$('#ownKind').value,src:'you',own:true,placed:null};
+  const f=$('#ownPhoto').files[0];const done=()=>{collection.push(it);saveColl();e.target.reset();};
+  if(!f){done();return;}const img=new Image(),url=URL.createObjectURL(f);img.onload=()=>{const s=220/Math.max(img.width,img.height),cv=document.createElement('canvas');cv.width=Math.round(img.width*s);cv.height=Math.round(img.height*s);cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);try{it.img=cv.toDataURL('image/jpeg',0.72);}catch(x){}URL.revokeObjectURL(url);done();};img.onerror=()=>{URL.revokeObjectURL(url);done();};img.src=url;});
+function sharePayload(){return collection.filter(i=>i.kind!=='place').map(i=>[i.title.slice(0,40),i.kind==='shell'?0:1,i.placed?(i.kind==='shell'?[+i.placed.W.toPrecision(4),+i.placed.D.toFixed(2),+i.placed.T.toFixed(2)]:[i.placed.m,i.placed.n]):null]);}
+$('#shareBtn').onclick=async()=>{const items=collection.filter(i=>i.kind!=='place');if(!items.length){$('#shareText').hidden=false;$('#shareText').value='Collect and place something first.';return;}
+  const lines=items.map(i=>'• '+i.title+(i.placed?(i.kind==='shell'?` — W ${fmtW(i.placed.W)}, D ${i.placed.D.toFixed(2)}, T ${i.placed.T.toFixed(2)}`:` — ${i.placed.m} and ${i.placed.n} spirals (${i.placed.fam})`):' — not placed yet'));
+  let link='';try{const b=btoa(unescape(encodeURIComponent(JSON.stringify(sharePayload())))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');if(/^https?:/.test(location.protocol))link='\n'+location.origin+location.pathname+'?c='+b;}catch(e){}
+  const text='Forms I found and placed on the morphospace map:\n'+lines.join('\n')+link;const ta=$('#shareText');ta.hidden=false;ta.value=text;
+  try{if(navigator.share){await navigator.share({title:'Which forms can life make?',text});return;}}catch(e){}
+  try{await navigator.clipboard.writeText(text);$('#shareBtn').textContent='Copied. Paste it anywhere';}catch(e){ta.focus();ta.select();}};
+(function importShared(){try{const c=new URLSearchParams(location.search).get('c');if(!c)return;const arr=JSON.parse(decodeURIComponent(escape(atob(c.replace(/-/g,'+').replace(/_/g,'/')))));if(!Array.isArray(arr))return;
+  const box=$('#shared');box.append(h('h3',{text:'Shared with you'}));const ul=h('div',{class:'coll'});
+  for(const a of arr.slice(0,40)){const t=String(a[0]).slice(0,40),shell=a[1]===0,p=Array.isArray(a[2])?a[2].map(Number):null;const el=h('div',{class:'item'},h('h4',{text:t}),h('small',{text:shell?'a coiled shell':'a cone or flower head'}));
+    if(p&&shell&&p.length===3&&p.every(isFinite)){el.append(h('div',{class:'placed',text:`Their estimate: W ${fmtW(p[0])} · D ${p[1].toFixed(2)} · T ${p[2].toFixed(2)}`}),h('div',{class:'row'},h('button',{class:'btn small',type:'button',text:'Show it',onclick:()=>{setS({W:p[0],D:p[1],T:p[2]});$('#bench').scrollIntoView();}})));}
+    else if(p&&!shell&&p.length===2)el.append(h('div',{class:'placed',text:`${p[0]|0} and ${p[1]|0} spirals`}));ul.append(el);}box.append(ul);}catch(e){}})();
+
+/* ════════ quiz trail ════════ */
+const QUIZ=[
+{id:'q-near',k:'Question 1 · records',q:'Suppose the list shows no record of a snail within 200 metres of you. What does that establish?',o:[
+ ['There are no snails within 200 metres.','wrong','That is the tempting reading, and it is the one this whole page is built to question. A record needs a snail, a person, a camera and an upload.'],
+ ['Nobody has photographed one there and uploaded it.','right','Yes. An empty patch in a dataset is a fact about the dataset first. It becomes a fact about the world only when you know how hard people looked.'],
+ ['Snails cannot live there.','wrong','That is a claim about what is possible, drawn from an absence. You would need to know about the habitat, and to have searched, before saying so.']]},
+{id:'q-make',k:'Question 2 · predict first',q:'Press “Ammonite-like”, then predict: if you raise W and change nothing else, what happens to the shell?',o:[
+ ['The coil gets taller, like a spire.','wrong','Height along the axis is T. Try it: raise W and the shell stays flat.'],
+ ['Each turn opens out faster, so you see fewer, fatter whorls.','right','Yes. W is how much the tube grows per turn. At W = 2 each whorl is twice the last; at W = 10 the last whorl swamps the rest.'],
+ ['The tube gets thinner.','wrong','The tube’s thickness relative to its distance from the axis is set by D. Raising W leaves that ratio alone.']]},
+{id:'q-axes',k:'Question 3 · the map',q:'When you raised W, the dot on the map moved to the right. Did anything in the animal move to the right?',o:[
+ ['Yes, the shell grew towards the right.','wrong','Right and left on the map are not directions in space. The horizontal axis is a number: expansion per turn.'],
+ ['No. The map’s axes are measurements, not directions in the animal.','right','Yes. Moving across the map means changing the recipe. Growing a shell is something else: press “Grow it” and the dot does not move at all, because one recipe makes the whole shell.']]},
+{id:'q-contact',k:'Question 4 · test a boundary',q:'Set W = 2 and T = 0. Without looking at the map, predict: at D = 0.6, do neighbouring whorls touch?',o:[
+ ['They overlap.','wrong','At T = 0 the whorls touch exactly when W × D = 1. Here W × D = 1.2, which is past the boundary.'],
+ ['They just touch.','wrong','That happens at D = 0.5, where W × D = 1.'],
+ ['They are separated, with a gap between turns.','right','Yes. W × D = 1.2, which is greater than 1, so each turn clears the last. Move D to 0.5 and they meet; below that they overlap.']]},
+{id:'q-spirula',k:'Question 5 · what a boundary means',q:'A shell in the “separated” region has a gap between its whorls. Could a real animal build one?',o:[
+ ['No. The boundary shows where shells become impossible.','wrong','The boundary is a statement about idealised tubes touching. It carries no information about what tissue can do.'],
+ ['Yes. Some real animals do.','right','The ram’s horn squid, Spirula, has an open coiled shell inside its body whose whorls do not touch, and some ammonites uncoiled. A precisely stated constraint can divide a space. What it means biologically still needs an argument.'],
+ ['Only if it lived in water.','wrong','Nothing in the model mentions water. That would be a new assumption, and it would need its own evidence.']]},
+{id:'q-empty',k:'Question 6 · an empty patch',open:true,q:'You can draw a shell at some point on the map, but no shell like it has been recorded. What would you investigate first? Every answer here is reasonable. Choose one to see what it could and could not establish.',o:[
+ ['Search harder: more museums, more rock layers, more places.','open','This tests whether the patch is really empty or only unsampled. It can turn an absence into a presence. It can never prove an absence.'],
+ ['Build the shell and test how it performs.','open','This tests whether the form does some job badly. It can show a cost. It cannot show that the cost is what kept the patch empty, and it says nothing about whether the form can develop.'],
+ ['Study how shells grow, to see whether development can reach it.','open','This tests accessibility: whether any growth process gets there. It is the hardest evidence to get and the layer this page marks “unknown” everywhere.'],
+ ['Look at the family tree for lineages that came close.','open','This tests history: whether lineages approached the patch and turned back, or never came near. It can separate “never tried” from “tried and failed”, but only where the fossil record is good.']]},
+{id:'q-phy',k:'Question 7 · one angle',q:'Set the angle to 137.5°, then predict what happens at 135°, only two and a half degrees away.',o:[
+ ['Almost the same pattern.','wrong','Try it. A small change in the angle makes a very large change in the pattern.'],
+ ['Eight straight spokes, with wasted space between them.','right','Yes. 135° is exactly 3/8 of a turn, so every eighth seed lines up. Douady and Couder (1992) showed that the golden-angle pattern appears by itself when each new element simply settles as far as it can from the ones already there. Nothing has to look the angle up.'],
+ ['The seeds pile up in the centre.','wrong','The distance from the centre depends only on how many seeds have grown. The angle changes how they are arranged round it.']]},
+{id:'q-robots',k:'Question 8 · change the task',q:'Each robot fires one jet and then coasts. Which goes further: a thin, compressed disc or a fat, inflated near-sphere?',o:[
+ ['The inflated one.','wrong','The inflated shapes had more drag. They won at something else.'],
+ ['The compressed one.','right','Yes. The compressed shapes were more stable and met less drag, so they coasted better. But the inflated shapes turned on the spot more easily. The authors call this an inescapable trade-off and conclude that “there is no single optimum conch morphology”. Different jobs favour different places on the map. Tendler, Mayo and Alon (2015) argue that ammonoids fill a pyramid in morphospace with a different task at each corner, and refill the same pyramid after each mass extinction.'],
+ ['They go the same distance.','wrong','They differed, and in opposite directions for coasting and for turning.']],cite:'Peterman & Ritterbush 2022. The robots were built at one scale with engineered orientations, so this is a comparison of four models, not a score for every shell.'},
+{id:'q-planaria',k:'Question 9 · change cell communication',q:'The treated worms regrew their heads. Predict what the heads looked like.',o:[
+ ['All normal. Shape is set by the genome.','wrong','Many were not normal, although the genome was untouched.'],
+ ['All changed in the same way.','wrong','The outcome differed from worm to worm.'],
+ ['Varied. Some looked like the heads of other flatworm species.','right','Yes. Some heads matched the worm’s own species; others were rounded, pointed or triangular like those of three other species, with brain shape and stem-cell distribution to match. The authors describe the outcome as stochastic. The treatment did not select a species. It changed the odds of where regeneration ended up.']],cite:'Emmons-Bell et al. 2015. Head shape there is measured with landmark morphometrics, which is a different map from W, D and T.'},
+{id:'q-remodel',k:'Question 10 · time',q:'The worms were then left in plain water. A month later, what had happened to the changed heads?',o:[
+ ['They stayed changed for good.','wrong','Not in this experiment. Other experiments on flatworms have produced changes that persist, which is why species, treatments and timescales must be kept apart.'],
+ ['They had remodelled back to the worm’s own head shape.','right','Yes: “the worms remodeled back to their native state within 30 days.” So the map of head shapes has places a worm can be pushed to and one it returns to. What determines which parts of a morphospace a living system reaches, and when? A map describes outcomes. An intervention begins to test their causes.'],
+ ['The worms died.','wrong','They lived, and their heads went on changing.']]}
+];
+const answered=store.get('wf.trail.v1',{});
+function trailUpdate(){$('#trail').textContent=`Trail ${Object.keys(answered).length} / ${QUIZ.length}`;}
+for(const q of QUIZ){const host=document.getElementById(q.id);if(!host)continue;const fb=h('div',{class:'fb','aria-live':'polite'});
+  const opts=h('div',{class:'opts'},q.o.map((o,i)=>h('button',{class:'btn',type:'button',text:o[0],onclick:e=>{e.currentTarget.dataset.state=o[1];fb.textContent='';fb.append(h('p',{text:o[2]}));if(q.cite&&o[1]==='right')fb.append(h('p',null,h('cite',{text:q.cite})));
+      if(o[1]!=='wrong'){answered[q.id]=1;store.set('wf.trail.v1',answered);trailUpdate();}}})));
+  host.append(h('div',{class:'quiz'},h('p',{class:'qk',text:q.k+(answered[q.id]?' · answered before':'')}),h('h4',{text:q.q}),opts,fb));}
+trailUpdate();
+
+/* ════════ positions ════════ */
+const POS=[
+{t:'Forms exist in a Platonic space',who:'Michael Levin',say:'There is a structured, non-physical space of patterns. Bodies, and perhaps machines, are interfaces through which patterns from that space enter the physical world.',q:'“These patterns are discovered, not created by us.”',empty:'The forms in the empty patch are as real as the ones in the full patches. Nothing has pointed at them yet.',obj:'What would we observe differently if the space were not there? The view needs a prediction that a history of physical causes cannot also make.',c:'M. Levin, “Ingressing Minds”, Philosophies 11 (2026); essay at thoughtforms.life, 31 March 2026; Levin & Hazan (organisers), Symposium on the Platonic Space (2025–26).'},
+{t:'Eternal objects',who:'Alfred North Whitehead',say:'The world is made of events, not things. Each event takes in its past and also selects from timeless “pure potentials”, which is how anything new can appear.',empty:'A potential that no event has yet taken up.',obj:'If the potentials are timeless and complete, in what sense does anything new ever happen?',c:'A. N. Whitehead, Process and Reality (1929).'},
+{t:'Mathematical structures come first',who:'Stewart Shapiro and other Platonists about mathematics',say:'A structure such as the logarithmic spiral exists whether or not anything has that shape. Shells are instances of it.',empty:'The structure is there. It happens to have no instances.',obj:'Benacerraf’s problem: if such objects cause nothing, how could we come to know about them?',c:'S. Shapiro, Philosophy of Mathematics: Structure and Ontology (1997); P. Benacerraf, “Mathematical Truth”, Journal of Philosophy 70 (1973).'},
+{t:'Physics and growth are enough',who:'D’Arcy Thompson; David Raup',say:'Form follows from physical forces and simple growth rules. A shell is a spiral because a tube that grows at its open end can hardly be anything else.',empty:'Ruled out, or made costly, by mechanics, materials or geometry.',obj:'It explains what is forbidden better than what is chosen. Many permitted forms are also missing.',c:'D. W. Thompson, On Growth and Form (1917); D. M. Raup, Journal of Paleontology 40 (1966).'},
+{t:'History and accident',who:'Stephen Jay Gould',say:'Which forms exist depends on a long chain of accidents. Replay the tape of life and you would get a different set.',empty:'Nobody’s ancestors happened to go that way.',obj:'Unrelated lineages keep arriving at the same forms, which looks like more than accident.',c:'S. J. Gould, Wonderful Life (1989).'},
+{t:'Convergence',who:'Simon Conway Morris',say:'Evolution finds the same solutions again and again. The occupied parts of the map are where the good solutions are, and life is drawn to them.',empty:'A poor solution to every problem that matters.',obj:'Related lineages share development and environment, so their agreement is weaker evidence than it looks.',c:'S. Conway Morris, Life’s Solution (2003).'},
+{t:'Habit and precedent',who:'Charles Peirce; Lee Smolin',say:'Regularities are habits. A new kind of thing behaves freely at first, and settles into a pattern as precedents build up.',empty:'No precedent yet. The first thing to arrive there would be unusually free.',obj:'What is the habit-forming tendency itself, and where is the record of precedents kept?',c:'C. S. Peirce, “The Architecture of Theories”, The Monist 1 (1891); L. Smolin, “Precedence and freedom in quantum physics”, arXiv:1205.3707 (2012).'},
+{t:'Constructed in time',who:'L. E. J. Brouwer',say:'Mathematical objects are built by a mind, step by step, in time. There is no finished mathematical world waiting to be read off.',empty:'The map is our construction. The patch is empty because we drew a place and nothing has been built there.',obj:'It makes mathematics depend on minds, and it gives up some classical proofs.',c:'L. E. J. Brouwer, Over de grondslagen der wiskunde (1907); “Intuitionism in the Philosophy of Mathematics”, Stanford Encyclopedia of Philosophy.'},
+{mine:true,t:'Forms are productions of realised time',who:'Alex Sabine, who built this page',say:'There is no inventory of forms. At each moment something becomes settled that the law alone did not fix. What is settled constrains what can come next, and a persistent form is what repeated settling leaves standing. Forms are created and found at once, and that paradox is kept, not resolved.',q:'“The forms are the result of the ‘choices’ made in every ‘Now’. It is not discovered ingression, it is how memory and becoming work through time.”',empty:'Nothing is waiting there. The patch is a feature of the map we drew. Why these forms and not those has an answer, but the answer is a history, not a reason.',obj:'Its one prediction, that unprecedented systems should be more variable at first, is shared with Smolin. An ingression view whose space “learns” from use predicts the same sequence of forms.',st:'The author records this as ontology, open: a metaphysical proposal, not derived from any mathematics, and at present not decidable against a learning version of the Platonic view. “Choice” here is shorthand and does not mean human-like choosing.',c:'A. Sabine, working notes (2026). It draws on W. Blake, The Marriage of Heaven and Hell, c. 1790 (“Eternity is in love with the productions of time”); Whitehead’s events without his eternal objects; Peirce (1891); Smolin (2012); Brouwer (1907); D. W. Winnicott, Playing and Reality (1971), for the created-and-found; G. Spencer-Brown, Laws of Form (1969), for distinction.'}
+];
+for(const p of POS){$('#posCards').append(h('article',{class:'pos'+(p.mine?' mine':'')},p.mine?h('span',{class:'badge v',text:'The author’s own position'}):null,h('h3',{text:p.t}),h('p',{class:'who',text:p.who}),h('p',{text:p.say}),p.q?h('blockquote',{text:p.q}):null,
+  h('dl',null,h('dt',{text:'Why is this patch empty?'}),h('dd',{text:p.empty}),h('dt',{class:'obj',text:'Strongest objection'}),h('dd',{text:p.obj}),p.st?h('dt',{class:'st',text:'Stated status'}):null,p.st?h('dd',{text:p.st}):null),h('cite',{text:p.c})));}
+
+/* ════════ tests ════════ */
+const TESTS=[
+{t:'Count the precedents',src:'Smolin (2012); Sabine, working notes (2026)',idea:'Make something with no precedent, many times over. If forms are produced, early outcomes should be more varied, and the variety should fall as precedents accumulate.',fail:'A Platonic space that updates with use predicts the same thing. It is also hard to say what counts as having no precedent.',m:'p',o:'n'},
+{t:'Look for patterns with no history of selection',src:'Levin’s programme; Kriegman et al. (2020) on xenobots; Gumuskaya et al. (2023) on anthrobots',idea:'Build living things that never existed, and look for abilities that evolution could not have selected for.',fail:'Cells bring four billion years of machinery with them, and generic physics is a kind of history too. “Not yet explained” is not the same as “cannot be explained”.',m:'y',o:'n'},
+{t:'Replay the tape',src:'Gould (1989); Blount, Borland & Lenski (2008)',idea:'Start the same populations many times and see whether they end in the same place.',fail:'It works in flasks of bacteria over decades. For body forms over deep time there is one run. The answer also depends on how finely you look.',m:'y',o:'n'},
+{t:'Count the convergences',src:'Conway Morris (2003); Tendler, Mayo & Alon (2015)',idea:'If unrelated lineages keep reaching the same region, and refill it after extinctions, that region is special.',fail:'It shows the region is stable. Same physics and same jobs explain that as well as a pre-existing form does.',m:'y',o:'n'},
+{t:'Push it and watch it return',src:'Emmons-Bell et al. (2015); Durant et al. (2017)',idea:'Perturb development and see which outcomes are stable, which revert, and which persist.',fail:'It maps the stable outcomes and shows the tissue keeps a memory. It is silent on what kind of thing a stable outcome is.',m:'y',o:'n'},
+{t:'Print the empty region',src:'Peterman & Ritterbush (2022)',idea:'Build forms that never evolved and measure how they perform.',fail:'It tests function at one task and one scale. It says nothing on whether development could reach the form.',m:'y',o:'n'},
+{t:'See whether different minds converge',src:'Huh, Cheung, Wang & Isola (2024), “The Platonic Representation Hypothesis”',idea:'If AI models trained separately arrive at the same internal map of the world, perhaps the map was there to be found.',fail:'The models share training data, architectures and objectives. Agreement between students who read the same books is weak evidence about the world.',m:'p',o:'n'},
+{t:'A caution: morphic resonance',src:'Sheldrake (1981)',idea:'If forms are habits of nature shared across space, later groups should learn a new task faster than earlier ones did, with no contact between them.',fail:'Claimed effects have not been independently replicated, and no mechanism is offered. It is listed because it sounds like the precedent idea. The difference is that precedent, as stated above, is local: a system’s own settled past, carried by its own matter.',m:'n',o:'n'}
+];
+const VER={y:['y','yes'],p:['p','partly'],n:['n','no']};
+for(const t of TESTS){$('#testCards').append(h('article',{class:'test'},h('div',null,h('h3',{text:t.t}),h('p',{class:'src',text:t.src})),h('div',null,h('h5',{text:'The idea'}),h('p',{text:t.idea})),h('div',null,h('h5',{class:'f',text:'Why it might not work'}),h('p',{text:t.fail})),
+  h('div',{class:'ver'},'Can it settle a question about mechanism?',h('span',{class:'badge '+VER[t.m][0],text:VER[t.m][1]}),'About what forms are?',h('span',{class:'badge '+VER[t.o][0],text:VER[t.o][1]}))));}
+
+/* ════════ sources ════════ */
+const SRC=[
+['Raup, D. M. (1966). Geometric analysis of shell coiling: general problems. Journal of Paleontology 40, 1178–1190.',''],
+['Peterman, D. J. & Ritterbush, K. A. (2022). Resurrecting extinct cephalopods with biomimetic robots to explore hydrodynamic stability, maneuverability, and physical constraints on life habits. Scientific Reports 12, 11287. CC BY.','https://doi.org/10.1038/s41598-022-13006-6'],
+['Tendler, A., Mayo, A. & Alon, U. (2015). Evolutionary tradeoffs, Pareto optimality and the morphology of ammonite shells. BMC Systems Biology 9, 12. CC BY.','https://doi.org/10.1186/s12918-015-0149-z'],
+['Emmons-Bell, M. et al. (2015). Gap junctional blockade stochastically induces different species-specific head anatomies in genetically wild-type Girardia dorotocephala flatworms. International Journal of Molecular Sciences 16, 27865–27896.','https://www.mdpi.com/1422-0067/16/11/26065'],
+['Durant, F. et al. (2017). Long-term, stochastic editing of regenerative anatomy via targeting endogenous bioelectric gradients. Biophysical Journal 112, 2231–2243.',''],
+['Vogel, H. (1979). A better way to construct the sunflower head. Mathematical Biosciences 44, 179–189.',''],
+['Douady, S. & Couder, Y. (1992). Phyllotaxis as a physical self-organized growth process. Physical Review Letters 68, 2098–2101.',''],
+['Noshita, K., Asami, T. & Ubukata, T. (2012). Functional constraints on coiling geometry and aperture inclination in gastropods. Paleobiology 38, 322–334. Candidate for a later performance layer.',''],
+['Kriegman, S., Blackiston, D., Levin, M. & Bongard, J. (2020). A scalable pipeline for designing reconfigurable organisms. PNAS 117, 1853–1859.',''],
+['Gumuskaya, G. et al. (2023). Motile living biobots self-construct from adult human somatic progenitor seed cells. Advanced Science 11, 2303575.',''],
+['Blount, Z. D., Borland, C. Z. & Lenski, R. E. (2008). Historical contingency and the evolution of a key innovation in an experimental population of Escherichia coli. PNAS 105, 7899–7906.',''],
+['Huh, M., Cheung, B., Wang, T. & Isola, P. (2024). The Platonic Representation Hypothesis. Proceedings of ICML 2024.',''],
+['Dietz, J. (2025). Radical Platonism and radical empiricism: network analysis of testable Platonic hypotheses in contemporary science. Talk 02, Symposium on the Platonic Space.','https://thoughtforms.life/platonic-space-joel-dietz/'],
+['Levin, M. & Hazan, H. (organisers). Symposium on the Platonic Space (2025–26).','https://thoughtforms.life/symposium-on-the-platonic-space/'],
+['iNaturalist. Observation records and photographs, each credited where shown.','https://www.inaturalist.org'],
+['OpenStreetMap contributors. Map data, Open Database Licence.','https://www.openstreetmap.org/copyright']
+];
+for(const s of SRC)$('#srcList').append(h('li',null,s[0],s[1]?' ':null,s[1]?h('a',{href:s[1],target:'_blank',rel:'noopener',text:'Link'}):null));
+
+/* ════════ start ════════ */
+if(!initGL())$('#spin').hidden=true;
+syncInputs();drawSlice();drawXsec();evidence();renderColl();showSnapshot('');drawPhy();setTimeout(phyScore,300);
+requestAnimationFrame(frame);
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{dirty=true;drawSlice();drawXsec();drawLocal();drawPhy();},120);});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{drawSlice();drawXsec();drawLocal();drawPhyMap();});
+window.__wf={S,setS,g,L,collect,get collection(){return collection}};
+})();
+</script>
+</body>
+</html>
