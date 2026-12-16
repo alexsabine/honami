@@ -440,6 +440,8 @@ details{margin-top:28px;border-top:1px solid var(--hair);padding-top:10px}
 summary{cursor:pointer;font:400 15px/1.3 var(--caps);letter-spacing:.09em;color:var(--goldtext);padding:12px 0;min-height:44px}
 .pubs{margin:12px 0 0;padding-left:20px;font-size:16px;line-height:1.5;max-width:76ch}
 .pubs li{margin-bottom:8px}
+.pubs li[id]{scroll-margin-top:96px}
+.pubs li:target{background:rgba(190,150,60,.16);outline:10px solid rgba(190,150,60,.16)}
 
 /* enquire */
 .enq{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,5vw,60px);align-items:center}
@@ -772,7 +774,7 @@ footer .mark{font:italic 400 19px/1.3 var(--fell);letter-spacing:0;color:var(--i
     <details>
       <summary>Publications and talks</summary>
       <ul class="pubs">
-        <li>Sabine, A. (2026). Holding: deep time, maps and making-with. How slower systems hold faster ones. <em>Themesis Strategic Salon</em>, Kauaʻi, Hawaiʻi, 16 December. <a href="https://claude.ai/artifact/6gADVT288VQbCvQdgnptFh" target="_blank" rel="noopener">Slides</a></li>
+        <li id="holding">Sabine, A. (2026). Holding: deep time, maps and making-with. How slower systems hold faster ones. <em>Themesis Strategic Salon</em>, Kauaʻi, Hawaiʻi, 16 December. <a href="https://claude.ai/artifact/6gADVT288VQbCvQdgnptFh" target="_blank" rel="noopener">Slides</a></li>
         <li>Sabine, A. (2026). Phase-gating across precision channels: Topological constraints on multi-channel belief update dynamics. In <em>Artificial General Intelligence (AGI 2026)</em>. Lecture Notes in Computer Science. Springer Nature (In press)</li>
         <li>Sabine, A. (2026). Thinking in Extremes. Coherence, Rupture, Regeneration: Conditions for Flourishing. <em>Thriving in the Extremes</em>, Conference on Complex Systems (CCS 2026). <a href="https://www.temporalgrammar.ai/Thinking_in_Extremes.pdf" target="_blank" rel="noopener">Slides (PDF)</a></li>
         <li>Sabine, A. (2026). FEP and Active Inference through the lens of Winnicott’s Potential Space. <em>6th Applied Active Inference Symposium</em>, Active Inference Institute, 12–13 November. <a href="https://www.youtube.com/watch?v=bjsMPDY0gtk" target="_blank" rel="noopener">Recording</a></li>
@@ -1172,6 +1174,10 @@ footer .mark{font:italic 400 19px/1.3 var(--fell);letter-spacing:0;color:var(--i
 </script>
 <script>
 (function(){var a=document.getElementById('talk');if(!a)return;a.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/bjsMPDY0gtk?autoplay=1&rel=0';f.title='Temporality, the FEP and Winnicott’s Potential Space';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;var d=document.createElement('div');d.className='talk';d.appendChild(f);a.parentNode.replaceChild(d,a);});})();
+</script>
+<script>
+(function(){function go(){var id=decodeURIComponent(location.hash.slice(1));if(!id)return;var el=document.getElementById(id);if(!el)return;var d=el.closest('details');if(d&&!d.open){d.open=true;setTimeout(function(){el.scrollIntoView({block:'center'});},60);}}
+  go();addEventListener('hashchange',go);})();
 </script>
 <div id="viewer" role="dialog" aria-modal="true" aria-label="A piece, shown on Honami" hidden>
   <div class="vbar"><img src="ball.png" alt=""><span class="vname">Honami</span><span class="vtitle" id="vtitle"></span><a id="vout" href="#" target="_blank" rel="noopener">Open in its own tab</a><button type="button" id="vclose">Back to Honami</button></div>
