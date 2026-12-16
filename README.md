@@ -37,6 +37,7 @@ showcase section is loaded from temporalgrammar.ai.
 | `ball.png`, `ball-lg.png` | The sphere beside the wordmark and the name. |
 | `violinist.jpg` | A picture used in the page. |
 | `papers/` | A separate small page of papers and recordings, served at `/papers/`. |
+| `holding/` | A self-hosted, read-only copy of the talk “Holding: deep time, maps and making-with” (slides, pictures and clips), served at `/holding/` and linked from Publications and talks. |
 | `LICENSE`, `MARK.md` | Ownership, and a note on the sphere as a mark. |
 | `.nojekyll`, `.gitignore` | Housekeeping. |
 | `README.md` | This file. |
