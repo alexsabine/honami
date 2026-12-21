@@ -1,0 +1,783 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[labelfont=bf,labelsep=space,font=small]{caption}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\captionsetup[figure]{name=Fig.}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\perm}[1]{#1}
+\DeclareMathOperator{\Inv}{Inv}
+\DeclareMathOperator{\Des}{Des}
+\newcommand{\bibent}{\par\noindent\hangindent=1.5em\hangafter=1}
+\newcommand{\stmt}[1]{\par\medskip\noindent\textbf{#1}\ }
+\newcommand{\prf}{\par\smallskip\noindent\emph{Proof.}\ }
+\hypersetup{pdftitle={Does the Eagle Know What Is in the Pit? Rulers, averaged journeys and the view from nowhere in a self-sorting array},pdfauthor={Alexander Sabine}}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Does the Eagle Know What Is in the Pit?\par}
+\vspace{0.6em}
+{\large Rulers, averaged journeys and the view from nowhere in a self-sorting array\par}
+\vspace{1.4em}
+{\large Alexander Sabine}\quad{\small ORCID \href{https://orcid.org/0000-0001-8462-2656}{0000-0001-8462-2656}}\par
+\vspace{0.3em}
+\href{mailto:alexander@activeinference.institute}{\texttt{alexander@activeinference.institute}}\par
+\vspace{0.6em}
+21 December 2026\par
+\end{center}
+
+\vspace{1em}
+\begin{center}
+\begin{minipage}{0.82\textwidth}
+\emph{Does the Eagle know what is in the pit?\\
+Or wilt thou go ask the Mole:\\
+Can Wisdom be put in a silver rod?\\
+Or Love in a golden bowl?}\par
+\vspace{0.2em}
+\hfill{\small William Blake, \emph{The Book of Thel} (1789), Thel’s Motto}
+\end{minipage}
+\end{center}
+
+\begin{abstract}
+\noindent Zhang, Goldstein and Levin reported that self-sorting arrays of numbers show \emph{delayed gratification}: they step away from the sorted state in order to gain later, and do so more when obstacles are added. I show that the backward steps exist on one ruler and not on another. On the global ruler, which counts every pair out of order (inversions), no move ever goes backward; on the local ruler used for the published score, which counts only neighbouring pairs (descents), moves can. A pre-registered reproduction on the authors’ own code finds that the published rise of the score with frozen cells does not reproduce on the code as published, that the score rises by 20\% while backward steps fall by 61\% when stuck cells are added, and that reordering the same moves changes the score sixfold. I argue that the reading lies in the choice of ruler. It is a choice and not a measurement collapse: both readings come from one log of swaps, and by Levin’s own counterfactual criterion the ruler is a cause of the reading. I then ask what happens when many local journeys are pooled. A short lemma shows that averaging routes never adds the distance a route travels beyond the direct line from start to end, its \emph{Surplus}, and removes it exactly where some routes rise while others fall. Exact counts show that the equal-weight average of every local journey from a reversed line never steps back, so that many Moles draw the Eagle’s road on the Mole’s own ruler, and that for six and seven elements the average is usually smoother than any route that can be walked. The Eagle so made depends on the weighting: under a random scheduler it rises once at five elements. The averaged journey is therefore both made and found, in Winnicott’s sense, and it offers an exact example of a Platonic-looking form that is produced here, downstream of histories, rather than received from elsewhere. I draw consequences for claims of emergence, for preference aggregation in AI alignment, for model collapse and for education, state predictions by which the readings could fail, and grade every claim as proved, counted exactly, sampled, exploratory or interpretive. All code and data are provided.
+
+\medskip
+\noindent\textbf{Keywords} self-sorting arrays; delayed gratification; measurement; emergence; averaging; sorting networks; situated knowledge; AI alignment; Winnicott; William Blake
+\end{abstract}
+
+
+\section{Introduction}
+
+\subsection{Thel’s question}
+
+William Blake engraved \emph{The Book of Thel} in 1789 and set four lines at its head. They ask whether the Eagle knows what is in the pit, or whether one must ask the Mole; and whether Wisdom can be put in a silver rod, or Love in a golden bowl (Blake, 1988). The questions are usually read as questions about standpoint and about mortality. The Eagle sees everything from above and knows nothing of the ground; the Mole knows the ground and sees nothing beyond its neighbours. The rod and the bowl are partly drawn from Ecclesiastes 12:6, “or ever the silver cord be loosed, or the golden bowl be broken”, where they are images of the body that dies. In the poem itself Thel, a shepherdess of the vales of Har who fears that she will fade unnoticed, consults a Lily, a Cloud, a Worm and a Clod of Clay, each of whom tells her that a life given to others is not lost. The Clod invites her to enter its house and see. She enters, hears a voice from her own grave plot asking why the senses are made as they are, and flees with a shriek back to the vales of Har.
+
+This paper uses the Motto as the frame for a narrow technical question and a broader philosophical one. The narrow question is whether a minimal computational system shows a cognitive competence, or whether the competence is in the ruler used to observe it. The broader question is what happens when many situated views from below are pooled into one view from above. I shall argue that the two questions have the same answer. A ruler is a silver rod: a chosen instrument into which we put what we take to be wisdom. An average is a golden bowl: a vessel into which many lives are poured, and from which a single form is drawn. Both are made by someone, and both then give results that anyone can check. Thel’s flight back to Har is what happens when the view from above is taken for a place where one could live.
+
+\subsection{The system and the claim}
+
+The technical object comes from recent work in diverse intelligence. Michael Levin and his colleagues look for problem-solving competence in systems far simpler than brains, and Zhang et al. (2025) applied the question to bubble sort, which puts a list in order by swapping neighbours that stand in the wrong order. They rewrote it so that each number acts for itself, called the result a self-sorting array, and reported competencies that were never written into the code. One was \emph{delayed gratification}, “the ability to temporarily go further away from a goal in order to achieve gains later in the process” (Zhang et al., 2025). The result has since become a showcase. It is one of the central examples in Levin’s argument that bodies and algorithms are pointers through which patterns ingress from a non-physical Platonic space (Levin, 2026a), and it was presented to a general audience in those terms in 2026.
+
+I show, with proofs that can be checked by hand and a study whose protocol was fixed in advance, that the backward steps on which the claim rests are present on one ruler and absent on another, and that the published score can move a great deal while the start, the end and the work stay fixed (Section 3.4). I then argue that the reading of a backward step is constituted by the choice of ruler. It is not detected by the ruler, as a faint competence might be detected by a sensitive instrument, and it is not produced by the act of observation in the way a quantum measurement is sometimes said to be. It is a choice, made before any run, whose consequences are then forced (Section 3.5).
+
+That much is a critique, and its first half has been made informally before (Section 2). The rest of the paper is constructive. If the reading lies in the ruler, the next question is what pooled readings look like. I prove that averaging routes never adds Surplus and removes it exactly where routes disagree in sign, and I count exactly that the equal-weight average of all local journeys from a reversed line is a road that never turns back. Many Moles, averaged, draw the Eagle’s road on the Mole’s own ruler. No Mole walks it. Which Eagle appears depends on how the Moles are weighted (Section 5). This gives the debate about Platonic forms an exact case: a form that is timeless in the sense that anyone can recompute it, that no history instantiates, and that is produced here, downstream of the histories it summarises (Section 7).
+
+\subsection{Standpoint, and why a reading is warranted}
+
+Since the argument is about standpoint, I should state mine. My first degree was in English literature and my first thesis was on Blake. I then trained and worked in psychology, child development and early childhood education, including sandplay, a therapeutic practice in which a person builds a world in a tray of sand from small figures, and in which an eagle on the rim of the tray can be the view from above that client and therapist look at together (Lowenfeld, 1979; Kalff, 2003). I came to the sorting arrays from that side, as someone who has spent years watching children find their own routes to the same end, and who has seen how a single chosen measure of progress can make a child’s detour look like failure or like strategy. Blake died on 12 August 1827. The year 2027 is his bicentenary, and this paper is offered in part as a contribution to it.
+
+A reading of a computational result through a poem and a psychoanalyst needs a warrant, and Winnicott supplies it. He distinguished a relation to external reality that is one of compliance, in which the world is something to be fitted in with, from \emph{creative apperception}, which he said more than anything else makes the individual feel that life is worth living (Winnicott, 1971). He also asked that one paradox be accepted rather than resolved: of the infant’s first treasured object, we agree never to ask whether the child conceived of it or found it presented from without (Winnicott, 1971). A measure is such an object. Someone chose to count neighbours; the count then produced numbers that anyone could check. To read those numbers as plain facts about the cells is compliance with the instrument. To read them as pure invention is solipsism. Creative apperception holds both, and that is the stance I take throughout: the ruler is made, its consequences are found, and the interesting results lie where the two meet.
+
+\subsection{Contributions}
+
+The paper makes six contributions.
+
+\begin{enumerate}
+\item \emph{The ruler result, made formal and reproducible.} On the global ruler every move removes exactly one inversion, so every route from a start makes the same exchanges in a different order, and any score built from the rises of a count is identically zero (Lemma A1). A pre-registered reproduction on the authors’ code shows what the local ruler did to the published score (Section 3.4).
+\item \emph{The location of the reading.} I argue that the reading of delayed gratification is constituted by the choice of ruler, distinguish this from detection and from measurement collapse, and show that it follows from Levin’s own counterfactual criterion of causation (Section 3.5).
+\item \emph{An averaging lemma for trajectories.} Averaging never adds Surplus and removes it exactly where trajectories disagree in sign; the amount removed at a step is twice the smaller of the mean rise and the mean fall (Section 5, Appendix A).
+\item \emph{Many Moles make an Eagle.} The equal-weight averaged local journey from the reversed line never steps back for every length up to eight, where there are about $4.9\times10^{13}$ routes; for six and seven elements the average is usually smoother than any walkable route; and the result depends on the weighting. I relate the equal-weight case to the literature on random sorting networks and state it as a conjecture (Section 5).
+\item \emph{Platonic space is right here.} The averaged journey is an exact example of a form that looks Platonic and is produced downstream of histories by pooling them. I use it to say what “who is in the room” and “widening the light cone” mean in exact terms (Section 7).
+\item \emph{Consequences and predictions.} I draw consequences for claims of emergence, preference aggregation in alignment, recursive training and education, and state predictions that could fail (Sections 8–11).
+\end{enumerate}
+
+The formal parts are elementary and I claim no mathematical novelty for them. The lemma rests on the triangle inequality, route counts are due to Stanley (1984), and the tracking results of Section 9 extend Kalman’s. What I claim is the joining. Throughout I keep apart what is proved, what is counted exactly, what is sampled, what is exploratory and what is interpretation, and Section 12 lists each. Most of the results first appeared in two essays deposited on Zenodo (Sabine, 2026a,b); the random-scheduler census, the pair chain of Result R3, Corollary 2 and Lemmas A10–A11 are new here; a companion manuscript developing the philosophical argument at greater length is under review. Code and data that recompute every number are provided with this paper (Appendix C).
+
+\section{Where the Debate Stands}
+
+\subsection{The sorting arrays and their critics}
+
+The published claim is specific. Delayed gratification is scored from the trace of a sortedness measure that compares each cell with its neighbour: each fall in sortedness is paired with the rise that follows, and the score is a ratio of the two. In cell-view bubble sort it climbs from 0.24 with no frozen cells to 0.37 with three, which the authors read as context-sensitive backtracking and not random wandering (Zhang et al., 2025). To my knowledge no peer-reviewed or arXiv paper has examined the claim. The ruler objection has been made in public in other forms: a code-level audit reports that the sorts take no backward steps on inversions and calls the result a metric artefact, and two essays call sortedness an observer-chosen statistic and note that every swap goes downhill on the global count.\footnote{The audits are software repositories and essays rather than published works: \url{https://github.com/craftlinks/levin-sorting-audit}; B. Kerr, ``Nowhere to hide'', Substack, 12 September 2026, \url{https://bretkerr.substack.com/p/nowhere-to-hide}; ``Auditing Michael Levin's Platonism'', Substack, \url{https://metameditations.substack.com/p/auditing-michael-levins-platonism}. Further independent audits are listed in Sabine (2026a). I claim no priority for the observation that the backward steps depend on the ruler.} The peer-reviewed literature has engaged Levin’s programme at the level of agency and cognition in general (DiFrisco and Gawne, 2025; Fábregas-Tejeda and Sims, 2025; Chirimuuta, 2026), not this result.
+
+\subsection{Metrics, observers and emergence}
+
+The closest precedent is in machine learning. Schaeffer et al. (2023) showed that the sharp “emergent abilities” of large language models (Wei et al., 2022) appear under discontinuous metrics such as exact-match accuracy and disappear under continuous metrics applied to the same model outputs, and that emergence can be manufactured in vision models by choosing a thresholded metric. The structure is the same as here: fixed outputs, a chosen metric, and a capacity that exists on one metric only. The complexity literature had already tied emergence to the observer. Crutchfield (1994) argued that detecting structure depends on the observer’s chosen model class; Ronald et al. (1999) proposed that the label “emergent” be conferred only where a designer, given full knowledge of the design, is surprised by what is observed; and Abrahão and Zenil (2022) formalised observation as mutual perturbation and showed that emergent algorithmic information depends on the observer’s formal knowledge. The present result is narrower and in one respect sharper. It needs no difference in the observer’s knowledge or capacity for surprise. One fixed log of swaps and a choice between two counts are enough.
+
+Levin himself does not hold that competence is simply in the cells. With Bongard he argues for an observer-dependent view in which the same events can be read as different computations (Bongard and Levin, 2023); with Chis-Ciure he treats problem spaces as observer-relative (Chis- Ciure and Levin, 2025); and in \emph{Ingressing Minds} each assessment of intelligence is described as, in effect, “an IQ test for the observer” (Levin, 2026a). The distinction I draw in Section 3.5 is therefore not between Levin’s view and observer-relativity. It is between two kinds of observer-relativity: one in which observers detect, more or less well, a competence that is there, and one in which the reading is constituted by a choice of instrument and there is nothing further to detect.
+
+\subsection{Platonic space and its alternatives}
+
+\emph{Ingressing Minds} proposes that bodies and algorithms are pointers through which patterns from a structured latent space enter physical history, yielding “free lunches”, competencies not paid for by design, selection or learning; the sorting arrays are one of its central examples, and it answers the objection that the code explains the behaviour by saying that machines also do things their algorithm does not specify (Levin, 2026a). Banu (2026) has formalised the structural core of the thesis in category-theoretic terms, with observer-indexed fibres. The nearest existing position to the one I defend is Dodig-Crnković’s cognitive Platonism, on which natural systems show objective regularities, cognitive agents abstract them into forms, and construction and discovery are compatible because a structure once built has consequences that are then found (Dodig- Crnković, 2025). Chirimuuta asks for a principled mark of the noncognitive and questions the step from a useful cognitive description to an actual cognitive property (Chirimuuta, 2026). In machine learning, Huh et al. (2024) propose that models trained on different data converge on a shared statistical model of reality, which they call Platonic, while conceding that the argument holds strictly only for lossless observations and that measured alignment is still weak. The averaging result adds a third option to ingression and abstraction: some Platonic-looking forms are manufactured downstream of histories by pooling them, and change with the pooling.
+
+\subsection{Aggregation in alignment}
+
+The alignment literature has found pieces of the averaging result in other forms. Feffer et al. (2023) analysed the proposal to average individuals’ preference models in the Moral Machine project and showed that a minority wins fewer contested cases than its share of the population, increasingly so as disagreement grows. Chakraborty et al. (2024) proved that a single reward model cannot represent diverse preferences. Social-choice treatments make the aggregation step explicit (Conitzer et al., 2024), pluralistic alignment asks models to keep a spread of views rather than a mean (Sorensen et al., 2024), and González Barman et al. (2025) argue for pluralism at each stage of feedback-based alignment. Feedback tuning reduces output diversity (Kirk et al., 2024), writing with a feedback-tuned model makes different writers’ essays more alike (Padmakumar and He, 2024), and recursive training on generated data loses the tails of the distribution (Shumailov et al., 2024), a loss avoided when real data are accumulated rather than replaced (Gerstgrasser et al., 2024). What the sorting array adds is an exact account, for trajectories, of which feature of the pooled histories is lost, namely their order, through the cancellation of opposite steps, and the finding that the pooled object can be smoother than anything a member could walk.
+
+\subsection{Where this paper stands}
+
+Three gaps are open, and this paper addresses each. The ruler critique of the delayed-gratification claim has no formal statement with exact results and a pre-registered reproduction. No work states, for trajectories, that averaging cancels exactly the steps that disagree in sign and can produce an object smoother than any member. And the debate on Platonic space lacks an exact example of a Platonic-looking form that is manufactured by pooling and changes with the pooling measure.
+
+\section{A Minimal Model}
+
+\subsection{The self-sorting array}
+
+A sorting algorithm is a procedure for putting a list in order. Bubble sort is among the simplest. In its textbook form a single controller passes along the list from left to right, compares each pair of neighbours, and swaps them if the larger stands on the left. It repeats the pass until a pass makes no swap, at which point the list is sorted. Every decision in the textbook version is taken by the controller, and the order of the swaps is fixed by the order of the passes.
+
+Zhang et al. (2025) removed the controller. In their \emph{cell-view} bubble sort each number sits in a cell of its own and follows the same local rule, changing places with a neighbour whenever the two stand in the wrong order. In their code each cell runs as a separate thread, so the order in which swaps happen is not set in advance and varies from run to run. They call such a line a \emph{self-sorting array}, and they offer it as a minimal model of what they call basal intelligence, a competence found in systems with no brain and no central control (Zhang et al., 2025). Their question is whether such arrays show competencies that were never written into the code.
+
+One competency they reported is \emph{delayed gratification} (DG), defined as “the ability to temporarily go further away from a goal in order to achieve gains later in the process” (Zhang et al., 2025). To measure it they needed a way of saying how far a line is from being sorted, and their score is built from that measure. Each time the measure gets worse by some amount, and then improves by some larger or smaller amount, the score records the improvement relative to the setback, and it averages these ratios over the run.\footnote{Precisely, each rise $b$ in the measure is paired with the fall $r$ that follows it, and the score is the mean of $(r-b)/b$ over such episodes (Zhang et al., 2025; Sabine, 2026a).} A high score therefore means that setbacks were followed by large recoveries. Anticipating the objection that a random walker also wanders away from its goal at times, the authors argued that DG must be shown in the presence of barriers. They added cells that are frozen in place, and they reported that the score rises with the number of frozen cells. The picture of what a barrier reveals goes back to William James, for whom the mark of mind is a fixed end reached by a varied path. Romeo, unlike iron filings drawn to a magnet, finds a way round the wall that separates him from Juliet (James, 1890, p. 7).
+
+The array is a good object for philosophy of technology. It is a fully specified technical system, small enough to be understood completely, to which its makers attribute something like a cognitive capacity, and the attribution turns entirely on measurement. “Going further away from a goal” needs a ruler before it means anything, and the next subsection shows that there are two natural rulers that disagree.
+
+\subsection{Two rulers}
+
+Take a line of $n$ elements, each a different number from 1 to $n$, standing in some order. Mathematicians call such an arrangement a permutation. A \emph{move} exchanges two neighbours that stand in the wrong order, the larger on the left. The sorted line, $1,2,\dots,n$, is the goal, and a \emph{route} is a sequence of moves that takes a starting line to the goal. Two natural rulers measure how far a line is from it. The global ruler counts every pair out of order however far apart; mathematicians call these \emph{inversions}, and I call this the Eagle’s ruler. The local ruler counts only neighbouring pairs out of order, called \emph{descents}; I call this the Mole’s ruler, and it is the count that the published DG score was computed on (Zhang et al., 2025).
+
+The two rulers behave differently. Every move lowers the Eagle’s count by exactly one, so on that ruler nothing ever goes backward (Knuth, 1998). Two consequences follow (Lemma A1). Every route from a given start to the sorted line has the same length, equal to the start’s number of inversions; and every route makes exactly the same exchanges, swapping each pair that starts out of order once and no other pair. \emph{The only freedom a route has is the order of its moves.} The Mole’s count, by contrast, can rise. Consider the line \perm{2413}. Three pairs are out of order, namely 2 and 1, 4 and 1, and 4 and 3, so the Eagle reads 3. Only one pair of neighbours is out of order, 4 and 1, so the Mole reads 1. That pair is also the only move open, and making it gives \perm{2143}. The Eagle now reads 2, because the pair 4 and 1 has been put right. The Mole now reads 2, because two pairs of neighbours, 2 and 1 and 4 and 3, are out of order. Two more moves finish the line, and over the whole journey the Eagle reads 3, 2, 1, 0 while the Mole reads 1, 2, 1, 0 (Fig. 1). On the Mole’s ruler the first move is a step away from the goal. Since no alternative was available, it cannot have been chosen, and it cannot be evidence of patience or of a strategy. The backward step is in the count, and the count was chosen by the observer.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.72\textwidth]{figs/fig1_surplus.pdf}
+\caption{The Surplus of a route. From the start \perm{2413} only one first move is open, and both routes that follow have the same counts. On the global (Eagle’s) ruler the count of pairs out of order falls by one at every move; on the local (Mole’s) ruler it first rises, and the shaded excursion is the Surplus, $S=2U=2$. From move 1 onwards the two counts coincide}
+\label{fig:surplus}
+\end{figure}
+
+\subsection{The Surplus}
+
+Call a route’s start A and its end, the sorted line, B. A photograph can hold both. What it cannot hold is the route between them. On any ruler, let the route’s \emph{travel} $C$ be the total of all changes in the count, its \emph{direct distance} $C^{*}$ the absolute difference between the count at A and at B, and its \emph{Surplus}
+\[
+S \;=\; C - C^{*} \;=\; 2U,
+\]
+where $U$ is the total of the upward steps. The second equality holds whenever the count ends no higher than it began, because everything that goes up must come down again (Lemma A2). In the example above, the Mole’s count goes 1, 2, 1, 0. Its travel is 1 + 1 + 1 = 3, its direct distance from 1 to 0 is 1, and its Surplus is $3-1=2$, which is twice its single rise of 1. The Eagle’s count goes 3, 2, 1, 0, with travel 3, direct distance 3 and Surplus 0. On the Eagle’s ruler every route has $S=0$. On the Mole’s, $S$ depends on the route.
+
+Because every route from a start makes the same moves, \emph{the Surplus of a route is a function of the order of its moves alone}. From the start \perm{2431} there are three routes. On the Mole’s ruler one of them reads 2, 1, 1, 1, 0 and never rises, so its Surplus is 0. The other two both read 2, 1, 2, 1, 0, rising once, so each has Surplus 2. The three routes make the same four exchanges and differ only in their order. Of the 719 unsorted starts of six elements, 577 have routes that differ in Surplus. From the reversed line \perm{654321} there are 292,864 routes, of which only 2,320 never step back on the Mole’s ruler. A and B are the same for both rulers; the Surplus is not.
+
+It belongs to a journey as seen on a ruler.
+
+The Eagle’s ruler is not therefore the view of the whole. It cannot tell one route from another, since all of them are the same straight descent on it. It is a ruler too, situated in its own way, and its smoothness is bought by indifference to order. I return to this in Section 6. Table 1 collects the terms used in the rest of the paper.
+
+\begin{table}[t]
+\centering\small
+\caption*{\textbf{Table 1} Terms used in this paper}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.28\textwidth}>{\raggedright\arraybackslash}p{0.64\textwidth}@{}}
+\toprule
+Term & Meaning\\
+\midrule
+Line, element & An arrangement of the numbers 1 to $n$, each appearing once. The numbers are the elements (cells in the original study)\\
+Move & An exchange of two neighbours that stand in the wrong order\\
+Route & A sequence of moves from a starting line A to the sorted line B\\
+Global (Eagle’s) ruler & The number of pairs out of order, however far apart (inversions). It falls by one at every move\\
+Local (Mole’s) ruler & The number of neighbouring pairs out of order (descents). It can rise\\
+Rise, backward step & A move at which a count goes up\\
+Surplus & The distance a route travels on a ruler beyond the direct distance from A to B, equal to twice its total rise\\
+Averaged journey & The count after each move, averaged over all routes from a start\\
+DG score & The published delayed-gratification score, built from rises and falls of the local count\\
+Frozen cell & A barrier cell that does not act. A \emph{pushable} one can be moved by a neighbour, a \emph{stuck} one cannot\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{What the ruler did to the score}
+
+Sabine (2026a) tested the published DG result in October 2026, in a study whose protocol, analysis code and predictions were fixed before the runs were made. The study used the original authors’ published code and scorer, with 100 runs of 100 cells in each of sixteen conditions. The conditions crossed cell-view with textbook left-to-right bubble sort, frozen cells that either could be pushed aside by an active neighbour (as in the published code) or could not move at all (a documented one-line variant), and zero to three frozen cells. I call these \emph{pushable} and \emph{stuck} frozen cells. The original paper defines both kinds of frozen cell but does not say which produced its delayed-gratification table (Zhang et al., 2025, Glossary and Fig. 7). Three predictions were registered in advance. They were that every swap removes exactly one inversion and that the Surplus identity holds (P1); that the published rise of DG with frozen cells would not reproduce on the code as published (P2); and that a textbook sort with stuck cells, which has no cell-level policy at all, would nonetheless show a rising score (P4).\footnote{A secondary prediction, P3, concerned a corrected version of the statistic and is not used here. The study’s protocol and per-run records are archived with Sabine (2026a); the reanalysis in this paper uses only those records.} All three held. Every one of the 3,052,978 recorded swaps removed exactly one inversion. With pushable cells the score was flat (0.393 with no frozen cells, 0.391 with three). With stuck cells a plain textbook sort showed a rise from 0.083 to 0.211.
+
+The most telling comparison was made after the protocol was fixed and is therefore exploratory. In the cell-view sort with stuck cells, as stuck cells were added from none to three, the published score rose by 20\% (0.387, 0.412, 0.430, 0.465) while the mean number of backward steps per run fell by 61\% (626, 407, 294, 243). With even one stuck cell no run ended sorted, and the mean work fell from about 2,466 moves to 975. By James’s criterion these runs are the filings and not the lover, because none of them gets round the wall. One discrepancy remains unexplained. With no frozen cells the reproduction gives a score of about 0.39, whereas the original paper reports 0.24. I do not build on the published level.
+
+Two further results bear on the ruler. Since every route from a start makes the same number of moves, three choosers that select among legal moves in different ways can be compared on the same 200 lines of 100 elements. All three make 2,490 moves, and all three finish. A chooser that prefers moves lowering the Mole’s count takes 337 backward steps and scores 0.070; a random chooser takes 628 and scores 0.378; a chooser that prefers moves raising the count takes 323 and scores 0.414 (Sabine, 2026a). The score moves sixfold with no change in work or outcome, and the highest score goes with the fewest backward steps. And the instruction “never let the measure get worse” forbids nothing on the Eagle’s ruler but more and more on the Mole’s. The share of lines that can finish without a single rise falls from about 92\% for four elements to 25\% for nine, and with a hundred elements a chooser obeying the rule finished none of 200 lines. These are illustrations of Goodhart’s and Campbell’s warnings that a measure used as a target stops measuring (Goodhart, 1975; Campbell, 1979), and they happen with nobody cheating. Independent audits reached overlapping conclusions about the DG result, and no priority is claimed for this part of the argument.\footnote{The audits are public software repositories rather than published works; they are listed in Sabine (2026a).}
+
+What happened here has a familiar philosophical shape. Winnicott asked that the paradox of a child’s first treasured object be held rather than resolved. We agree never to ask whether the child conceived of it or whether it was presented from without (Winnicott, 1971, p. 12). A measure is such an object. Someone decided to count neighbours, a reasonable decision; once the count was running, its output was received as a fact about the cells, and the half of the paradox that says “we made this” was dropped. The DG score is real and reproducible, and in that sense found; it is also made, by the choice of ruler. Holding both halves is the discipline the rest of this paper asks for, and the same paradox will return with the averaged journey.
+
+\subsection{The reading lies in the choice of ruler}
+
+Where, then, is the delayed gratification? Three answers are available, and the model separates them cleanly.
+
+The first answer is that it is in the cells: the array really does step back in order to gain later, and the score detects this. The model rules this out as stated. Every route from a start makes exactly the same exchanges, and on the global ruler every one of them is a step forward (Lemma A1). Nothing a cell does can be a step back on that ruler, and from 2413 the one move available is a step back on the other. A step that could not have been otherwise cannot be evidence of patience.
+
+The second answer is that it is in the observer, in the way that a faint signal is in a noisy instrument: observers differ in how well they detect a competence, and the local ruler happens to be sensitive enough to see it. This is the observer-dependence of Levin’s own framework, in which a system’s competence “reflects the agency that some observer has been able to detect” and is easy to under-estimate when observers are limited (Levin, n.d.). On that view the global ruler would be a blunter instrument that misses something real. The model rules this out too. The global ruler misses no exchange. It registers every one, exactly, as a fall of one; what it does not record is which pair was exchanged. What it does not register is a rise, because on that count there are none. There is no residue that a finer instrument could recover.
+
+The third answer is the one I defend. The reading is constituted by the choice of ruler. Someone decided to measure progress by counting neighbours. That choice was made before any run, it is not a property of the cells, and it is not produced by the act of watching. Once made, its consequences are forced: the rises occur where they occur, the score takes the value it takes, and anyone can recompute it. The reading is real and reproducible, and in that sense found. It is also made, by the choice of instrument. This is the made-and-found structure that Winnicott asked us to hold, and here it can be held exactly.
+
+Two features of the model make the third answer more than a philosophical preference.
+
+\emph{It is not a measurement collapse.} In discussions of observer-dependence it is tempting to borrow the language of quantum measurement, in which observing is said to bring one outcome into being. Nothing of the kind happens here. Both readings are taken from one and the same log of swaps, at the same time, without disturbing the array. The run is one thing; the rising Mole count and the falling Eagle count are two readings of it, and they coexist. The choice of ruler selects a description, not an outcome.
+
+\emph{It follows from Levin’s own criterion of causation.} Levin has written that “A causes B iff tweaking A would have caused B to be different”, citing Pearl’s counterfactual account (Levin, 2026b). Apply the criterion to the reading of delayed gratification. Tweak the ruler, from descents to inversions, holding every swap fixed: the backward steps vanish and the score is identically zero. Tweak the order of the same moves, holding the start, the end and the total work fixed: the score moves sixfold (Section 3.4). Tweak the cells’ policy from cell-view to a textbook pass with no cell-level policy at all: the score still rises with stuck cells. By the criterion Levin proposes, the ruler and the order of moves are causes of the reading. Nothing on the list requires a pattern to arrive from elsewhere.
+
+This does not show that sorting arrays have no interesting properties, and it does not touch the clustering of mixed algotypes, which I have not studied. It shows that this capacity, inferred from rises and recoveries of a local count, is a property of the count before it is a property of the array. The general lesson, which Section 11 turns into a principle, is that wherever a capacity is attributed to a system on the strength of setbacks and recoveries, a second ruler should be consulted before the capacity is credited.
+
+\subsection{Computation and use of AI tools}
+
+All counts over routes are exact. Small cases were enumerated route by route; larger ones were computed by dynamic programming over the lines reachable from a start, which allows averaging over all $4.9\times10^{13}$ routes of the reversed line of eight without listing them (Lemma A6). The smallest and largest Surplus of a start were found by the same method. Route counts were checked against Stanley’s formula (Lemma A4). Results for long lines were sampled with a random scheduler using fixed seeds, with bootstrap intervals over starts. The October 2026 records were reanalysed from the per-run files of the earlier study (Sabine, 2026a); that reanalysis was not planned in advance. The tracker formulas of Section 9 were checked against simulation, and a second script recomputes the results under the random scheduler, the record of spread at each move and the tracking results of Section 9. Python code that recomputes every number and figure, together with the data, is provided with this paper (Appendix C); the three choosers and the “never worse” shares of Section 3.4 are recomputed by the pipeline of Sabine (2026a), which is included.
+
+Two large language models were used in this work, Anthropic’s Claude Fable 5.2 and OpenAI’s GPT-6.3 Astra. Both models were used to run the sorting experiments, to process the records, and to help compile and draft the text. Claude Fable 5.2 wrote the code provided with this paper, which is given as written, and assisted with the literature search, the assembly of this version and its checks. No AI system is an author. The author checked the proofs and the computations and is responsible for every claim.
+
+\section{What Can Be Copied and What Cannot}
+
+Hand someone a photograph of the line before and after, and you have given them everything a digital computer needs to check the work. You have not given them the walk. You could add a log of every swap, and they could replay it move for move; but what you have handed over is then a map of the walk. Tim Ingold distinguishes \emph{transport}, in which a traveller is carried from point to point and only the points matter, from \emph{wayfaring}, in which the traveller lives along the line (Ingold, 2007, ch. 3). The Surplus, I suggest, is the difference between the map that passes from one person to another and the path that is lived.
+
+Computer science has recently given this difference a name. Hinton’s immortal computation is computation whose results do not depend on the physical particulars of the machine that runs it. The same program gives the same answer on physically different machines, and a trained network’s weights, the numbers it has learned, often billions of them, can be copied to any number of machines. The price is that every component must be held to a standard, which costs energy. Mortal computation would instead exploit the particular analogue properties of one piece of hardware, run on very little power, and produce knowledge that could leave that hardware only by teaching, as when a new network is trained to match an old one’s outputs, the procedure Hinton and colleagues had earlier called \emph{distillation} (Hinton, 2022; Hinton et al., 2015). Ororbia and Friston (2023) have set mortal computation inside the free-energy account of living systems. Kleiner (2024) has given it a formal definition, on which a computation is immortal if it can be built by joining a fixed set of reference computations, and mortal if it cannot. The idea has moved quickly into debates about machine consciousness, where Anil Seth’s case for biological naturalism (Seth, 2026) has drawn replies that turn on mortality itself (Hohwy, 2026; Friston, 2026), and where Milinkovic and Aru (2026) argue that in living systems the algorithm cannot be separated from its substrate. On the engineering side, physical neural networks trained in place must contend with variation between nominally identical devices, which is mortality met as a nuisance (Momeni et al., 2025).
+
+The journey from A to B in the sorting array has the same two parts. A and B are immortal in Hinton’s sense. They can be photographed and copied; every ruler agrees on B; and the Eagle’s law, that each move removes one inversion, holds on every route and every machine. The Surplus is mortal. It cannot be read from A and B, it changes when the order of moves changes, and it belongs to one journey as seen on one ruler.
+
+Two cautions keep this honest. First, \emph{copy} has two senses, and they correspond to Kleiner’s distinction between epistemic and ontic readings of mortal computation (Kleiner, 2024). In a weak sense a thing cannot be copied if it cannot be worked out from what is given. In a strong sense it cannot be copied if it cannot be separated from the body that carries it. The sorting array shows the weak sense exactly. The route cannot be recovered from A and B, because many routes share the same A and B. It does not show the strong sense, because a log of swaps is ordinary data and can be copied like any other. Second, it follows that the \emph{record} of a Surplus can be copied, and is then a map. The Surplus as lived cannot, and the model says nothing directly about living; that further step is an interpretation, and I mark it as one whenever I take it.
+
+Even so, the weak sense is enough to do philosophical work. It identifies a class of facts about a process that are invisible in its specification and its output and are determined only by its history; it shows that such facts can be large, since from the reversed line of six the Mole’s Surplus ranges from 0 to 10 across routes with identical A and B; and it shows that a measure built on them, like the DG score, can move a great deal while start, end and total work stay fixed. The question for the rest of the paper is what happens to such facts when histories are pooled.
+
+\section{The Averaged Journey}
+
+\subsection{A small example, then every route of six elements}
+
+Averaging journeys is simplest to see on the three routes from \perm{2431}. Their Mole counts were 2, 1, 1, 1, 0 for one route and 2, 1, 2, 1, 0 for the other two. Average them move by move, giving each route the same weight. At the start all three read 2, so the average is 2. After one move all read 1. After two moves one reads 1 and two read 2, so the average is $(1+2+2)/3\approx1.67$. After three moves all read 1, and at the end all read 0. The averaged journey is therefore 2, 1, 1.67, 1, 0 (Fig. 2a). It still contains a bump, because at the second move two routes rise while the third stays level, and nothing pulls the average down. Its Surplus is 1.33, which equals the mean of the three routes’ Surplus, $(0+2+2)/3$. In this small case averaging has lost nothing. The next case shows what happens when routes rise at different moments.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig2_averaged.pdf}
+\caption{Averaging routes keeps the moves and erases their order. \textbf{a} The three routes from \perm{2431}, two of which share a line on the local ruler; their average keeps a bump, because at move 2 two routes rise and the third stands still. \textbf{b} All 292,864 routes from \perm{654321}. Circle area shows the share of routes at each local count after each move. The averaged local journey (diamonds) never steps back and is walked by no route; the global count (squares, dashed) is the same for every route}
+\label{fig:averaged}
+\end{figure}
+
+Start six elements in the reversed order \perm{654321}. There are 292,864 routes to the sorted line, a number first counted by Stanley (1984) for a different purpose (Lemma A4). Every route makes the same fifteen moves; the only freedom is their order. On the Eagle’s ruler all routes are one straight line. On the Mole’s there are 5,117 distinct paths, with Surplus from 0 to 10 and a mean of 4.84.
+
+Now average the Mole’s count over all routes, move by move, giving each route the same weight. The result is the line marked with diamonds in Fig. 2b. It falls 5, 4, 3.50, 3.21, 3.00 and so on to 0, and it never rises. Its Surplus is zero. No route walks it, since at some move every route is at least half a step away from it.
+
+The same holds from the reversed line of every length that could be computed. For three to eight elements the routes have a mean Surplus of 0, 1.00, 2.61, 4.84, 7.68 and 11.13, while the averaged journey, with every route given the same weight, has Surplus exactly zero every time. I state the general case as Conjecture C1, verified for $n\le8$, where eight elements have about $4.9\times10^{13}$ routes. The averaged journey from the reversed line is also symmetric, in that its readings at the $k$th move from the start and the $k$th from the end always add to $n-1$ (Lemma A7).
+
+So one can say exactly what averaging did here. It kept the moves and erased their order. What it produced has the Eagle’s shape, a road that never turns back, drawn on the Mole’s ruler, and it is a road that no route takes. This is the sense of the paper’s title.
+
+\subsection{Why it happens}
+
+The mechanism is a short lemma, proved as Lemma A5 in Appendix A. In words, it says that the average of many journeys travels no further than the journeys do on average, and that the shortfall arises only at moments when some journeys go up while others go down. Stated formally, with $\E$ for the weighted average over the collection, it reads as follows.
+\begin{quote}
+\textbf{Averaging lemma.} Let a collection of sequences share their first and last values, and let $m_k$ be their weighted mean at step $k$. Then the mean Surplus of the sequences exceeds the Surplus of the mean sequence by
+\[
+\textstyle\sum_k\bigl(\E|\Delta_k|-|\E\Delta_k|\bigr)\;\ge\;0,
+\]
+where $\Delta_k$ is a sequence’s step at $k$; and the $k$th term is zero if and only if the steps at $k$ do not take both signs.
+\end{quote}
+
+The proof takes a paragraph. Because the sequences share their endpoints, they and their mean have the same direct distance, so the difference in Surplus is the difference in travel. The travel of the mean is the sum of the absolute values of the mean steps, and by linearity each mean step is the mean of the individual steps; the expected travel is the sum of the means of the absolute steps. The absolute value of a mean is never more than the mean of the absolute values (the triangle inequality), with equality exactly when the values being averaged do not have opposite signs. Summing over steps gives the result.
+
+Averaging can therefore never add Surplus. More usefully, it removes Surplus at exactly those moments when some trajectories are rising while others are falling, and only then. Where all routes move the same way at the same moment, the average keeps the movement. Where they disagree in sign, it cancels. Routes that merely stand still at that moment do not cancel a rise; they only dilute it. That is why the routes from 2431 keep their bump in Fig. 2a. At the second move two routes rise and the third stands still, so nothing cancels the rise.
+
+This is a statement about synchrony. What survives averaging is what happens at the same time across most trajectories. Stumbles that each trajectory takes at a different moment, while others are moving forward, cancel from the average however real each was. A collective summarised by its mean keeps exactly what its members go through in step. Section 10 builds on this.
+
+\subsection{Every start}
+
+The reversed line is special, and its symmetry helps the stumbles to cancel. Averaging the routes of every start of up to seven elements, 5,900 starts in all, shows how general the effect is (Table 2 in Appendix A; Fig. 3). Averaging never adds Surplus, as the lemma requires. Over the starts where some route steps back, the averaged journey keeps on average 75\% of the routes’ mean Surplus for four elements, 51\% for five, 32\% for six and 19\% for seven. For seven elements it erases the Surplus completely in a quarter of such starts (1,214 of 4,788).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\textwidth]{figs/fig3_every_start.pdf}
+\caption{Every start, every route, counted exactly. Circles show the mean share of the routes’ Surplus that the averaged journey keeps, over starts in which some route steps back (4,788 starts for $n=7$). Triangles show, among starts in which every route must step back at least once (2,603 for $n=7$), the share in which the averaged journey is nonetheless smoother than the smoothest walkable route}
+\label{fig:everystart}
+\end{figure}
+
+The second series in Fig. 3 is the result I find most striking. For many starts every route has to step back at least once, so there is a Surplus that no order of moves can avoid. One might expect the average to keep at least that much. It does not. For seven elements, in 2,410 of the 2,603 starts in which every route must step back, about 93\%, the averaged journey is smoother than the smoothest route that can actually be walked. Every route must stumble, and the average stumbles less than any of them, because the routes stumble at different moments.
+
+The United States Air Force met the same object in space rather than time. Gilbert Daniels took ten body measurements of 4,063 airmen and asked how many were average on all ten, taking the middle 30\% of each measurement as average. None was (Daniels, 1952). A cockpit built for the average pilot would fit no pilot. As Todd Rose tells the story, the remedy was not to train pilots to fit the average but to build seats and controls that adjust, fitting the cockpit to the pilot (Rose, 2016). The averaged journey is Daniels’s average man in time. It is built from every route, walked by none, and smoother than any route that can be walked.
+
+\subsection{The Eagle is made: weighting and random sorting networks}
+
+The reversed-line result deserves a precise statement, because it is where the Mole becomes the Eagle and because it connects to an existing body of mathematics. A route from the reversed line $n\,(n-1)\cdots1$ to the sorted line is a shortest path between the two in the graph of adjacent transpositions, which combinatorialists call a \emph{sorting network} or a reduced word of the longest permutation. Stanley (1984) counted them, and Edelman and Greene (1987) gave the bijection with standard Young tableaux of staircase shape that explains the count. Choosing one route uniformly at random gives a \emph{uniform random sorting network}, an object with a substantial literature: Angel et al. (2007) made striking conjectures about its shape from simulation, Dauvergne (2022) proved that the trajectories of individual elements converge to sine curves, and Angel et al. (2019) found its local limit. The equal-weight averaged Mole journey of this section is exactly the expected number of descents at each time along a uniform random sorting network. Conjecture C1 is therefore a statement about that object: the expected descent count never increases along the network. Lemma A7 gives its symmetry, the readings at the $k$th move from each end summing to $n-1$; monotonicity is checked for every $n\le8$ and open beyond. The global-limit results seem the natural route to an asymptotic proof, and a counterexample at larger $n$ would be equally informative.
+
+The equal weighting is a choice, and the result depends on it. The cell-view array does not choose uniformly among routes. A process that, at each step, picks one of the available moves at random weights a route by the product of the reciprocals of the numbers of moves available along it, and so favours routes through lines with few options. Under that random scheduler the averaged journey from the reversed line of five rises once, by a small amount, with averaged Surplus $1/27$ (Result R2). The Eagle that the Moles draw is a different Eagle under a different weighting. The broader phenomenon survives the change: averaging still never adds Surplus at any start, as the lemma requires, and the average is smoother than every walkable route in 58\%, 87\% and 96\% of the forcing starts of five, six and seven elements, slightly more often than under equal weights.
+
+This is the made half of the averaged journey, and it matters for everything that follows. The view from above that averaging produces is exact once a weighting is chosen. Which view it is depends on who is counted and how much. That is the formal content of the question “who is in the room?”.
+
+\subsection{What dilutes in long lines and what remains}
+
+Exact counts stop at seven or eight elements. To see longer lines, random starts of 10, 25, 50, 100 and 200 elements were each sorted many times by a random scheduler, which at each step exchanges a uniformly chosen out-of-order neighbouring pair (Result R4). Every route from a start makes the same number of moves; only the order differs.
+
+Fig. 4a shows the first half of the answer. The spread of the Surplus across routes of one start is about 27\% for ten elements, 9.7\% for 25, 5.3\% for 50, 2.8\% for 100 and 1.6\% for 200. A long journey averages over its own many moments, and the order decides less and less of its total. The fall is roughly in proportion to $1/n$, as one expects when successive steps are only weakly dependent; the rate is observed, not proved. In a line of a hundred, across the sampled orders, the Surplus typically lands within about 3\% of the same value, close to half a step per move.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig4_same_start.pdf}
+\caption{Same start, many routes, under a random scheduler. \textbf{a} The spread (coefficient of variation, CV) of the local Surplus across routes of one start falls roughly as $1/n$, that is as one over the square root of the number of moves; 8–12 starts of 200–400 routes for each length. \textbf{b} The share of run-to-run variance in Surplus due to the order of moves rather than the start, with 95\% bootstrap intervals over starts; 40 starts of 100 routes for each length}
+\label{fig:samestart}
+\end{figure}
+
+Fig. 4b shows the second half. Between runs, the share of the variance in Surplus due to order rather than start stays between about a seventh and a quarter. It is 23\%, 15\%, 20\% and 14\% for 25 to 200 elements, with intervals between about 11\% and 33\%. It may be falling slowly, but it is not vanishing. In a long journey, then, the Surplus is mostly fixed by where one started; among journeys that start in similar places, a stable fraction of what distinguishes them is the order in which things happened. The order-dependent part is small beside the whole and real in what distinguishes one journey from another. For comparison, a textbook left-to-right pass lands between the 21st and 42nd percentile of the random routes from the same start.
+
+That group curves can misdescribe every individual is an old lesson. Estes (1956) showed that a learning curve averaged over subjects can have a form that no single subject’s curve has. Developmental psychology has argued about this shape of problem under the name of ergodicity. Peter Molenaar argued that averages across people describe a person only when the process is ergodic, when the average over many people equals the average over one person’s time, and that most human development is not (Molenaar, 2004). Esther Thelen and Linda Smith showed how smooth group curves hide the jumps of individual children (Thelen and Smith, 1994), and the U-shaped course of children’s irregular past tenses (\emph{went}, then \emph{goed}, then \emph{went} again) is a backward step that disappears from any averaged curve when children take it at different ages (Marcus et al., 1992). The sorting array adds a case that can be computed exactly, and it says which feature of the histories the average loses, namely their order, through the cancellation of opposite steps. The result is an average that is not merely untypical but smoother than any history that could occur. Growth charts and milestone norms are averaged journeys of this kind.
+
+\subsection{The October records, read again}
+
+The per-run records of the October 2026 study allow three further checks (Table 3 in Appendix B), all exploratory. First, the Mole steps back at nearly the same rate in every condition, between 0.24 and 0.26 rises per move, whether cells act for themselves or follow textbook passes, whether frozen cells are stuck or pushable, and whatever their number. The 61\% fall in backward steps when stuck cells were added came from the fall in work. The walls did not change how anyone walked; they shortened the walk. Second, within a condition the published score does not track backward stepping. In the cell-view runs the correlation between score and rises per move lies between $-0.31$ and $+0.28$; in the textbook sorts it is negative, between $-0.40$ and $-0.92$, so the runs that step back least score highest. Third, a run’s Surplus follows its amount of work closely, with correlations from 0.63 to 0.99. This is the dilution of Fig. 4 seen from the other side. With frozen cells most runs never reach the sorted line (all runs with stuck cells, and 431 of the 600 runs with one or more pushable cells), so their Surplus is taken along a walk that stops short of B; it is still travel minus direct distance, but such a walk is not a route in the sense of Appendix A.
+
+\section{The God Trick, Mechanised}
+
+The phrase “view from nowhere” is Thomas Nagel’s, for the aspiration to an objective standpoint detached from any particular perspective (Nagel, 1986). Haraway’s criticism of that aspiration is that it is a trick. It claims to see everything from no position, and in practice it disguises a very particular position as universal (Haraway, 1988). Against it she asked for situated knowledges, partial perspectives that say where they stand and are accountable for it. Her argument was not a licence for relativism. Situated views can be better or worse, and they can be joined; what they cannot do is pretend to have no location.
+
+The sorting array shows one way the trick can be performed, and the way is instructive because it involves no deception. Each Mole route is situated, with one line, one order and one set of stumbles. Average enough of them and what appears has the smoothness of the view from above. It looks like the Eagle’s knowledge, and it was made entirely from the Mole’s. Put in a sentence, \emph{averaging enough situated views yields a view that is exact, shared, smoother than any of them, and held by no one.} It never adds a stumble (the averaging lemma), and it is often smoother than any walk that can be taken (Result R1).
+
+It matters what kind of object this is. The averaged journey is not false. It is an exact mathematical object, the same for anyone who computes it, and in that sense it is found. It is also made, since it exists only because someone chose to average and chose a weighting; under a different measure on routes it would be a different line. It is a form that no one lives. This is the made-and-found structure of Section 3.4 in a new place, and the discipline is the same. Both halves must be held. The danger is not the object but the slide from “this is the exact average of the trajectories” to “this is how the trajectories go”. Blake’s marginal note to Reynolds, “To Generalize is to be an Idiot” (Blake, 1988, p. 641), is harsher than the result warrants, but it names the slide. The general, taken for a particular, erases the particulars it was made from. “Art \& Science cannot exist but in minutely organized Particulars”, he wrote elsewhere (Blake, 1988), and the averaging lemma says exactly which particulars a mean will not organise, namely those taken out of step.
+
+The relation between map and territory gives a second way to say this. Korzybski’s maxim warns against confusing a representation with what it represents (Korzybski, 1933), and Gregory Bateson made the warning epistemological. What gets onto a map is difference, “a difference which makes a difference” (Bateson, 1972). An honest map can still be false to every territory if it is an average of territories. Averaging is precisely the operation that removes difference, and the averaged journey shows which differences it removes. It removes the stumbles that made each route a route. A map of this kind is not wrong about the country as a whole. It is wrong about every walk through it.
+
+Rangel Teixeira (2026) has recently argued in \emph{Philosophy \& Technology} that ideal theories of justice in AI ethics rely on the fiction of a judge who stands outside social relations. She takes Haraway’s god trick as the name of that fiction and calls instead for situated moral inquiry. The present result is complementary. That argument treats the god trick as a standpoint that theorists assume. The sorting array shows it can also be an artefact that procedures produce. A view from nowhere need not be presupposed by anyone; it can be computed from views from somewhere by a perfectly representative average, and then encountered as if it had been there all along. That makes it harder to resist, because nobody has claimed it, and the usual question, whose standpoint is being universalised, has no answer. The right question is instead which differences the procedure cancelled.
+
+There is a social version of the same object. A norm built honestly from real lives can be one that no real life meets. Pressure to conform to it is then pressure towards something impossible, and each person may fall short in private while believing that others do not. Social psychologists call the last part \emph{pluralistic ignorance}. In a classic study, students who each privately doubted their campus drinking culture assumed that everyone else was comfortable with it (Prentice and Miller, 1993). The averaged journey supplies a mechanism for such norms that needs no lie and no selection. Honest averaging is enough.
+
+\section{Platonic Space Is Right Here}
+
+The averaged journey bears on the current debate about Platonic forms more directly than its origin in a sorting toy might suggest, because it has every property that is usually offered as a mark of the Platonic. It is exact. It is the same for anyone who computes it, on any machine, at any time. It is not instantiated by any of the particulars from which it was made: no route walks it, and for most forcing starts of six or seven elements no route could. It is also more orderly than any of them, a road that never turns back drawn on a ruler on which every actual route stumbles. If one met it without knowing how it was produced, it would be natural to say that the routes approximate it, that it is the form towards which they tend, and that it must have come from somewhere other than the routes.
+
+We do know how it was produced. It was computed from the routes, after them, by pooling them under a chosen weighting. It generates none of them. Ingold’s phrase fits exactly: the pattern comes after the paths (Ingold, 2010). This is the sense in which I say that Platonic space is right here. I do not deny that the averaged journey is real, nor that its properties are discovered rather than decreed; Lemma A7 was found, not chosen. I deny that its reality requires a separate realm from which it ingresses. It is what the pooled past looks like from the present, and it is as much in the world as the routes are. Blake put the same view in a line I take as exact: “All things acted on Earth are seen in the bright Sculptures of Los’s Halls \& every Age renews its powers from these Works” (Blake, 1988). The halls hold what was acted, and each age draws on them. Nothing has to arrive from outside.
+
+Three distinctions keep the claim precise. The array exhibits a mathematical necessity, that every move removes one inversion on every route; a particular history, which of the 292,864 routes from the reversed line of six was walked; and a pooled form, the averaged journey. Proposals of ingression tend to treat the first and the third as one kind of thing and to attribute both to a separate space (Levin, 2026a); claims that different learning systems converge on a “Platonic” representation invite the same question, since part of what converges may be a pooled form of this kind (Huh et al., 2024). The array shows how the third is produced from the second under a choice of weighting, and it needs no further existence claim for either. The strongest objection is that a history can be the discovery of a timeless fact, and I accept it for the first kind of thing. The question I put to proposals of ingression is narrower: before saying that a form came from elsewhere, ask what averaging did to the histories that went in, and whether the form survives a change of ruler and of weighting. The averaged journey fails the second test, which is why it is informative.
+
+The result also gives content to two phrases that circulate in this debate.
+
+\emph{Who is in the room.} An averaged form is a function of which histories were pooled and with what weight. Change the population or the weighting and the form changes, sometimes qualitatively, as the reversed line of five shows under the random scheduler (Section 5.4). A form presented as the shape of reality may be the shape of the histories that happened to be counted. The question is not whose standpoint has been universalised, since an average has no standpoint, but whose route was poured into the bowl, and at what weight.
+
+\emph{Widening the light cone.} Levin’s cognitive light cone is the spatiotemporal extent of the goals a system can pursue. One natural reading of “widening” it, for a collective, is to bring more histories into the pool. The lemma says what that does under averaging: whatever routes are added, the average never has more Surplus than its routes have on average, and it gains smoothness wherever the new routes stumble at different moments from the old. Widening by averaging therefore makes the collective view smoother and more Eagle-like, and erases precisely the out-of-step experience that the new members brought. Widening by meeting, in which routes are kept whole and brought into contact at their edges, keeps the difference and so keeps the information (Section 10). The two are not variants of one operation. They lead in opposite directions.
+
+Finally, the made-and-found structure is what makes the position stable rather than merely deflationary. To say that the form is only made would be to deny that anything is discovered when the averaged journey turns out never to rise, which is false. To say that it is only found would be to forget that a different weighting finds a different form, which is also false. Winnicott’s paradox, held rather than resolved, is exactly the right epistemic attitude to such objects, and the creative apperception he valued is the capacity to meet them as both.
+
+\section{Consequences for AI}
+
+The model is a toy, and the consequences I draw are readings, not theorems. But the operation the lemma describes, averaging trajectories that share their start and end, is close to several operations at the centre of current AI practice. In each case the lemma tells us what to look for.
+
+\subsection{Weight averaging and the price of pooling}
+
+Pooling by averaging is not only Hinton’s thought experiment, in which thousands of copies of one model pool what they learn by averaging their weight changes (Hinton, 2024). Federated learning trains copies of a model on separate data and combines them by averaging their weights (McMahan et al., 2017); “model soups” average the weights of several fine-tuned copies of one pretrained model (Wortsman et al., 2022). These methods work, but under a condition that the averaging lemma makes intelligible. Two networks can be averaged weight by weight with good results only if they began from the same starting point and stayed close in training (Frankle et al., 2020); networks trained apart can represent the same features at different internal positions, so their internal units must first be matched up, and even then the merge is partial (Ainsworth et al., 2023). Where the copies’ updates point in opposite directions, the average cancels them. The analogy is with the inequality in the lemma, not with its identity. Merged copies do not share an end point, so the Surplus identity of the lemma does not apply, but the step-by-step fact that the size of a mean update is never more than the mean size of the updates, with loss exactly where they disagree in sign, holds for parameters as for counts (Appendix A notes that the inequality needs no common endpoints).
+
+Hinton’s high-bandwidth pooling therefore asks the copies to keep their Surplus small. What can be pooled by averaging is what the copies learn in step; what each copy learns in its own order, on its own data, in a direction others do not share, is exactly what the average is built to discard. A thousand averaged copies are less like a thousand minds meeting than like one Eagle with a thousand eyes. This is not an objection to the engineering. It is a description of the kind of collective that the engineering produces, one whose strength comes from staying the same. Human beings cannot be averaged without losing what makes each one a person, and so, I shall argue, must become collectively strong in another way.
+
+\subsection{Reward models as averaged journeys}
+
+The usual way to align a large language model with human preferences is reinforcement learning from human feedback, in which many people’s comparative judgements are pooled into a single learned model of reward, which then shapes the system’s behaviour (Christiano et al., 2017; Ouyang et al., 2022). A reward model is not literally an average of trajectories, and the lemma does not apply to it as stated. But in so far as such a model is fitted to predict the typical judgement on each comparison, it behaves like an averaged journey of values. Wherever raters’ judgements on an item point in opposite directions, the fitted mean cancels them, and only agreements survive. What remains is exact, shared, smoother than anyone’s actual convictions, and held by no one.
+
+This gives a mechanism to an argument already made in \emph{Philosophy \& Technology}. González Barman et al. (2025) argue, from social epistemology and pluralist philosophy of science, for pluralism at every stage of feedback-based alignment, including the collection and aggregation of evaluators’ judgements. The averaging lemma explains why aggregation in particular is not neutral. Averaging cancels exactly where evaluators disagree in sign, so what survives is what was common. Humphreys (2025) traces political and moral bias in language models to the encoding of labellers’ and researchers’ preferences, a “bias of crowds”. The present point is structural and in one way stronger. Even a perfectly representative average of evaluators erases their disagreements. Bias of crowds has a twin, erasure by crowds. Peterson (2025) proposes to measure alignment cardinally by combining social choice with conceptual spaces, and arrives at a linear weighted aggregate of value dimensions. That is the operation the lemma scrutinises; whatever its merits as a measure, it is blind to disagreements of sign by construction. And Pattison (2026) reads preference-based alignment as non-ideal theory, an approach that does without a view-from-nowhere target. I agree in part, but the model suggests a caution. A non-ideal procedure of aggregation can manufacture an ideal-looking object, a smooth consensus that no one holds, without any ideal theory being assumed.
+
+The constructive alternative already has a name. Sorensen et al. (2024) argue for \emph{pluralistic} alignment, which keeps the spread of human views and not only their mean, and Zhi-Xuan et al. (2025) argue more broadly that preferences are a poor proxy for the values alignment should serve. The sorting array supports both on a narrow point, and it also shows that the point needs stating with care. A record of whole routes keeps what a mean discards. A record of the spread of the count at each separate moment does not, because it forgets how each route hangs together over time. From the reversed line of six, walks rebuilt by drawing the count at each move from that move’s spread never step back in 3.6\% of cases, whereas only 0.8\% of real routes never step back (Result R3). Pluralism in alignment therefore needs more than a wider spread of outputs at each step. It needs whole perspectives, held together over time. A model aligned to the average of us is aligned to none of us, and its fluency may teach us that the smooth road is the human one. Queloz (2025) argues that language models can correct gaps in their training data only where truth is systematic, and that normative domains are not; the Mole’s rises are a small exact model of the asystematic residue that an aggregate smooths away.
+
+There is also a lesson for how goals are specified. If one were setting goals for an agent or a group of agents, should one specify the Surplus as well as A and B? The three choosers of Section 3.4 suggest not as a target, since a wandering score that is asked for will be performed. What can be specified is what must survive the journey and what must be recorded along it. A and B can be given. The Surplus can only be kept, as a record, and read afterwards with more than one ruler.
+
+\subsection{Averaging fed back}
+
+Put averaging and feedback together and one obtains a failure machine learning has already met. Models trained recursively on text generated by earlier models lose the tails of the distribution generation by generation, until the rare and particular are gone (Shumailov et al., 2024). In the terms of this paper that is the averaged journey fed back into itself, so that Surplus is erased and then erased again. A culture could do the same if it learns more and more from machine output that is already smoother than any human route. There are early signs. Writers helped by a language model produce stories judged individually better and collectively more alike (Doshi and Hauser, 2024); Branford et al. (2025) argue that generative AI’s tendency to average outputs standardises everyday sense-making, and Rudko and Bashirpour Bonab (2025) that chatbots are, in their phrase, incredible at being average. The averaging lemma supplies the shared mechanism behind these observations. The operation that pools also flattens, and it flattens precisely what was out of step.
+
+\section{Slow Layers and Fast Ones}
+
+So far the averaging has happened once. A set of routes is fixed, the routes are averaged, and the result is examined. Cultures and learning systems do not work like that. What they produce at one moment becomes part of what they learn from at the next, and the layers that do the learning change at very different speeds. This section adds time to the argument in four steps. It first marks where the sorting model stops. It then describes how slower layers hold faster ones, asks how hard a slow layer should hold, and finally asks what happens when a fast layer begins to refill the slow layer that holds it. The first two steps are interpretation. The third and fourth rest on a simple tracking model whose properties are proved in Appendix A.
+
+\subsection{Feedback, and where the model stops}
+
+There is a reason the order’s effect dilutes in long sorting runs, and it marks the limit of the model. In the array the end B is fixed, and so is the set of exchanges still owed. A move changes which exchanges are available next, but never the destination or the total work. Nothing feeds back into what must be done, so early chance is diluted by later chance. The sorting array is a world in which the path never changes the walker, and in that respect it is closer to immortal computation than anything else discussed here. Its end, moreover, was fixed by us, because the rule that permits a move also decides where moves run out. The dilution of Section 5 is therefore found, in that anyone can check it, and conditional on something made, a world with a fixed end. To read it as a fact about long journeys in general would be to mistake the staging for the traveller.
+
+Lives, cultures and learning systems are not like this. In them early events change which later events are possible. The simplest model is Pólya’s urn. One draws a ball, returns it with another of the same colour, and repeats. The proportions settle, but where they settle depends heavily on the first few draws, and the process never forgets its beginning (Eggenberger and Pólya, 1923). W. Brian Arthur showed how the same mechanism locks in technologies by historical accident (Arthur, 1989). Mortal computation, on this reading, is learning that writes the order of experience into the substrate, and that is feedback. I would put the general claim as a hypothesis, that \emph{a journey is as mortal as its path feeds back into the walker}. Without feedback, the effects of order dilute, in the array roughly as one over the square root of the length; with feedback they compound. The sorting model does not test this. The rest of this section uses a different model, simpler in one respect and richer in another, to ask what feedback does to a layer whose task is to hold.
+
+\subsection{Slow layers hold faster ones}
+
+Systems that last tend to be layered by speed. Stewart Brand describes a civilisation as a stack of layers that runs from fashion and commerce at the fast end, through infrastructure, governance and culture, to nature at the slow end, and he summarises the relation between them in four words, “fast learns, slow remembers” (Brand, 2018). The fast layers try things. The slow layers keep what has worked, and they set the range within which the trying happens. C. S. Holling found the same arrangement in ecosystems and named the two directions of influence between levels. A fast level can overturn a slower one, which he called \emph{revolt}, and after a disturbance the slow level supplies the memory from which the fast one reorganises, which he called \emph{remember} (Holling, 2001). Development shows the pattern at the smallest scale. A caregiver is a slower system than an infant, one whose rhythms change less from moment to moment, and Winnicott’s account of holding describes how that steadiness gives the infant a range within which its own gestures can be tried and met (Winnicott, 1971). In each case the slow layer does not walk the fast layer’s routes. It holds them, which means that it keeps a record of what has worked and draws the fast layer back towards that range when it strays too far.
+
+This gives the averaging result a place in time. A slow layer is a store of past routes. A culture’s language, its stories and its institutions are what remain of many journeys, and new journeys begin from them. The question of the earlier sections, what is kept when journeys are pooled, therefore becomes a question about the store. If the store keeps whole routes, as stories and apprenticeships do, it can return to the fast layer the order of moves that made each route a route. If it keeps only a mean, it can return only the averaged journey, which no one walks. As Section 8 showed, a record of the spread at each separate moment falls between the two and keeps less than it seems to, because it forgets how each route hangs together.
+
+\subsection{How hard a slow layer should hold}
+
+How hard should a slow layer hold? Consider the simplest tracker of a randomly drifting quantity seen through noise. An everyday case is someone judging the temperature of a room from a thermometer that flickers. The temperature really does change, a little at random, and each reading adds its own error. A sensible tracker keeps a running estimate and, at each new reading, moves its estimate a fixed fraction $K$ of the way towards what it has just seen. This fraction is called the gain. A gain near zero trusts the past and barely moves, and a gain near one trusts the latest reading and forgets the rest. The error is smallest at the Kalman gain $K^{*}$; when the world’s drift and the observation noise have equal variance, $K^{*}$ is the reciprocal of the golden ratio, about 0.618 (Kalman, 1960; Benavoli et al., 2009). Appendix A proves a further property that is classical in substance (Lemmas A8 and A9). The variance of the tracker’s steps rises strictly with $K$, and it equals the variance of the world’s steps at one gain only, the optimal one. A tracker that holds the past too hard takes smaller steps than the world; one that holds it too lightly takes larger ones. With Gaussian noise, equal variance means equal expected travel, so at the optimum the tracker walks exactly as far as the world walks. The reading I draw from this is limited but suggestive. A tradition that corrects too hard pulls every learner back to a pattern no one can walk; one that corrects too little holds nothing. Correcting at the rate at which the world changes is neither compromise nor indifference. It is the one setting at which the system’s own travel matches the travel of what it tracks, and in that specific sense the best-calibrated system is the one that does not smooth away the world’s Surplus.\footnote{Even digital immortality can be read on this dial. A DRAM chip stores each bit as a leaking charge and rewrites it many times a second; storage and networks correct their errors continually. Immortality on this reading is re-growth corrected so fast that drift never accumulates, and erasing information has a least cost in heat (Landauer, 1961). Real devices spend far more than that least cost, and I draw no conclusion from it.}
+
+The same model says what happens when the world speeds up. The best gain depends only on the ratio of the world’s drift to the noise in what is observed. As drift grows relative to noise, the best gain rises towards one, and the weight that the tracker gives to everything it has seen before falls towards zero (Lemma A10). When drift and noise are equal, the best tracker carries 38\% of its previous estimate into each new one. When drift is ten times the noise it carries 8\%, and when drift is a hundred times the noise it carries 1\%. A slow layer that updates less often than the world changes is in the same position, because drift accumulates between its updates. A layer that updates once in every ten steps of a world whose drift equals its noise has the best gain of a layer facing ten times the drift. In a world that changes fast enough, optimal holding therefore comes close to no holding at all. This is not a malfunction of the tracker. It is the correct response to its situation, and that is what makes it troubling. A shrinking weight on the past can be the rational setting of a layer whose world has sped up, rather than a failing of the people who live in it.
+
+\subsection{When the fast layer refills the slow}
+
+A slow layer can lose its hold in a second way, and this is the way that the averaging result brings into view. Suppose that part of what the tracker observes is not the world but its own previous estimate returned to it. A share $a$ of each observation is then an echo of what the layer already expected, and only the remaining share carries news of the world. This is a stylised picture of a culture that learns more and more from texts produced by systems trained on that culture. Such texts reflect the culture’s own past state, and they are averaged journeys, smoother than any route that went into them (Section 8).
+
+Lemma A11 shows what follows. The echo scales down the effective gain, so a layer with gain $K$ responds to the world only as strongly as a layer with gain $K(1-a)$ would respond without the echo. While the echo is small, the layer can compensate by raising its gain, and its best error is unchanged. No layer, however, can give what arrives more than its full weight. Once the echoed share exceeds $1-K^{*}$, the layer can no longer reach its best setting, however it adjusts, and its error grows without bound as the echo approaches the whole of what it observes. With drift equal to noise the threshold is 38\%. Beyond it the best achievable error is 1.84 times the best possible when the echo is 70\%, and about seven times when it is 90\%. A layer that cannot keep up also takes smaller steps than the world (Lemma A9), so its own travel falls short of the world’s travel. A layer refilled by its own echo does not lose its fluency. It loses its ability to follow, and what it follows least is whatever in the world is out of step with its own past.
+
+The two results combine, and their combination is the point of this section. The threshold for the echo is the weight that the best tracker gives to the past, $1-K^{*}$. A fast world lowers that weight, and so it lowers the share of echo that a layer can absorb. When drift is ten times the noise, an echo of more than 8\% already puts the best setting out of reach. A world that changes quickly and a store refilled from its own products are therefore not two separate problems. Each makes the other harder to bear.
+
+This gives a mechanism to a diagnosis already made in \emph{Philosophy \& Technology}. Haverkamp et al. (2026), following Stiegler (1998), read the risks of AI as an asynchrony between the speed of technical change and the slower speeds of individuation, education and institutions. Their example of trainees who gain fluency with AI faster than they gain the judgement to check it is a fast layer outrunning the layer that should hold it. Hartmut Rosa (2013) describes social acceleration as a condition in which the experience on which expectation relies goes out of date ever more quickly, which is the first of the two results in sociological form. The tracking model adds the second, which is what happens when the fast layer also refills the slow one. Machine learning has met a version of the same contrast. Model collapse under recursive training is avoided when real data are accumulated alongside synthetic data, and it occurs when real data are replaced (Gerstgrasser et al., 2024).
+
+It is worth saying what this account is not. Accounts of a technological singularity describe one system whose capability runs away from every other. The failure described here needs no such system. It concerns the coupling between layers, and it can occur when the fast layer is not especially capable at all, provided that it changes faster than the slow layer can absorb and returns to that layer what the layer already expected. Nor is the account a complaint about fast layers breaking free. Holling’s revolt is how systems renew themselves, and the young outgrowing the forms of the old is how cultures grow. The danger lies in a fast layer that does not break out of the slow one but quietly rewrites it, so that the slow layer still holds, but holds a copy of the fast layer’s averaged products. Winnicott argued that the other becomes real to us by surviving our attempts to destroy it and remaining itself (Winnicott, 1971). A slow layer that has been refilled with the fast layer’s echo can no longer survive in that sense, because nothing is left in it that pushes back.
+
+\section{Cohesion by Averaging and Cohesion by Meeting}
+
+The results suggest two ways in which many become one. \emph{Cohesion by averaging} makes a collective one by bringing its members to a common mean. Its forms are convergence and conformity, one Eagle with a thousand eyes. It works for systems whose copies can be held close, and it erases exactly what is out of step. \emph{Cohesion by meeting} makes a collective one where situated views touch, are worked out against each other, and are brought into step without being made the same. The first is how immortal systems become one. The second, I argue, is how mortal ones do. This section gives the argument for the second, in four steps.
+
+\subsection{Synchrony, not sameness}
+
+The first step is the lemma’s social reading. If a collective summarised by its mean keeps only what its members undergo in step, then a collective that wants its members’ difficulties to count has two options. It can stop summarising by the mean, or it can put the difficulties in step. Ritual is the old human technology for the second. A funeral, a festival, a vigil and a class that struggles with the same problem in the same hour each bring hardship into the same time. Émile Durkheim called the result collective effervescence (Durkheim, 1995), Roy Rappaport described ritual as an invariant order that each performer completes by taking part (Rappaport, 1999), and experiments find that people who sing or move in synchrony cooperate more afterwards (Wiltermuth and Heath, 2009). The model suggests a reason that is not only psychological. Hardship shared in time does not cancel in the collective picture; it shows. A society that only aggregates its members, by polls, metrics and feeds, erases their stumbles; a society that brings them into step keeps their stumbles visible to one another. What holds such a collective together is synchrony, not sameness. Its members need not walk the same route, only pass through some of the same moments together.
+
+\subsection{Patterns are re-grown, not copied}
+
+The second step concerns what passes between generations. If knowledge passed as copied information, cohesion by averaging would be the natural model of a culture, in which one pools the copies and keeps the mean. Tim Ingold argues that this is not how it passes. What each generation contributes to the next is less a stock of representations than an \emph{education of attention}; a novice learns to cook by working beside a cook, attending to what the cook attends to, not by decoding a recipe (Ingold, 2001). In a later book he pictures generations not as layers stacked one on another but as fibres twisting in a rope, each fed in as another ends, strong because they overlap (Ingold, 2023). On this account shared patterns are re-grown in each learner, so faithfully that they look copied, and they look immortal for the same reason that a memory chip does, because they are re-performed and corrected again and again.
+
+This matters for the argument because it removes the premise that cohesion requires a common mean. If patterns are re-grown, then what a tradition hands on is a holding pattern within which each learner walks a route of their own, and the tradition coheres because its routes overlap in time, as fibres in a rope. Ingold also rejects the old picture in which form is pressed onto passive matter (Ingold, 2010), and here the model agrees with him exactly. The averaged journey is computed from the routes, and it generates none of them. \emph{The pattern comes after the paths.} A culture that treats its averaged pattern as a template from which routes should be generated has got the order of dependence backwards.
+
+\subsection{Meeting as mutual learning}
+
+The third step says what a meeting does that an average cannot. Nora Bateson’s term \emph{symmathesy} names mutual learning in context. Living systems learn together, through the interactions between their parts, and the parts are changed by the learning (Bateson, 2016). Her \emph{warm data} is information about the interrelationships that integrate a complex system, as opposed to data abstracted from those relationships (Bateson, 2017). In these terms an average is the coldest data there is, and the Surplus is warm data, because it is about how neighbours stand to one another, over time, on one walk. At a meeting, histories that cannot simply be added are worked out against each other. The difference between two views is not cancelled, as it is in a mean; it is the material of the exchange, and Bateson’s point, extending her father’s definition of information as difference, is that the difference is where the learning happens. Her \emph{aphanipoiesis}, the coalescing of unseen factors toward vitality (Bateson, 2022), names the kind of preparation an averaged view cannot see, since the average hides exactly the stumbles in the middle of journeys.
+
+Simone Weil gave the image. Two prisoners in adjoining cells talk by knocking on the wall between them, and Weil draws the lesson that “every separation is a link” (Weil, 2002, p. 145). The wall is what makes the signal possible. Blake’s version is shorter, “Opposition is true Friendship” (Blake, 1988). A meeting in this sense requires edges, places where situated views touch and resist each other, and it keeps difference rather than removing it. This is the positive content of cohesion by meeting, and it bears directly on design. Delacroix (2025) has proposed language-model interfaces built as Winnicottian transitional spaces, using ensembles of models that keep disagreement visible rather than averaging it away. The averaging lemma explains why that design choice matters. An ensemble presented as a spread is a meeting, whereas an ensemble presented as a mean is an average.
+
+\subsection{Compliance, the false self and the assessed essay}
+
+The fourth step applies the distinction to education, where the averaged journey arrives as a curriculum norm. On the Eagle’s ruler every route is the same straight line. Seen from above, all 292,864 ways of sorting six elements are indistinguishable, each removing one inversion per move. Seen from there, every route complies perfectly. Only on the Mole’s ruler, from inside, do routes differ. A teacher who measures progress towards B holds the Eagle’s ruler, and on that ruler every learner arrives on time; what differs is exactly what the ruler cannot see. Winnicott described what happens when a pattern is imposed as the path. Where an infant’s spontaneous gesture is not met but replaced, the infant complies and builds a false self around the compliance, which protects the true self by hiding it (Winnicott, 1965). The averaged journey adds a second reason for the hiding. A learner asked to walk the pattern is asked to walk a road that cannot be walked, since the pattern is smoother than any route, so even the attempt must be feigned. This is Goodhart’s law at the scale of a classroom (Goodhart, 1975). A curriculum that rewards matching the map does not remove the learner’s own route; it drives it out of sight.
+
+Essays written by language models sharpen the point. An essay can now be produced in seconds by a system that never walked the route of writing it. When B is free, B carries no information about the walk, which is why teachers are turning from product to process, to drafts, false starts and revisions, which together make the record of a route. The model says why this is more than a fashion. On the Eagle’s ruler every route to a finished essay is the same, and only the Mole’s ruler registers learning. When an immortal machine can supply the endpoint, the Surplus, kept as the learner’s own record and not as a distance from the average, is the only evidence that anyone learned anything. It is also the only part that cannot be outsourced. Zelny (2025) argues that efficiency-driven AI tends to displace or diminish practical wisdom; the model locates what is displaced precisely, as the order-dependent part of a journey.
+
+\section{Implications for Alignment, and Predictions}
+
+The readings of the previous sections can be gathered into principles for aligning AI systems and into predictions by which the readings could fail. Each principle rests on one of the exact results, and I state that result in compact form beside it, with proofs in Appendix A. The principles themselves are interpretation. Together they give content to a view of alignment as respect for likeness and difference over time, rather than as convergence on a common mean.
+
+\subsection{Claims of emergence}
+
+The first practical consequence concerns how capacities are attributed to systems, minimal or large. The sorting array joins the emergent abilities of language models (Schaeffer et al., 2023) as a second exact case in which a capacity exists on one metric and not on another applied to the same outputs, and it adds two things to that case. It shows that the dependence on the metric can hold for every run and every move, not only in aggregate over a family of models; and it shows that the score derived from the metric can move in the opposite direction from the behaviour it is taken to measure, rising by 20\% while backward steps fall by 61\%. Three practices follow. A claim of emergence should report the metric on which the capacity appears and at least one natural alternative on which it does not, in the spirit of the design, observation and surprise test of Ronald et al. (1999). A claim based on setbacks and recoveries should be checked against a ruler on which progress is monotone, if one exists, as it does here. And a capacity should not be credited to a system when the same reading appears in a control that lacks the mechanism to which the capacity is attributed, as the rising score appears here in a textbook sort with no cell-level policy at all.
+
+\subsection{Five principles}
+
+\emph{Average only where judgements agree in direction.} The averaging lemma says when aggregation is safe. Write each step as a rise minus a fall, $\Delta_k=\Delta_k^{+}-\Delta_k^{-}$. The Surplus that averaging removes at step $k$ is then
+
+\[
+\E|\Delta_k|-\bigl|\E\Delta_k\bigr| \;=\; 2\min\bigl(\E\Delta_k^{+},\,\E\Delta_k^{-}\bigr),
+\]
+twice the smaller of the mean rise and the mean fall (Corollary 1). The loss is zero exactly when no trajectory of positive weight moves against the rest, and it is largest when the mean rise equals the mean fall (for the Mole’s unit steps, when the weight is evenly split between rising and falling). The same arithmetic governs pooled judgements. If a share $p$ of raters prefers one response to another, the mean judgement on a scale from $-1$ to 1 is $2p-1$, and the disagreement that the mean erases is $2\min(p,1-p)$. A Bradley–Terry reward model, the standard form in feedback-based alignment, fitted to that single comparison sets the reward difference to $\log\bigl(p/(1-p)\bigr)$, which vanishes when $p=\tfrac12$ (Corollary 2). A perfectly contested question therefore receives the same reward as a matter of indifference. Alignment that respects this would have two tiers. Where judgements genuinely converge, pooling them into a shared floor of constraints loses nothing. Where they diverge in direction, the system should keep the disagreement visible, represent each position with its reasons, or say that the question is contested, rather than return a consensus that no one holds.
+
+\emph{Keep whole perspectives, not a spread of moments.} The mean Surplus of a set of routes is fixed by the joint distribution of consecutive counts, since $\E S=2\sum_k\E\Delta_k^{+}$. The distribution of the Surplus, by contrast, depends on whole routes. From the reversed line of six, walks rebuilt from the distribution of the count at each separate moment get both wrong. Walks rebuilt from the distribution of each consecutive pair keep the mean Surplus exactly, at 4.84, but still raise the share of walks that never step back from 0.8\% to 1.0\% (Result R3). Plural alignment therefore needs models that can carry a coherent perspective through a whole exchange, with its provenance, and reward models that keep raters’ views apart rather than collapsing them into one score. Adding variety at each step is not the same thing.
+
+\emph{Read with more than one ruler.} Every score built from the rises of a count is identically zero on the global ruler, because that count falls by exactly one at every move (Lemma A1). A capacity inferred from rises is therefore a property of the chosen ruler before it is a property of the system. Evaluations of alignment should use several rulers that can disagree, should record who chose each one, and should treat a system that passes on one ruler and fails on another as informative rather than noisy.
+
+\emph{Specify the ends, and keep the route.} The goals and constraints of a task, its A and B, can be specified. Its Surplus cannot usefully be made a target, since a wandering that is demanded will be performed (Section 3.4). What can be required is that the route be recorded, in reasoning, sources and revisions, and read afterwards with more than one ruler. The same holds for the people who use these systems, whose own drafts are the only record of their learning.
+
+\emph{Hold the slow layers deliberately.} The threshold of Lemma A11 is $a^{*}=1-K^{*}(\rho)$, where $\rho$ is the ratio of drift to noise, and Lemma A10 gives
+\[
+a^{*}(\rho) \;=\; \frac{\sqrt{1+4/\rho}-1}{\sqrt{1+4/\rho}+1} \;\sim\; \frac{1}{\rho}\qquad(\rho\to\infty).
+\]
+The share of echo that a layer can absorb therefore falls roughly in inverse proportion to the speed of the world it tracks, from 38\% when drift equals noise to 1\% when drift is a hundred times the noise, and updating only once in every $m$ steps has the effect of replacing $\rho$ by $m\rho$. Three practices follow. Values and constitutions should change by deliberate, dated revision rather than at the pace of usage data. Stores of human-made data should be added to rather than replaced, and machine-made material should be recorded as such. And the share of a system’s training signal that is itself machine-made, in data, feedback and evaluation alike, should be measured, because beyond a threshold no adjustment of the slow layer recovers its best setting. A system tuned towards approval fails in the same way at the scale of a single conversation, since its failures are failures to disagree. In Winnicott’s terms an aligned system should survive what its users project onto it and remain itself, and its users should be able to push back on it in turn.
+
+In brief, the results suggest that alignment should average where people agree, meet where they disagree, keep the routes, and let the slow layers change slowly.
+
+\subsection{Predictions}
+
+The readings make four predictions, each tied to a result, and each of which could fail.
+
+\begin{enumerate}
+\item \emph{Diversity is lost where preferences are pooled.} A model tuned on pooled preferences should produce less varied output than the same model before tuning, on the same prompts, and the loss should be greatest on prompts where raters disagreed most, since by Corollary 1 the disagreement erased is $2\min(p,1-p)$.
+\item \emph{Mixed training data shows a threshold.} When models are trained in successive generations on mixtures of human and machine-made data, performance should not decline smoothly with the machine-made share. The tracking model predicts a change of regime near a threshold, and a threshold that is lower when the distribution being learned changes faster, as $a^{*}\sim1/\rho$.
+\item \emph{Temperature adds variety without coherence.} Raising the sampling temperature of a language model should increase variety at each step without restoring coherent individual styles across whole texts, as a spread of moments fails to restore whole routes (Result R3).
+\item \emph{Setbacks vanish on a second ruler.} Wherever a capacity is attributed to a minimal system on the strength of setbacks and recoveries, many of the setbacks should be absent from a global measure of progress, as they are here.
+\end{enumerate}
+
+If preference tuning did not concentrate the loss on contested prompts, if degradation under mixed data proved smooth, or if a higher temperature restored coherent styles, the corresponding reading would be weakened.
+
+\section{Limits and Scope}
+
+I state plainly what kind of claim each part of the paper makes. Five results are \emph{proved}. Every move removes one inversion, so routes from a start make the same moves in different orders. The Surplus of every route equals twice its total rise, $S=2U$. Averaging never adds Surplus and removes it exactly where trajectories disagree in sign. The averaged journey from the reversed line is symmetric. The tracker results are also proved, including the effects of faster drift and of refilling. Three kinds of result are \emph{counted exactly}. They are the route counts, the zero Surplus of the averaged journey from the reversed line for $n\le8$, and the every-start results for $n\le7$, under equal weights and under the random scheduler. The general reversed-line case is Conjecture C1, open. The $1/n$ dilution and the stable share due to order are \emph{sampled}, for lines of 10 to 200 elements, under one scheduler and with the stated numbers of starts and routes. The reanalysis of the October records, which was not specified in advance, is \emph{exploratory}, as is the comparison of 20\% and 61\% in Section 3.4. Everything else is \emph{interpretive}, including all that is said about mortal and immortal computation, the god trick, AI, slow and fast layers, cohesion and education. The tracking model concerns a single drifting quantity, and its application to cultures is a reading. The facts do not prove the reading; they show that the reading has an exact model, and Section 11 states how it could be tested.
+
+The model itself is narrow. It has one kind of move, one fixed end, and no feedback. The averaged journeys use the measure that gives every route equal weight; the long-line results use a random scheduler, which weights routes differently; neither reproduces the threaded code of the original study. Uniformly random routes from the reversed line are the random sorting networks studied by Angel et al. (2007), and the behaviour of descents along them may be known in forms I have not found. The transfer to AI is by analogy. Reward models, weight merging and recursive training are not averages of sorting routes, and the lemma applies to them only where their operation is, or approximates, a mean over trajectories or judgements that can disagree in sign. Where it is not, for instance where a reward model is fitted to preserve a distribution of judgements, the argument does not apply and is not meant to.
+
+Finally, the reading is situated, and in keeping with its own argument I should say where it stands. It draws on developmental psychology, on Blake and on a particular selection of philosophers, and others standing elsewhere will see other things in the same figures. It was also developed in conversation with a language model, itself an averaged pattern of the kind the paper describes (Section 3.6).
+
+\section{Conclusion}
+
+Does the Eagle know what is in the pit? In the self-sorting array the answer is exact. On the Eagle’s ruler every route is the same straight descent, and nothing in the pit, no stumble, no detour, no order of moves, can be seen. The delayed gratification reported for these arrays lives on the Mole’s ruler, which was chosen. It is real and reproducible, and it is made by that choice; it moves sixfold when the same moves are reordered, and it rises while the backward steps fall. The reading lies in the silver rod.
+
+Ask the Mole, many times, and average what it says, and the answer turns. The equal-weight average of every local journey from a reversed line is a road that never turns back: the Eagle’s road, drawn on the Mole’s own ruler, out of nothing but Moles. No Mole walks it, and for most starts of six or seven elements that force every route to stumble, no Mole could. A different weighting draws a different Eagle. The view from nowhere can be manufactured honestly, by averaging views from somewhere, and the form it takes depends on who was poured into the golden bowl and at what weight.
+
+That object is exact and shared, and it is inhabited by no one. It explains why pooling by averaging, the operation that lets copies of a model share what they learn, also defines what they cannot share, which is whatever each learned out of step with the others; why aggregating human judgements can erase disagreement without any bias in who is consulted; why a culture that learns from averaged output loses its tails; and why a norm honestly built from many lives can be one that no life meets. It also suggests that collectives of situated beings cohere by a different route, by meeting rather than averaging: they bring experience into step, re-grow patterns in each learner, and work difference out at the edges rather than cancelling it in the mean.
+
+Thel looked into the pit, heard her own grave speak, and fled back to the vales of Har. The paper’s reading of that flight is the slide from “this is the exact average of the routes” to “this is how a life goes”: a retreat from the mortal route into a view that no one can live in. The alternative is not to abandon the Eagle, whose view is real and useful, but to hold it together with the Mole’s, as made and found at once. In \emph{Jerusalem}, addressing “the Christians”, Blake wrote: “I give you the end of a golden string, / Only wind it into a ball” (Blake, 1988). The string here is short. Choose the ruler knowingly, keep the routes, and when many views are pooled, ask what the pooling cancelled. Platonic space, on this reading, is not elsewhere. It is the past, pooled and held in the present, and every age renews its powers from it.
+
+\clearpage
+\appendix
+\renewcommand{\thesection}{Appendix \Alph{section}}
+\renewcommand{\thesubsection}{\Alph{section}.\arabic{subsection}}
+\section{Definitions, Lemmas and Proofs}
+
+\subsection{Setting}
+
+A line of $n$ elements is a permutation $p=(p_1,\dots,p_n)$ of $\{1,\dots,n\}$. A move at position $i$ is allowed when $p_i>p_{i+1}$ and exchanges them. The sorted line is $e=(1,2,\dots,n)$ and the reversed line is $w_0=(n,\dots,1)$. The global (Eagle’s) ruler is $\Inv(p)=\#\{(i,j)\mid i<j,\ p_i>p_j\}$ and the local (Mole’s) ruler is $\Des(p)=\#\{i\mid p_i>p_{i+1}\}$. A route from a start $w$ is a sequence $w=q_0,q_1,\dots,q_L=e$ in which each $q_{k+1}$ follows from $q_k$ by one move. Write $N(w)$ for the number of routes from $w$ and $N(w\to q)$ for the number of move sequences from $w$ to $q$.
+
+\stmt{Definition D1 (Trace, travel, Surplus).} The trace of a route on a ruler $f$ is $t_k=f(q_k)$, $k=0,\dots,L$. Its travel is $C=\sum_k|t_{k+1}-t_k|$, its direct distance is $C^{*}=|t_L-t_0|$, and its Surplus is $S=C-C^{*}$. The total of its rises is $U=\sum_k\max(0,t_{k+1}-t_k)$. The same definitions apply to any real sequence, including an averaged trace.
+
+\stmt{Definition D2 (Averaged journey).} Given a probability measure $\mu$ on the routes of $w$, all of which have the same length (Lemma A1), the averaged journey on ruler $f$ is $m_k=\E_\mu[f(q_k)]$. Unless stated otherwise $\mu$ is uniform. The random scheduler instead chooses, at each step, one of the available moves with equal probability; it induces a different measure on routes and is used for Results R2 and R4.
+
+\medskip
+Lemmas A1–A3 are standard (Knuth, 1998; Björner and Brenti, 2005), and Lemma A5 rests only on the triangle inequality; they are proved so that the paper can be checked by hand. Lemma A4 is due to Stanley (1984) and Edelman and Greene (1987). Lemma A7 is a corollary of the reversal symmetry of random sorting networks (Angel et al., 2007); I have not found it stated for descents. Lemma A8 is the steady state of Kalman’s filter (Kalman, 1960), with the golden case due to Benavoli et al. (2009). The central fact of Lemma A9 follows from the reduced form of the local level model and Muth’s analysis of exponential smoothing (Muth, 1960; Harvey, 1989; Durbin and Koopman, 2012). The one statement here I have not found in the literature is Conjecture C1.
+
+\subsection{Lemmas}
+
+\stmt{Lemma A1 (One move, one inversion).} Every move lowers $\Inv$ by exactly one. Hence every route from $w$ has length $L=\Inv(w)$, and every route exchanges each pair of values that stands inverted in $w$ exactly once and no other pair. Routes from $w$ differ only in the order of the same $L$ exchanges, and the Eagle’s trace $\Inv(w),\Inv(w)-1,\dots,0$ is the same for all of them.
+
+\prf A move at $i$ exchanges $a=p_i>b=p_{i+1}$, and the pair $\{a,b\}$ goes from inverted to not inverted. Any other pair either involves neither position, and is unchanged, or involves one of $a,b$ and a value $c$ at a position $j\notin\{i,i+1\}$; since $c$ stands on the same side of both positions before and after the move, its order relative to $a$ and to $b$ is unchanged. So $\Inv$ falls by exactly one. A pair once put right can never again be exchanged, since moves exchange only inverted neighbours, and a pair can be put right only by exchanging it. A route ends at $e$, where no pair is inverted, so each pair inverted in $w$ is exchanged exactly once, no other pair is exchanged, and the route has $\Inv(w)$ moves.\qed
+
+\stmt{Lemma A2 (Surplus is twice the rises).} For any real sequence $t_0,\dots,t_L$ with $t_L\le t_0$, $S=2U$. In particular every Mole trace of a route has $S=2U$ and every Eagle trace has $S=0$.
+
+\prf Let $D=\sum_k\max(0,t_k-t_{k+1})$. Then $C=U+D$ and $t_0-t_L=D-U\ge0$, so $C^{*}=D-U$ and $S=2U$. A Mole trace ends at $\Des(e)=0\le\Des(w)$; the Eagle trace never rises, by Lemma A1.\qed
+
+\stmt{Lemma A3 (The local count moves by at most one).} A move changes $\Des$ by $-1$, $0$ or $+1$. Hence on the Mole’s ruler $U$ is the number of moves at which the count rises.
+
+\prf A move at $i$ removes the descent at $i$. Only the comparisons at positions $i-1$ and $i+1$ can otherwise change. With $x=p_{i-1}$ the comparison changes from $x$ against $a$ to $x$ against $b<a$, so a descent there can appear but not disappear; with $y=p_{i+2}$ it changes from $b$ against $y$ to $a>b$ against $y$, with the same effect. The change is $-1+\epsilon_1+\epsilon_2$ with $\epsilon_1,\epsilon_2\in\{0,1\}$.\qed
+
+\medskip
+By Lemma A1 the set of moves is fixed by the start, so on any ruler the Surplus of a route is a function of the order of its moves alone.
+
+\stmt{Lemma A4 (Counting routes).} $N(w_0)$ equals the number of standard Young tableaux of staircase shape $(n-1,\dots,1)$, given by
+\[
+N(w_0)=\binom{n}{2}!\;\Big/\;\prod_{i=0}^{n-2}\ \prod_{j=0}^{n-2-i}\bigl(2(n-2-i-j)+1\bigr).
+\]
+This is a theorem of Stanley (1984), with a bijective proof by Edelman and Greene (1987); routes are reduced words for $w_0$. The code checks it against direct counting for $n\le8$, giving 1, 2, 16, 768, 292,864, 1,100,742,656 and 48,608,795,688,960 routes for $n=2,\dots,8$.
+
+\stmt{Lemma A5 (Averaging never adds Surplus, and removes it where routes disagree).} Let $\mu$ be a probability measure on a finite set of sequences $t^{(r)}_0,\dots,t^{(r)}_L$ that share their first value and their last value, and let $m_k=\E_\mu[t^{(r)}_k]$. Then, with $\Delta^{(r)}_k=t^{(r)}_{k+1}-t^{(r)}_k$,
+\[
+\E_\mu[S]-S(m)\;=\;\sum_{k=0}^{L-1}\Bigl(\E_\mu\bigl|\Delta^{(r)}_k\bigr|-\bigl|\E_\mu\Delta^{(r)}_k\bigr|\Bigr)\;\ge\;0,
+\]
+and the $k$th term is zero if and only if, among sequences of positive weight, the steps $\Delta^{(r)}_k$ do not take both signs.
+
+\prf All the sequences and their mean share the same first and last values, so $C^{*}$ is the same for each of them and for $m$. The travel of $m$ is $\sum_k|\E_\mu\Delta^{(r)}_k|$ by linearity of expectation, while the expected travel is $\sum_k\E_\mu|\Delta^{(r)}_k|$. Subtracting gives the identity. Each term is non-negative because $|\E X|\le\E|X|$, with equality if and only if $X$ does not take both signs on sequences of positive weight.\qed
+
+\medskip
+For the Eagle’s ruler every step is $-1$ on every route, and the averaged journey is the journey itself. For the Mole’s ruler the lemma applies with $t_0=\Des(w)$ and $t_L=0$. (The inequality for travel, $\sum_k|\E\Delta_k|\le\sum_k\E|\Delta_k|$, does not need common endpoints; the statement about Surplus does.)
+
+\stmt{Corollary 1 (What averaging removes at each step).} With $\Delta^{+}_k=\max(\Delta_k,0)$ and $\Delta^{-}_k=\max(-\Delta_k,0)$, the $k$th term of Lemma A5 equals $2\min\bigl(\E\Delta^{+}_k,\E\Delta^{-}_k\bigr)$. In particular, for sequences that end no higher than they begin, the mean Surplus is $\E S=2\sum_k\E\Delta^{+}_k$, so it depends only on the joint distribution of consecutive values.
+
+\prf $\E|\Delta_k|=\E\Delta^{+}_k+\E\Delta^{-}_k$ and $\E\Delta_k=\E\Delta^{+}_k-\E\Delta^{-}_k$, and $x+y-|x-y|=2\min(x,y)$ for $x,y\ge0$. The second statement follows from Lemma A2 and linearity, since each $\Delta^{+}_k$ is a function of $(t_k,t_{k+1})$.\qed
+
+\stmt{Corollary 2 (A contested comparison under Bradley–Terry).} Suppose a share $p\in(0,1)$ of comparisons between two responses favours the first, and the probability that the first is preferred is modelled as $\sigma(d)=1/(1+e^{-d})$, where $d$ is the difference of their rewards. The maximum-likelihood value is $d=\log\bigl(p/(1-p)\bigr)$, which is 0 when $p=\tfrac12$.
+
+\prf The log-likelihood $p\log\sigma(d)+(1-p)\log\bigl(1-\sigma(d)\bigr)$ is strictly concave in $d$ with derivative $p-\sigma(d)$, which vanishes exactly when $\sigma(d)=p$.\qed
+
+\stmt{Lemma A6 (The averaged journey by counting).} Under the uniform measure,
+\[
+m_k=\frac{1}{N(w)}\sum_{\Inv(q)=\Inv(w)-k}N(w\to q)\,N(q)\,\Des(q),
+\]
+\[
+\E[U]=\frac{1}{N(w)}\sum_{q\to r}N(w\to q)\,N(r)\,\max\bigl(0,\Des(r)-\Des(q)\bigr),
+\]
+where the second sum runs over all moves $q\to r$ between lines reachable from $w$, with $N(w\to w)=1$ and $N(e)=1$.
+
+\prf By Lemma A1 each route passes through exactly one line $q$ with $\Inv(q)=\Inv(w)-k$ at step $k$, and $N(w\to q)N(q)$ routes pass through $q$ there. Summing $\Des(q)$ over routes and dividing by $N(w)$ gives $m_k$. Each move $q\to r$ is used by $N(w\to q)N(r)$ routes, and summing its rise over routes gives $N(w)\E[U]$.\qed
+
+\stmt{Lemma A7 (Symmetry of the reversed line).} For the start $w_0$, with $L=\binom n2$, the Mole’s count after $L-k$ moves of a uniformly random route has the same distribution as $n-1$ minus the count after $k$ moves. In particular $m_k+m_{L-k}=n-1$ for every $k$.
+
+\prf Let $c(p)=(n+1-p_1,\dots,n+1-p_n)$. Then $c(p)_i>c(p)_{i+1}$ exactly when $p_i<p_{i+1}$, so $\Des(c(p))=n-1-\Des(p)$, and $c$ commutes with exchanging two positions. Given a route $q_0=w_0,\dots,q_L=e$, define $q'_k=c(q_{L-k})$; then $q'_0=w_0$ and $q'_L=e$. If $q_{k+1}$ follows from $q_k$ by exchanging positions $i,i+1$, then $q_{k+1}$ has an ascent at $i$, so $c(q_{k+1})$ has a descent at $i$, and exchanging it gives $c(q_k)$; hence $q'$ is a route. The map $q\mapsto q'$ is an involution on the routes of $w_0$ and preserves the uniform measure, so $\Des(q_k)$ has the same distribution as $\Des(q'_k)=n-1-\Des(q_{L-k})$.\qed
+
+\stmt{Definition D3 (Forced Surplus and order’s share).} The forced Surplus of a start $w$ is the least Mole Surplus over its routes, $S_{\min}(w)$; a start forces a step back if $S_{\min}(w)>0$. For a set of starts each walked by many routes, the order’s share is the mean within-start variance of Surplus divided by the variance over all runs; by the law of total variance it is the fraction of run-to-run variation not explained by the start.
+
+\subsection{The tracker}
+
+A quantity takes a random step each moment, $x_t=x_{t-1}+w_t$, and is seen through noise, $y_t=x_t+v_t$, where the $w_t$ and $v_t$ are mutually independent, independent over time and of the initial error, with mean zero and variances $Q>0$ and $R>0$. A tracker updates $\hat x_t=\hat x_{t-1}+K(y_t-\hat x_{t-1})$ with fixed $0<K<1$. Its error $e_t=x_t-\hat x_t$ satisfies $e_t=(1-K)(e_{t-1}+w_t)-Kv_t$ and has a unique stationary variance; all statements are in that stationary state.
+
+\stmt{Lemma A8 (The best gain).} The stationary error variance is
+\[
+\mathcal E(K)=\frac{(1-K)^2Q+K^2R}{K(2-K)},
+\]
+minimised at the Kalman gain $K^{*}=\bigl(\sqrt{Q^2+4QR}-Q\bigr)/(2R)$, the unique root in $(0,1)$ of $RK^2+QK-Q=0$. When $Q=R$, $K^{*}=(\sqrt5-1)/2\approx0.618$.
+
+\prf Taking variances of the error recursion gives $\mathcal E=(1-K)^2(\mathcal E+Q)+K^2R$, which rearranges to the formula. Differentiating, $\mathcal E'(K)=2(RK^2+QK-Q)/\bigl(K(2-K)\bigr)^2$. The quadratic is $-Q<0$ at $K=0$, $R>0$ at $K=1$, and increasing for $K>0$, so it has one root $K^{*}$ in $(0,1)$, where $\mathcal E$ changes from decreasing to increasing. With $Q=R$ the equation is $K^2+K-1=0$.\qed
+
+\stmt{Lemma A9 (At the best gain the tracker’s steps match the world’s).} The variance of the tracker’s steps $\hat x_t-\hat x_{t-1}$ is $V(K)=K(Q+2RK)/(2-K)$, which increases strictly on $(0,1)$ and equals $Q$, the variance of the world’s steps, if and only if $K=K^{*}$.
+
+\prf The step is $K(e_{t-1}+w_t+v_t)$ with independent terms, so $V=K^2(\mathcal E+Q+R)$. Substituting $\mathcal E(K)$ and using $(1-K)^2+K(2-K)=1$ and $K^2+K(2-K)=2K$ gives $V=K(Q+2KR)/(2-K)$. The numerator increases and the denominator decreases on $(0,1)$. Finally $V=Q$ is equivalent to $2(RK^2+QK-Q)=0$, whose only root in $(0,1)$ is $K^{*}$.\qed
+
+\stmt{Lemma A10 (Faster drift lowers the weight on the past).} $K^{*}$ depends on $Q$ and $R$ only through $\rho=Q/R$, increases strictly with $\rho$, and tends to 1 as $\rho\to\infty$, so that the weight $1-K^{*}$ that the best tracker gives its previous estimate tends to 0. A tracker that observes the world once in every $m$ steps faces drift of variance $mQ$ between observations, and its best gain is $K^{*}$ with $Q$ replaced by $mQ$.
+
+\prf Dividing the defining equation by $R$ shows that $K^{*}$ depends on $\rho$ alone, and rationalising gives $K^{*}=2/\bigl(1+\sqrt{1+4/\rho}\bigr)$, which increases strictly in $\rho$ and tends to 1. Hence $1-K^{*}=\bigl(\sqrt{1+4/\rho}-1\bigr)/\bigl(\sqrt{1+4/\rho}+1\bigr)$, which behaves as $1/\rho$ for large $\rho$ and as $1-\sqrt\rho$ for small $\rho$. Between observations $m$ independent steps accumulate, and their sum has variance $mQ$, so the tracker of Lemma A8 applies with drift $mQ$.\qed
+
+\stmt{Lemma A11 (A tracker refilled by its own echo).} Suppose the tracker observes $y_t=(1-a)(x_t+v_t)+a\hat x_{t-1}$ with $0\le a<1$ and uses a gain $0<K\le1$. Its estimate then follows the recursion of Lemma A8 with gain $K(1-a)$. Its least stationary error over such gains is $\mathcal E(K^{*})$ when $a\le1-K^{*}$ and $\mathcal E(1-a)>\mathcal E(K^{*})$ when $a>1-K^{*}$, and $\mathcal E(1-a)\to\infty$ as $a\to1$.
+
+\prf Since $y_t-\hat x_{t-1}=(1-a)(x_t+v_t-\hat x_{t-1})$, the update is $\hat x_t=\hat x_{t-1}+K(1-a)(x_t+v_t-\hat x_{t-1})$, the recursion of Lemma A8 with gain $K'=K(1-a)$, which ranges over $(0,1-a]$. By Lemma A8, $\mathcal E$ decreases on $(0,K^{*}]$ and increases on $[K^{*},1)$, so its least value over $(0,1-a]$ is at $\min(K^{*},1-a)$. Finally $\mathcal E(K')\ge(1-K')^2Q/\bigl(K'(2-K')\bigr)$, which grows without bound as $K'\to0$.\qed
+
+\medskip
+The restriction $K\le1$ says that a layer cannot give what arrives more than its full weight. With $Q=R$, simulation over $4\times10^5$ steps agrees with the formula to within 0.4\% for echoes of 0 to 90\%.
+
+If the noises are Gaussian, the stationary steps of tracker and world are Gaussian with variances $V(K)$ and $Q$, so their expected absolute steps, and hence expected travel over any number of steps, are equal if and only if $K=K^{*}$. The code checks both formulas against $4\times10^5$ simulated steps for three pairs $(Q,R)$.
+
+\subsection{Results computed and not proved}
+
+\stmt{Conjecture C1 (The reversed line).} For every $n\ge2$ the uniform averaged Mole journey from $w_0$ never rises, so its Surplus is 0, while the mean route Surplus is positive for $n\ge4$.
+
+\medskip
+Verified exactly for $n=3,\dots,8$, where the mean route Surplus is 0, 1.000, 2.615, 4.838, 7.675 and 11.132. Lemma A7 gives the symmetry of the curve but not its monotonicity. Results on the shape of random sorting networks (Angel et al., 2007) may lead to a proof.
+
+\stmt{Computed result R1 (Every start).} Over all unsorted starts of $n=4,\dots,7$ elements, counted exactly under the uniform measure, the results are those of Table~2. Lemma A5 was checked on every start.
+
+\begin{table}[h]
+\centering\small
+\caption*{\textbf{Table 2} Every start, counted exactly under the uniform measure on routes}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & $n=4$ & $n=5$ & $n=6$ & $n=7$\\
+\midrule
+Unsorted starts & 23 & 119 & 719 & 5,039\\
+Starts whose routes differ in Surplus & 6 & 71 & 577 & 4,623\\
+Starts where some route steps back & 8 & 80 & 620 & 4,788\\
+\quad of which averaged Surplus is 0 & 1 & 17 & 139 & 1,214\\
+\quad mean share of Surplus kept by averaging & 0.75 & 0.51 & 0.32 & 0.19\\
+Starts that force a step back & 2 & 26 & 265 & 2,603\\
+\quad of which averaged Surplus $<S_{\min}$ & 0 & 13 & 213 & 2,410\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\stmt{Computed result R2 (Every start under the random scheduler).} Under the random scheduler, which chooses each available move with equal probability, the averaged journey was computed exactly for every unsorted start of $n=4,\dots,7$ elements. Lemma A5 holds at every start. Among starts in which some route steps back (8, 80, 620 and 4,788), the averaged journey keeps on average 75\%, 47\%, 29\% and 17\% of the routes’ mean Surplus. Among starts that force a step back (2, 26, 265 and 2,603), it is smoother than the smoothest walkable route in 0, 15, 231 and 2,508. From the reversed line the averaged journey never rises for $n=3,4,6,7,8$, but for $n=5$ it rises once, giving an averaged Surplus of $1/27\approx0.037$ against a mean route Surplus of 2.64.
+
+\stmt{Computed result R3 (A spread of moments is not a record of routes).} From the reversed line of six, walks were rebuilt by drawing the local count at each move independently from its distribution over all routes, with the start and end fixed. In $2\times10^5$ such walks, 3.6\% never step back and the mean Surplus is 4.69, against 0.8\% and 4.84 for the real routes. Walks rebuilt as a chain that keeps the distribution of each consecutive pair of counts, computed exactly, have mean Surplus 4.84, as Corollary 1 requires, but 1.0\% of them never step back.
+
+\stmt{Computed result R4 (Same start, many routes).} Under the random scheduler, the mean coefficient of variation of Mole Surplus across routes of one start is 0.274, 0.097, 0.053, 0.028 and 0.016 for $n=10$, 25, 50, 100 and 200; the product $n\times\mathrm{CV}$ lies between 2.4 and 3.2. Surplus per move tends to about 0.51. The order’s share of run-to-run variance is 0.23 [0.17, 0.33], 0.15 [0.11, 0.22], 0.20 [0.17, 0.29] and 0.14 [0.11, 0.21] for $n=25$, 50, 100 and 200 (40 starts of 100 routes each; 95\% bootstrap intervals over starts). Textbook left-to-right passes give a Surplus at about the 21st to 42nd percentile of the random routes from the same start.
+
+\section{The October 2026 Records}
+
+Table 3 summarises the per-run records of the study described in Section 3.4 (Sabine, 2026a). Over the 1,600 runs, $S=2U$ holds in every run. Runs with frozen cells mostly stop before the sorted line; for them $S=2U$ is a direct check on the records, since the count still ends below its start, not an application of Lemma A2 to routes. This reanalysis was not specified in advance.
+
+\begin{table}[h]
+\centering\small
+\caption*{\textbf{Table 3} The October 2026 study, 100 runs of 100 cells in each row. \emph{Moves} is the mean number of swaps per run. \emph{Rises per move} is the fraction of moves at which the local count rises. \emph{Score} is the published DG index, computed with the original authors’ scorer. The published code implements pushable frozen cells, and the stuck condition is a documented one-line variant. \emph{Sorted} counts the runs that end at the sorted line. Correlations are across the 100 runs of each row}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Condition & Frozen & Moves & \shortstack[r]{Rises\\per move} & Score & \shortstack[r]{$r$(score,\\rises per move)} & \shortstack[r]{$r$(Surplus,\\moves)} & Sorted\\
+\midrule
+Cell-view, pushable & 0 & 2482 & 0.254 & 0.393 & $+0.04$ & $+0.92$ & 100\\
+ & 1 & 2469 & 0.252 & 0.393 & $+0.28$ & $+0.90$ & 100\\
+ & 2 & 2386 & 0.251 & 0.391 & $+0.22$ & $+0.94$ & 51\\
+ & 3 & 2309 & 0.250 & 0.391 & $+0.09$ & $+0.94$ & 17\\
+\addlinespace
+Cell-view, stuck & 0 & 2466 & 0.254 & 0.387 & $+0.18$ & $+0.87$ & 100\\
+ & 1 & 1615 & 0.252 & 0.412 & $-0.03$ & $+0.99$ & 0\\
+ & 2 & 1179 & 0.250 & 0.430 & $-0.01$ & $+0.99$ & 0\\
+ & 3 & 975 & 0.249 & 0.465 & $-0.31$ & $+0.99$ & 0\\
+\addlinespace
+Textbook, pushable & 0 & 2461 & 0.245 & 0.083 & $-0.92$ & $+0.72$ & 100\\
+ & 1 & 2179 & 0.252 & 0.092 & $-0.54$ & $+0.84$ & 1\\
+ & 2 & 2041 & 0.256 & 0.096 & $-0.66$ & $+0.89$ & 0\\
+ & 3 & 1798 & 0.258 & 0.107 & $-0.40$ & $+0.91$ & 0\\
+\addlinespace
+Textbook, stuck & 0 & 2453 & 0.243 & 0.083 & $-0.88$ & $+0.63$ & 100\\
+ & 1 & 1586 & 0.242 & 0.130 & $-0.49$ & $+0.92$ & 0\\
+ & 2 & 1178 & 0.239 & 0.178 & $-0.62$ & $+0.95$ & 0\\
+ & 3 & 951 & 0.239 & 0.211 & $-0.63$ & $+0.93$ & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Code and Data}
+
+All code and data are in the ancillary files of this submission (\texttt{anc/}). The code uses only the Python standard library, except that the figures need matplotlib. Every random component uses a fixed seed, and each script was run from a fresh copy to produce the results files shipped with it.
+
+\begin{description}\setlength{\itemsep}{2pt}
+\item[\texttt{code/surplus\_lab.py}] The two rulers, enumeration of routes, exact averaging over all routes by dynamic programming (Lemma A6), the smallest and largest Surplus of a start, and the random scheduler.
+\item[\texttt{code/reproduce.py}] Checks Lemmas A1–A9 (the tracker lemmas by simulation) and Conjecture C1 for $n\le8$; recomputes Results R1 and R4 and the October summaries of Table 3; writes \texttt{results.json}. About two minutes on a laptop.
+\item[\texttt{code/checks\_layers.py}] Recomputes the results under the random scheduler (Result R2), the comparison of whole routes with a spread of moments and with a chain of consecutive pairs (Result R3), the Bradley–Terry reward for one contested comparison (Corollary 2), and the tracker results on drift and refilling (Lemmas A10 and A11); writes \texttt{results\_layers.json}. A few seconds.
+\item[\texttt{code/reproduce\_essay1.py}] The pipeline of Sabine (2026a). In this bundle it supplies the three choosers and the “never worse” shares of Section 3.4; writes \texttt{results\_essay1.json}. About twenty seconds.
+\item[\texttt{code/make\_figs.py}] Draws Figs. 1–4 from \texttt{surplus\_lab.py} and \texttt{results.json}.
+\item[\texttt{data/raw\_*.json}] Per-run records of the October 2026 study: 1,600 runs in four files, one per condition (cell-view or textbook sort; pushable or stuck frozen cells).
+\item[\texttt{october\_study/}] The study’s protocol (\texttt{PREREG.md}), runner, scorer, controls and two checks, as they stood when the protocol was fixed. The runner imports the original authors’ code from a separate clone of \url{https://github.com/Zhangtaining/cell_research} at commit \texttt{1fd2bd5}, which is not redistributed here.
+\end{description}
+
+To reproduce: \texttt{python3 code/reproduce.py}, \texttt{python3 code/checks\_layers.py}, \texttt{python3 code/reproduce\_essay1.py}, then \texttt{python3 code/make\_figs.py}.
+
+
+\clearpage
+\section*{References}
+\addcontentsline{toc}{section}{References}
+{\small\raggedright\setlength{\parskip}{3pt}
+\bibent Abrahão, F. S., \& Zenil, H. (2022). Emergence and algorithmic information dynamics of systems and observers. \emph{Philosophical Transactions of the Royal Society A, 380}, 20200429. \url{https://doi.org/10.1098/rsta.2020.0429}
+\bibent Ainsworth, S. K., Hayase, J., \& Srinivasa, S. (2023). Git Re-Basin: Merging models modulo permutation symmetries. In \emph{Proceedings of the Eleventh International Conference on Learning Representations (ICLR 2023)}. \url{https://arxiv.org/abs/2209.04836}
+\bibent Angel, O., Dauvergne, D., Holroyd, A. E., \& Virág, B. (2019). The local limit of random sorting networks. \emph{Annales de l’Institut Henri Poincaré, Probabilités et Statistiques, 55}(1), 412–440. \url{https://doi.org/10.1214/18-AIHP887}
+\bibent Angel, O., Holroyd, A. E., Romik, D., \& Virág, B. (2007). Random sorting networks. \emph{Advances in Mathematics, 215}(2), 839–868. \url{https://doi.org/10.1016/j.aim.2007.05.019}
+\bibent Arthur, W. B. (1989). Competing technologies, increasing returns, and lock-in by historical events. \emph{The Economic Journal, 99}(394), 116–131. \url{https://doi.org/10.2307/2234208}
+\bibent Banu, B. (2026). Categorical semantics of ingressing patterns. arXiv:2612.11091. \url{https://doi.org/10.48550/arXiv.2612.11091}
+\bibent Bateson, G. (1972). Form, substance and difference. In \emph{Steps to an ecology of mind}. Chandler.
+\bibent Bateson, N. (2016). Symmathesy: A word in progress. In \emph{Proceedings of the 59th Annual Meeting of the International Society for the Systems Sciences (ISSS), Berlin, 2015}. ISSS.
+\bibent Bateson, N. (2017, May 28). Warm data. \emph{Hacker Noon}.
+\bibent Bateson, N. (2022). Aphanipoiesis. \emph{Journal of the International Society for the Systems Sciences, 65}(1). \url{https://journals.isss.org/index.php/jisss/article/view/3887}
+\bibent Benavoli, A., Chisci, L., \& Farina, A. (2009). Fibonacci sequence, golden section, Kalman filter and optimal control. \emph{Signal Processing, 89}(8), 1483–1488. \url{https://doi.org/10.1016/j.sigpro.2009.02.003}
+\bibent Björner, A., \& Brenti, F. (2005). \emph{Combinatorics of Coxeter groups}. Springer.
+\bibent Blake, W. (1988). \emph{The complete poetry and prose of William Blake} (D. V. Erdman, Ed.; Rev. ed.). Anchor Books.
+\bibent Bongard, J., \& Levin, M. (2023). There’s plenty of room right here: Biological systems as evolved, overloaded, multi-scale machines. \emph{Biomimetics, 8}(1), 110. \url{https://doi.org/10.3390/biomimetics8010110}
+\bibent Brand, S. (2018). Pace layering: How complex systems learn and keep learning. \emph{Journal of Design and Science}. \url{https://doi.org/10.21428/7f2e5f08}
+\bibent Branford, J., Soulier, E., \& Fichtner, L. (2025). Generative AI and democratic culture. \emph{Philosophy \& Technology, 38}, Article 123. \url{https://doi.org/10.1007/s13347-025-00953-x}
+\bibent Campbell, D. T. (1979). Assessing the impact of planned social change. \emph{Evaluation and Program Planning, 2}(1), 67–90. \url{https://doi.org/10.1016/0149-7189(79)90048-X}
+\bibent Chakraborty, S., Qiu, J., Yuan, H., et al. (2024). MaxMin-RLHF: Alignment with diverse human preferences. arXiv:2402.08925. \url{https://doi.org/10.48550/arXiv.2402.08925}
+\bibent Chirimuuta, M. (2026). A mark of the noncognitive. \emph{Biological Theory}. \url{https://doi.org/10.1007/s13752-026-00548-5}
+\bibent Chis-Ciure, R., \& Levin, M. (2025). Cognition all the way down 2.0: Neuroscience beyond neurons in the diverse intelligence era. \emph{Synthese}. \url{https://doi.org/10.1007/s11229-025-05319-6}
+\bibent Christiano, P. F., Leike, J., Brown, T. B., Martic, M., Legg, S., \& Amodei, D. (2017). Deep reinforcement learning from human preferences. In \emph{Advances in Neural Information Processing Systems 30} (pp. 4299–4307). \url{https://arxiv.org/abs/1706.03741}
+\bibent Conitzer, V., Freedman, R., Heitzig, J., et al. (2024). Social choice should guide AI alignment in dealing with diverse human feedback. arXiv:2404.10271. \url{https://doi.org/10.48550/arXiv.2404.10271}
+\bibent Crutchfield, J. P. (1994). The calculi of emergence: Computation, dynamics and induction. \emph{Physica D, 75}(1–3), 11–54. \url{https://doi.org/10.1016/0167-2789(94)90273-9}
+\bibent Daniels, G. S. (1952). \emph{The “average man”?} (Technical Note WCRD 53-7). Aero Medical Laboratory, Wright Air Development Center, Wright-Patterson Air Force Base.
+\bibent Dauvergne, D. (2022). The Archimedean limit of random sorting networks. \emph{Journal of the American Mathematical Society, 35}, 1215–1267. \url{https://doi.org/10.1090/jams/993}
+\bibent Delacroix, S. (2025). Designing with uncertainty: LLM interfaces as transitional spaces for democratic revival. \emph{Minds and Machines, 35}, Article 41. \url{https://doi.org/10.1007/s11023-025-09736-x}
+\bibent DiFrisco, J., \& Gawne, R. (2025). Biological agency: A concept without a research program. \emph{Journal of Evolutionary Biology, 38}(2), 143–156. \url{https://doi.org/10.1093/jeb/voae153}
+\bibent Dodig-Crnković, G. (2025). Platonic space as cognitive construct: Toward a framework of cognitive Platonism / Platonic cognition [Preprint]. Preprints.org. \url{https://doi.org/10.20944/preprints202512.0033.v1}
+\bibent Doshi, A. R., \& Hauser, O. P. (2024). Generative AI enhances individual creativity but reduces the collective diversity of novel content. \emph{Science Advances, 10}(28), Article eadn5290. \url{https://doi.org/10.1126/sciadv.adn5290}
+\bibent Durbin, J., \& Koopman, S. J. (2012). \emph{Time series analysis by state space methods} (2nd ed.). Oxford University Press.
+\bibent Durkheim, É. (1995). \emph{The elementary forms of religious life} (K. E. Fields, Trans.). Free Press. (Original work published 1912)
+\bibent Edelman, P., \& Greene, C. (1987). Balanced tableaux. \emph{Advances in Mathematics, 63}(1), 42–99. \url{https://doi.org/10.1016/0001-8708(87)90063-6}
+\bibent Eggenberger, F., \& Pólya, G. (1923). Über die Statistik verketteter Vorgänge. \emph{Zeitschrift für Angewandte Mathematik und Mechanik, 3}(4), 279–289. \url{https://doi.org/10.1002/zamm.19230030407}
+\bibent Estes, W. K. (1956). The problem of inference from curves based on group data. \emph{Psychological Bulletin, 53}(2), 134–140. \url{https://doi.org/10.1037/h0045156}
+\bibent Fábregas-Tejeda, A., \& Sims, M. (2025). On the prospects of basal cognition research becoming fully evolutionary: Promising avenues and cautionary notes. \emph{History and Philosophy of the Life Sciences, 47}, Article 10. \url{https://doi.org/10.1007/s40656-025-00660-y}
+\bibent Feffer, M., Heidari, H., \& Lipton, Z. C. (2023). Moral Machine or tyranny of the majority? \emph{Proceedings of the AAAI Conference on Artificial Intelligence, 37}(5). \url{https://doi.org/10.1609/aaai.v37i5.25739}
+\bibent Frankle, J., Dziugaite, G. K., Roy, D. M., \& Carbin, M. (2020). Linear mode connectivity and the lottery ticket hypothesis. In \emph{Proceedings of the 37th International Conference on Machine Learning} (PMLR 119, pp. 3259–3269).
+\bibent Friston, K. J. (2026). To be or not to be? A question of mortality. \emph{Behavioral and Brain Sciences, 49}, Article e336. \url{https://doi.org/10.1017/S0140525X25103439}
+\bibent Gerstgrasser, M., Schaeffer, R., Dey, A., Rafailov, R., Korbak, T., Sleight, H., Agrawal, R., Hughes, J., Pai, D. B., Gromov, A., Roberts, D., Yang, D., Donoho, D. L., \& Koyejo, S. (2024). Is model collapse inevitable? Breaking the curse of recursion by accumulating real and synthetic data. In \emph{Proceedings of the First Conference on Language Modeling (COLM 2024)} (pp. 4301–4329). \url{https://doi.org/10.52202/087200-0178}
+\bibent González Barman, K., Lohse, S., \& de Regt, H. W. (2025). Reinforcement learning from human feedback in LLMs: Whose culture, whose values, whose perspectives? \emph{Philosophy \& Technology, 38}, Article 35. \url{https://doi.org/10.1007/s13347-025-00861-0}
+\bibent Goodhart, C. A. E. (1975). Problems of monetary management: The U.K. experience. In \emph{Papers in monetary economics} (Vol. 1). Reserve Bank of Australia.
+\bibent Haraway, D. (1988). Situated knowledges: The science question in feminism and the privilege of partial perspective. \emph{Feminist Studies, 14}(3), 575–599. \url{https://doi.org/10.2307/3178066}
+\bibent Harvey, A. C. (1989). \emph{Forecasting, structural time series models and the Kalman filter}. Cambridge University Press.
+\bibent Haverkamp, W., Lacour, P., \& Plöckinger, U. (2026). Rethinking the AI pharmakon: What modern medicine has to say to a philosophical figure. \emph{Philosophy \& Technology, 39}(4), Article 232. \url{https://doi.org/10.1007/s13347-026-01240-z}
+\bibent Hinton, G. (2022). \emph{The forward-forward algorithm: Some preliminary investigations} (arXiv:2212.13345). arXiv. \url{https://arxiv.org/abs/2212.13345}
+\bibent Hinton, G. (2024, February 19). \emph{Will digital intelligence replace biological intelligence?} [Romanes Lecture]. University of Oxford.
+\bibent Hinton, G., Vinyals, O., \& Dean, J. (2015). \emph{Distilling the knowledge in a neural network} (arXiv:1503.02531). arXiv. \url{https://arxiv.org/abs/1503.02531}
+\bibent Hohwy, J. (2026). Self-evidencing and consciousness-specific mortal computation. \emph{Behavioral and Brain Sciences, 49}, Article e339. \url{https://doi.org/10.1017/S0140525X25103592}
+\bibent Holling, C. S. (2001). Understanding the complexity of economic, ecological, and social systems. \emph{Ecosystems, 4}(5), 390–405. \url{https://doi.org/10.1007/s10021-001-0101-5}
+\bibent Huh, M., Cheung, B., Wang, T., \& Isola, P. (2024). Position: The Platonic representation hypothesis. In \emph{Proceedings of the 41st International Conference on Machine Learning} (PMLR 235, pp. 20617–20642).
+\bibent Humphreys, D. (2025). AI’s epistemic harm: Reinforcement learning, collective bias, and the new AI culture war. \emph{Philosophy \& Technology, 38}, Article 102. \url{https://doi.org/10.1007/s13347-025-00928-y}
+\bibent Ingold, T. (2001). From the transmission of representations to the education of attention. In H. Whitehouse (Ed.), \emph{The debated mind: Evolutionary psychology versus ethnography}. Berg.
+\bibent Ingold, T. (2007). \emph{Lines: A brief history}. Routledge.
+\bibent Ingold, T. (2010). The textility of making. \emph{Cambridge Journal of Economics, 34}(1), 91–102. \url{https://doi.org/10.1093/cje/bep042}
+\bibent Ingold, T. (2023). \emph{The rise and fall of generation now}. Polity.
+\bibent James, W. (1890). \emph{The principles of psychology} (Vol. 1). Henry Holt.
+\bibent Kalff, D. M. (2003). \emph{Sandplay: A psychotherapeutic approach to the psyche}. Temenos Press. (Original work published 1966)
+\bibent Kalman, R. E. (1960). A new approach to linear filtering and prediction problems. \emph{Journal of Basic Engineering, 82}(1), 35–45. \url{https://doi.org/10.1115/1.3662552}
+\bibent Kirk, R., Mediratta, I., Nalmpantis, C., Luketina, J., Hambro, E., Grefenstette, E., \& Raileanu, R. (2024). Understanding the effects of RLHF on LLM generalisation and diversity. In \emph{International Conference on Learning Representations}. arXiv:2310.06452. \url{https://doi.org/10.48550/arXiv.2310.06452}
+\bibent Kleiner, J. (2024). \emph{Consciousness qua mortal computation} (arXiv:2403.03925). arXiv. \url{https://arxiv.org/abs/2403.03925}
+\bibent Knuth, D. E. (1998). \emph{The art of computer programming: Vol. 3. Sorting and searching} (2nd ed.). Addison-Wesley.
+\bibent Korzybski, A. (1933). \emph{Science and sanity: An introduction to non-Aristotelian systems and general semantics}. International Non-Aristotelian Library.
+\bibent Landauer, R. (1961). Irreversibility and heat generation in the computing process. \emph{IBM Journal of Research and Development, 5}(3), 183–191. \url{https://doi.org/10.1147/rd.53.0183}
+\bibent Levin, M. (2026a). Ingressing minds: Causal, non-physical patterns in-form natural, synthetic, and hybrid embodiments. \emph{Philosophies, 11}(5), Article 161. \url{https://doi.org/10.3390/philosophies11050161}
+\bibent Levin, M. (2026b, April 27). A Platonic space background for questions in consciousness [Blog post]. Substack. \url{https://mlevin77.substack.com/p/a-platonic-space-background-for-questions}
+\bibent Levin, M. (n.d.). Frequently asked questions. Retrieved 21 December 2026, from \url{https://drmichaellevin.org/resources/}
+\bibent Lowenfeld, M. (1979). \emph{The world technique}. Allen \& Unwin.
+\bibent Marcus, G. F., Pinker, S., Ullman, M., Hollander, M., Rosen, T. J., \& Xu, F. (1992). Overregularization in language acquisition. \emph{Monographs of the Society for Research in Child Development, 57}(4). \url{https://doi.org/10.2307/1166115}
+\bibent McMahan, H. B., Moore, E., Ramage, D., Hampson, S., \& Agüera y Arcas, B. (2017). Communication-efficient learning of deep networks from decentralized data. In \emph{Proceedings of the 20th International Conference on Artificial Intelligence and Statistics} (PMLR 54, pp. 1273–1282).
+\bibent Milinkovic, B., \& Aru, J. (2026). On biological and artificial consciousness: A case for biological computationalism. \emph{Neuroscience \& Biobehavioral Reviews, 181}, Article 106524. \url{https://doi.org/10.1016/j.neubiorev.2025.106524}
+\bibent Molenaar, P. C. M. (2004). A manifesto on psychology as idiographic science: Bringing the person back into scientific psychology, this time forever. \emph{Measurement: Interdisciplinary Research and Perspectives, 2}(4), 201–218. \url{https://doi.org/10.1207/s15366359mea0204_1}
+\bibent Momeni, A., Rahmani, B., Scellier, B., Wright, L. G., McMahon, P. L., Wanjura, C. C., et al. (2025). Training of physical neural networks. \emph{Nature, 645}, 53–61. \url{https://doi.org/10.1038/s41586-025-09384-2}
+\bibent Muth, J. F. (1960). Optimal properties of exponentially weighted forecasts. \emph{Journal of the American Statistical Association, 55}(290), 299–306. \url{https://doi.org/10.1080/01621459.1960.10482064}
+\bibent Nagel, T. (1986). \emph{The view from nowhere}. Oxford University Press.
+\bibent Ororbia, A., \& Friston, K. (2023). \emph{Mortal computation: A foundation for biomimetic intelligence} (arXiv:2311.09589). arXiv. \url{https://arxiv.org/abs/2311.09589}
+\bibent Ouyang, L., Wu, J., Jiang, X., Almeida, D., Wainwright, C., Mishkin, P., et al. (2022). Training language models to follow instructions with human feedback. In \emph{Advances in Neural Information Processing Systems 35} (pp. 27730–27744). \url{https://arxiv.org/abs/2203.02155}
+\bibent Padmakumar, V., \& He, H. (2024). Does writing with language models reduce content diversity? In \emph{International Conference on Learning Representations}. arXiv:2309.05196. \url{https://doi.org/10.48550/arXiv.2309.05196}
+\bibent Pattison, C. (2026). Non-ideal foundations for preference-based AI alignment. \emph{Philosophy \& Technology, 39}, Article 97. \url{https://doi.org/10.1007/s13347-026-01102-8}
+\bibent Peterson, M. (2025). Aligning technology with human values: The measurement problem. \emph{Philosophy \& Technology, 38}, Article 118. \url{https://doi.org/10.1007/s13347-025-00944-y}
+\bibent Prentice, D. A., \& Miller, D. T. (1993). Pluralistic ignorance and alcohol use on campus: Some consequences of misperceiving the social norm. \emph{Journal of Personality and Social Psychology, 64}(2), 243–256. \url{https://doi.org/10.1037/0022-3514.64.2.243}
+\bibent Queloz, M. (2025). Can AI rely on the systematicity of truth? The challenge of modelling normative domains. \emph{Philosophy \& Technology, 38}, Article 34. \url{https://doi.org/10.1007/s13347-025-00864-x}
+\bibent Rangel Teixeira, A. (2026). Sirens, cyborgs, and AI’s ideal justice. \emph{Philosophy \& Technology, 39}, Article 239. \url{https://doi.org/10.1007/s13347-026-01250-x}
+\bibent Rappaport, R. A. (1999). \emph{Ritual and religion in the making of humanity}. Cambridge University Press.
+\bibent Ronald, E. M. A., Sipper, M., \& Capcarrère, M. S. (1999). Design, observation, surprise! A test of emergence. \emph{Artificial Life, 5}(3), 225–239. \url{https://doi.org/10.1162/106454699568755}
+\bibent Rosa, H. (2013). \emph{Social acceleration: A new theory of modernity} (J. Trejo-Mathys, Trans.). Columbia University Press.
+\bibent Rose, T. (2016). \emph{The end of average: How we succeed in a world that values sameness}. HarperOne.
+\bibent Rudko, I., \& Bashirpour Bonab, A. B. (2025). ChatGPT is incredible (at being average). \emph{Ethics and Information Technology, 27}, Article 36. \url{https://doi.org/10.1007/s10676-025-09845-2}
+\bibent Sabine, A. (2026a). \emph{The Eagle, the Mole and the Journey to B: A sandtray reading of a sorting experiment, written for William Blake’s bicentenary} [Preprint]. Zenodo. \url{https://doi.org/10.5281/zenodo.25388808}
+\bibent Sabine, A. (2026b). \emph{How the Mole became the Eagle: Mortal computation, averaged journeys and the view from nowhere} [Preprint]. Zenodo. \url{https://doi.org/10.5281/zenodo.25421250}
+\bibent Schaeffer, R., Miranda, B., \& Koyejo, S. (2023). Are emergent abilities of large language models a mirage? In \emph{Advances in Neural Information Processing Systems 36}. arXiv:2304.15004. \url{https://doi.org/10.48550/arXiv.2304.15004}
+\bibent Seth, A. K. (2026). Conscious artificial intelligence and biological naturalism. \emph{Behavioral and Brain Sciences, 49}, Article e315. \url{https://doi.org/10.1017/S0140525X25000032}
+\bibent Shumailov, I., Shumaylov, Z., Zhao, Y., Papernot, N., Anderson, R., \& Gal, Y. (2024). AI models collapse when trained on recursively generated data. \emph{Nature, 631}, 755–759. \url{https://doi.org/10.1038/s41586-024-07566-y}
+\bibent Sorensen, T., Moore, J., Fisher, J., Gordon, M., Mireshghallah, N., Rytting, C. M., et al. (2024). Position: A roadmap to pluralistic alignment. In \emph{Proceedings of the 41st International Conference on Machine Learning} (PMLR 235, pp. 46280–46302).
+\bibent Stanley, R. P. (1984). On the number of reduced decompositions of elements of Coxeter groups. \emph{European Journal of Combinatorics, 5}(4), 359–372. \url{https://doi.org/10.1016/S0195-6698(84)80039-6}
+\bibent Stiegler, B. (1998). \emph{Technics and time, 1: The fault of Epimetheus} (R. Beardsworth \& G. Collins, Trans.). Stanford University Press.
+\bibent Thelen, E., \& Smith, L. B. (1994). \emph{A dynamic systems approach to the development of cognition and action}. MIT Press.
+\bibent Wei, J., Tay, Y., Bommasani, R., Raffel, C., Zoph, B., Borgeaud, S., et al. (2022). Emergent abilities of large language models. \emph{Transactions on Machine Learning Research}. arXiv:2206.07682. \url{https://doi.org/10.48550/arXiv.2206.07682}
+\bibent Weil, S. (2002). \emph{Gravity and grace} (E. Crawford \& M. von der Ruhr, Trans.). Routledge. (Original work published 1947)
+\bibent Wiltermuth, S. S., \& Heath, C. (2009). Synchrony and cooperation. \emph{Psychological Science, 20}(1), 1–5. \url{https://doi.org/10.1111/j.1467-9280.2008.02253.x}
+\bibent Winnicott, D. W. (1965). Ego distortion in terms of true and false self. In \emph{The maturational processes and the facilitating environment} (pp. 140–152). Hogarth Press. (Original work published 1960)
+\bibent Winnicott, D. W. (1971). \emph{Playing and reality}. Tavistock.
+\bibent Wortsman, M., Ilharco, G., Gadre, S. Y., Roelofs, R., Gontijo-Lopes, R., Morcos, A. S., et al. (2022). Model soups: Averaging weights of multiple fine-tuned models improves accuracy without increasing inference time. In \emph{Proceedings of the 39th International Conference on Machine Learning} (PMLR 162, pp. 23965–23998).
+\bibent Zelny, A. (2025). Offloading wisdom: Four technological relations that mediate phronesis. \emph{Philosophy \& Technology, 38}, Article 56. \url{https://doi.org/10.1007/s13347-025-00889-2}
+\bibent Zhang, T., Goldstein, A., \& Levin, M. (2025). Classical sorting algorithms as a model of morphogenesis: Self-sorting arrays reveal unexpected competencies in a minimal model of basal intelligence. \emph{Adaptive Behavior, 33}(1), 25–54. \url{https://doi.org/10.1177/10597123241269740}
+\bibent Zhi-Xuan, T., Carroll, M., Franklin, M., \& Ashton, H. (2025). Beyond preferences in AI alignment. \emph{Philosophical Studies, 182}(7), 1813–1863. \url{https://doi.org/10.1007/s11098-024-02249-w}
+\par}
+
+\end{document}
