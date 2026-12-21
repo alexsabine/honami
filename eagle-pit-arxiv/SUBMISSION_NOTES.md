@@ -57,6 +57,11 @@ The affiliation line has been removed. The date is fixed with `\date`-style text
 - **E15.** Corollary 1 wording on p. 25, about where the loss is largest.
 - **E16.** "A DRAM chip".
 - **E17.** The AI-use sentence.
+- **Blake and Bateson additions (agreed 21 December).**
+  - §10.2: the Printing house in Hell sentence (*Marriage of Heaven and Hell*, plate 15), plus a gloss on the six chambers and the Eagle.
+  - §10.3: "teaching is translation running both ways", in the author's own voice and not attributed to Bateson.
+  - Conclusion: now names Los's Halls.
+  - Check the plate 15 wording and page (believed E40) against Erdman before submitting.
 - **O4.** The Table 3 column is now headed "r(score, rises per move)".
 - **Two small timing and typo fixes.** Appendix C now says `checks_layers.py` takes "a few seconds" (it ran in 5 s, not about fifteen). "ex-ploratory", "maximumlikelihood" and "Harper- One" are fixed.
 
