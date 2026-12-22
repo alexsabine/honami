@@ -10,6 +10,7 @@ in the paper (see its Appendix C). Lemma, result and table numbers below are the
 | `code/surplus_lab.py` | The two rulers (inversions, descents), enumeration of routes, exact averaging over all routes by dynamic programming (Lemma A6), smallest and largest Surplus of a start, the random scheduler. |
 | `code/reproduce.py` | Checks Lemmas A1–A9 (A8–A9 by simulation) and Conjecture C1 for n ≤ 8; recomputes Result R1 (Table 2), Result R4 and the October summaries (Table 3). Writes `results.json`. About two minutes. |
 | `code/checks_layers.py` | Result R2 (random scheduler, every start of 4–7), Result R3 (spread of moments vs. routes vs. pair chain), Corollaries 1–2, Lemmas A10–A11. Writes `results_layers.json`. |
+| `code/checks_seat.py` | Result R5 (no route walks its averaged journey wherever routes differ, every start of 3–7). Writes `results_seat.json`. |
 | `code/reproduce_essay1.py` | The pipeline of Sabine (2026a): the three choosers and the "never worse" shares of Section 3.4. Writes `results_essay1.json`. |
 | `code/make_figs.py` | Draws Figs. 1–4 into `figs/` from `surplus_lab.py` and `results.json` (needs matplotlib). |
 | `data/raw_*.json` | Per-run records of the October 2026 study: 1,600 runs in four files (cell-view `cv` or textbook `cl` sort; pushable `movable` or stuck `immovable` frozen cells). |
@@ -22,6 +23,7 @@ From this folder, with Python 3.10 or later:
 
     python3 code/reproduce.py
     python3 code/checks_layers.py
+    python3 code/checks_seat.py
     python3 code/reproduce_essay1.py
     python3 code/make_figs.py
 
