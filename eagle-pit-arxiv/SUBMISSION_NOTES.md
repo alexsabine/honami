@@ -1,4 +1,4 @@
-# arXiv submission: *Does the Eagle Know What Is in the Pit?*
+# arXiv submission: *A Path No One Walks: Does the Eagle Know What Is in the Pit?*
 
 21 December 2026. Everything here was built from the 47-page PDF (PHTE-D-26-02692), rebuilt as LaTeX, with the agreed edits applied.
 
@@ -28,13 +28,14 @@ The affiliation line has been removed. The date is fixed with `\date`-style text
 
 ## Form fields
 
-- **Title:** Does the Eagle Know What Is in the Pit? Rulers, averaged journeys and the view from nowhere in a self-sorting array
+- **Title:** A Path No One Walks: Does the Eagle Know What Is in the Pit?
+  (The PDF also carries the subtitle "Rulers, averaged journeys and the view from nowhere in a self-sorting array". Leave it out of the form title; the form abstract carries the technical keywords.)
 - **Authors:** Alexander Sabine
 - **Abstract (1870 characters, ASCII; paste as is):**
 
 > Zhang, Goldstein and Levin reported that self-sorting arrays show delayed gratification, in that they step away from the sorted state to gain later, and more so when frozen cells are added. I show that the backward steps exist on one ruler and not on another. On the global count of inversions every move goes forward; on the local count of descents, used for the published score, moves can go back. A pre-registered reproduction on the authors' code finds that the published rise with frozen cells does not reproduce as the code is published. In an exploratory comparison with stuck cells, the score rises by 20% while backward steps fall by 61%, almost entirely because the walks shorten; reordering the same moves changes the score sixfold. I argue that the reading lies in the choice of ruler. I then ask what happens when local journeys are pooled. A short lemma shows that averaging routes with a common start and end never gives more Surplus, the distance travelled beyond the direct line, than the routes have on average, and removes it exactly where routes disagree in sign. Exact counts up to eight elements show that the equal-weight average of every local journey from a reversed line never steps back. For seven elements, in 93% of starts where every route must step back, the average is smoother than any route that can be walked. The result depends on how routes are weighted. Under a random scheduler, the averaged journey for five elements steps back once. The averaged journey is both made and found, in Winnicott's sense, and an exact example of a Platonic-looking form produced downstream of histories. I draw consequences for emergence, preference aggregation in AI alignment, model collapse and education, state predictions that could fail, and grade every claim as proved, counted, sampled, exploratory or interpretive. Code and data are provided.
 
-- **Comments:** `39 pages, 4 figures, 3 tables. Code and data in ancillary files.`
+- **Comments:** `40 pages, 4 figures, 3 tables. Code and data in ancillary files.`
 - **Category:** primary **cs.NE** (Neural and Evolutionary Computing), which is where Zhang et al. is filed. Cross-list to **cs.AI**, **cs.CY** and **math.CO**. Moderators can move a mainly philosophical paper to another category; the cs.CY cross-list makes that less likely to cause trouble.
 - **Licence:** CC BY 4.0 matches `anc/LICENSE` (text and data CC BY 4.0, code MIT).
 
