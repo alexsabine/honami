@@ -4,492 +4,392 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Fairyland: a book of Daisy Makeig-Jones and her lustre</title>
-<meta name="description" content="A private book about Daisy Makeig-Jones and Wedgwood Fairyland Lustre: her life, the world she grew up in, British fairy lore, how the ware was made, the patterns, a timeline and a pinball table.">
+<title>Fairyland: a little book of Daisy Makeig-Jones, for Fairy Jane</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
 <style>
-:root{
-  --paper:#fffdf8; --wash:#f8f3e4; --ink:#14202a; --soft:#4d5a61; --hair:#d9cfae;
-  --gold:#b98619; --goldtext:#8f6610; --leaf:#e0ae35; --pale:#f4e6b8; --viridian:#0d7a70; --deep:#0a5651;
-  --night:#0b0b2e; --plum:#3a1c7a; --rose:#b23a6a;
-  --fell:"IM Fell English","Iowan Old Style","Palatino Linotype",Georgia,serif;
-  --caps:"IM Fell English SC","IM Fell English",Georgia,serif;
-  --body:"Source Serif 4",Georgia,"Times New Roman",serif;
-  --gutter:clamp(18px,4.5vw,36px); --measure:68ch;
-}
+:root{--paper:#fffdf8;--wash:#f8f3e4;--ink:#14202a;--soft:#4d5a61;--hair:#d9cfae;--gold:#b98619;--goldtext:#8f6610;--leaf:#e0ae35;--pale:#f4e6b8;--deep:#0a5651;--night:#0b0b2e;--rose:#b23a6a;
+ --fell:"IM Fell English","Iowan Old Style","Palatino Linotype",Georgia,serif;--caps:"IM Fell English SC","IM Fell English",Georgia,serif;--body:"Source Serif 4",Georgia,"Times New Roman",serif}
 *,*::before,*::after{box-sizing:border-box;border-radius:0}
-html{scroll-behavior:smooth;scroll-padding-top:70px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 19px/1.68 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-img,canvas{max-width:100%;display:block}
-a{color:var(--deep);text-decoration-color:var(--leaf);text-decoration-thickness:1.5px;text-underline-offset:4px}
-a:hover{color:var(--goldtext)}
-a:focus-visible,button:focus-visible,li:focus-visible{outline:2px solid var(--viridian);outline-offset:3px}
-h1,h2,h3{font-family:var(--fell);font-weight:400;line-height:1.12;margin:0}
-p{margin:0 0 1.05em}
-.wrap{max-width:1060px;margin:0 auto;padding:0 var(--gutter)}
-.text{max-width:var(--measure)}
-.caps{font:400 15px/1.3 var(--caps);letter-spacing:.11em;color:var(--goldtext);text-transform:lowercase;font-variant:small-caps}
-sup.ref a{font:600 12.5px/1 var(--body);text-decoration:none;color:var(--goldtext);padding:0 1px}
-sup.ref a:hover{color:var(--deep);text-decoration:underline}
-
-/* running head */
-.top{position:sticky;top:0;z-index:20;background:rgba(255,253,248,.93);backdrop-filter:blur(6px);border-bottom:1px solid var(--hair)}
-.top .wrap{display:flex;align-items:center;gap:18px;min-height:52px}
-.top b{font:400 19px var(--fell);letter-spacing:.02em;white-space:nowrap}
-.top nav{display:flex;gap:16px;overflow-x:auto;scrollbar-width:none;font:400 14.5px var(--caps);letter-spacing:.08em;white-space:nowrap;padding:6px 0}
-.top nav::-webkit-scrollbar{display:none}
-.top nav a{text-decoration:none;color:var(--soft);padding:6px 0;border-bottom:1.5px solid transparent}
-.top nav a:hover{color:var(--ink);border-bottom-color:var(--leaf)}
-
-/* cover */
-.cover{background:radial-gradient(120% 90% at 50% 30%,#1b1552 0%,#0b0b2e 55%,#060616 100%);color:var(--pale);position:relative;overflow:hidden}
-.cover .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(10px,3vw,40px);align-items:center;min-height:min(92vh,820px);padding-top:28px;padding-bottom:28px}
-.cover h1{font-size:clamp(54px,10.5vw,128px);letter-spacing:.01em;line-height:.95;background:linear-gradient(176deg,#fff3c4 8%,#e0ae35 44%,#9a6a10 56%,#f0c865 78%,#b98619);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
-.cover .sub{font:italic 400 clamp(19px,2.6vw,27px)/1.35 var(--fell);color:#eadfb9;margin:14px 0 22px;max-width:24ch}
-.cover .ded{font:400 16px/1.4 var(--caps);letter-spacing:.14em;color:var(--leaf)}
-.cover .ded i{display:block;font:italic 400 17px var(--fell);letter-spacing:0;color:#cfc39a;margin-top:6px}
-.cover .rule{width:min(320px,70%);height:1px;background:linear-gradient(90deg,var(--leaf),transparent);margin:22px 0}
-.potbox{position:relative;aspect-ratio:4/5;max-height:76vh;width:100%}
-.potbox canvas{width:100%;height:100%;cursor:grab;touch-action:pan-y}
-.potbox.nogl::after{content:"The turning pot needs WebGL, which this browser has switched off.";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;font-style:italic;color:#cfc39a}
-.cover small{position:absolute;right:var(--gutter);bottom:12px;font:italic 400 13.5px var(--fell);color:#9a916f}
-@media (max-width:760px){.cover .wrap{grid-template-columns:1fr;min-height:0}.potbox{max-height:56vh}}
-
-/* chapters */
-section.ch{padding:clamp(54px,8vw,96px) 0 clamp(30px,5vw,56px);border-top:1px solid var(--hair)}
-.ch header{margin-bottom:26px}
-.ch .no{font:400 15.5px var(--caps);letter-spacing:.16em;color:var(--goldtext)}
-.ch h2{font-size:clamp(36px,5.6vw,62px);margin:6px 0 10px}
-.ch .lede{font:italic 400 clamp(20px,2.4vw,24px)/1.45 var(--fell);color:var(--soft);max-width:44ch}
-.ch h3{font-size:clamp(24px,3vw,30px);margin:1.7em 0 .5em}
-.drop::first-letter{font:400 4.2em/.78 var(--fell);float:left;padding:.06em .1em 0 0;color:var(--gold)}
-.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,300px);gap:clamp(24px,5vw,56px);align-items:start}
-@media (max-width:860px){.cols{grid-template-columns:1fr}}
-
-/* plates */
-.plate{position:relative;display:block;padding:9px;border:1px solid var(--hair);background:var(--paper);box-shadow:0 26px 50px -34px rgba(20,32,42,.55);margin:0}
-.plate::before{content:"";position:absolute;inset:4px;border:1px solid var(--leaf);opacity:.7;pointer-events:none}
-.plate img{width:100%;height:auto}
-figcaption{font:400 15px/1.45 var(--body);color:var(--soft);margin-top:10px}
-figcaption b{font:400 15px var(--caps);letter-spacing:.08em;color:var(--goldtext)}
-
-/* the three guides */
-.guide{display:grid;grid-template-columns:54px 1fr;gap:14px;align-items:start;margin:1.5em 0;padding:14px 16px 14px 14px;background:var(--wash);border-left:3px solid var(--leaf);max-width:var(--measure)}
-.guide svg{width:54px;height:54px}
-.guide p{margin:0;font:italic 400 18.5px/1.5 var(--fell);color:#2a3a42}
-.guide b{display:block;font:400 14px/1.2 var(--caps);letter-spacing:.12em;font-style:normal;color:var(--goldtext);margin-bottom:3px}
-.guide.mote{border-left-color:var(--rose)}.guide.arachne{border-left-color:var(--plum)}
-.cast{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:26px 0 6px}
-.cast div{padding:16px;border:1px solid var(--hair);background:var(--wash)}
-.cast svg{width:64px;height:64px;margin-bottom:6px}
-.cast b{display:block;font:400 21px var(--fell)}.cast span{font-size:16.5px;color:var(--soft);line-height:1.5;display:block}
-@media (max-width:760px){.cast{grid-template-columns:1fr}}
-
-/* facts, tables, lists */
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1px;background:var(--hair);border:1px solid var(--hair);margin:24px 0}
-.facts div{background:var(--paper);padding:14px 16px}
-.facts dt{font:400 14px var(--caps);letter-spacing:.1em;color:var(--goldtext)}
-.facts dd{margin:2px 0 0;font:400 21px/1.25 var(--fell)}
-.facts dd small{display:block;font:400 15px/1.4 var(--body);color:var(--soft)}
-table{border-collapse:collapse;width:100%;font-size:17px;margin:18px 0}
-th{font:400 14.5px var(--caps);letter-spacing:.09em;color:var(--goldtext);text-align:left;border-bottom:1.5px solid var(--leaf);padding:8px 10px 8px 0;vertical-align:bottom}
-td{border-bottom:1px solid var(--hair);padding:10px 12px 10px 0;vertical-align:top}
-td:first-child{font:400 19px/1.3 var(--fell);white-space:nowrap}
-.scroll{overflow-x:auto}
-@media (max-width:700px){td:first-child{white-space:normal}}
-.schemes{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:20px 0}
-.schemes div{padding:14px;color:#fff;min-height:118px;display:flex;flex-direction:column;justify-content:flex-end;border:1px solid var(--hair);position:relative}
-.schemes div::after{content:"";position:absolute;inset:4px;border:1px solid rgba(240,200,101,.75);pointer-events:none}
-.schemes b{font:400 21px var(--fell)}.schemes span{font-size:15px;line-height:1.35;opacity:.92}
-
-/* timeline */
-.time{list-style:none;margin:22px 0;padding:0;border-left:2px solid var(--leaf);max-width:var(--measure)}
-.time li{position:relative;padding:0 0 18px 26px}
-.time li::before{content:"";position:absolute;left:-7px;top:.5em;width:12px;height:12px;background:var(--paper);border:2px solid var(--gold);transform:rotate(45deg)}
-.time time{display:block;font:400 21px var(--fell);color:var(--goldtext)}
-.time li.dark::before{background:var(--night);border-color:var(--night)}
-
-/* the kiln demonstration */
-.kiln{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:0;border:1px solid var(--hair);background:var(--wash);margin:26px 0;box-shadow:0 30px 60px -40px rgba(20,32,42,.6)}
-.kiln .stagebox{position:relative;background:radial-gradient(110% 90% at 50% 35%,#4a4458 0%,#221f2e 60%,#121019 100%);min-height:460px}
-.kiln .stagebox canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}
-.kiln .stagebox.nogl::after{content:"The 3D demonstration needs WebGL. The steps are all written out beside it.";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font-style:italic;color:#cfc39a}
-.kiln .bar{position:absolute;left:0;right:0;bottom:0;display:flex;gap:10px;align-items:center;padding:12px;background:linear-gradient(transparent,rgba(8,8,20,.85))}
-.kiln button{font:400 15.5px var(--caps);letter-spacing:.08em;background:var(--paper);color:var(--ink);border:1px solid var(--leaf);padding:9px 16px;min-height:44px;cursor:pointer}
-.kiln button:disabled{opacity:.4;cursor:default}
-.kiln #stepNum{color:var(--pale);font:italic 400 16px var(--fell);margin-left:auto}
-.kiln #stepCap{position:absolute;left:12px;right:12px;top:12px;color:#f4ecd4;font:400 16.5px/1.45 var(--body);background:rgba(8,8,20,.62);padding:10px 12px;border-left:2px solid var(--leaf)}
-#steps{list-style:none;margin:0;padding:0;counter-reset:s;max-height:640px;overflow:auto}
-#steps li{counter-increment:s;padding:13px 16px 13px 54px;border-bottom:1px solid var(--hair);position:relative;cursor:pointer;font-size:17px;line-height:1.5}
-#steps li::before{content:counter(s);position:absolute;left:14px;top:12px;width:28px;height:28px;border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;font:400 17px var(--fell);color:var(--goldtext);background:var(--paper)}
-#steps li.on{background:var(--paper);box-shadow:inset 3px 0 0 var(--gold)}
-#steps li.done::before{background:var(--gold);color:#fff}
-#steps b{display:block;font:400 20px/1.25 var(--fell)}
-#steps .fire{display:block;font:400 13.5px var(--caps);letter-spacing:.1em;color:#b0451a}
-@media (max-width:860px){.kiln{grid-template-columns:1fr}.kiln .stagebox{min-height:420px}#steps{max-height:none}}
-
-/* the V&A cabinet */
-.cab{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px;margin:22px 0}
-.cab a{display:block;text-decoration:none;color:inherit}
-.cab .plate{padding:7px;background:#12121c}.cab img{aspect-ratio:1/1;object-fit:contain;background:#12121c}
-.cab b{display:block;font:400 18.5px/1.25 var(--fell);margin-top:9px}.cab span{display:block;font-size:14.5px;color:var(--soft);line-height:1.4}
-.pick{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
-.pick button{font:400 15px var(--caps);letter-spacing:.08em;background:var(--paper);color:var(--ink);border:1px solid var(--hair);padding:8px 14px;min-height:44px;cursor:pointer}
-.pick button[aria-pressed="true"]{border-color:var(--gold);background:var(--pale)}
-.note{font-size:16px;color:var(--soft);max-width:var(--measure)}
-.play{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px;align-items:center;background:radial-gradient(120% 120% at 20% 10%,#1b1552,#0b0b2e);color:var(--pale);padding:clamp(22px,4vw,40px);margin:24px 0;position:relative}
-.play::before{content:"";position:absolute;inset:6px;border:1px solid rgba(224,174,53,.6);pointer-events:none}
-.play h3{margin:0 0 6px;font-size:clamp(28px,4vw,40px);color:var(--leaf)}.play p{margin:0;color:#e8debb;max-width:52ch}
-.play a.btn{position:relative;font:400 19px var(--caps);letter-spacing:.1em;text-decoration:none;color:#1a1204;background:linear-gradient(#f4d67c,#c8922a);border:1px solid #fff0b8;padding:14px 26px;white-space:nowrap}
-@media (max-width:700px){.play{grid-template-columns:1fr}}
-ol.src{padding-left:1.4em;max-width:78ch}ol.src li{margin:0 0 .65em;font-size:17px;line-height:1.5}
-ol.src li:target{background:var(--pale)}
-footer{border-top:1px solid var(--hair);padding:30px 0 60px;color:var(--soft);font-size:16px}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media print{.top,.kiln .bar,.pick{display:none}.cover{background:#0b0b2e;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+html,body{margin:0;height:100%}
+body{background:var(--paper);color:var(--ink);font:400 18px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+.js body{overflow:hidden;background:radial-gradient(120% 90% at 50% 35%,#231a5c 0%,#0b0b2e 55%,#05050f 100%)}
+a{color:var(--deep);text-decoration-color:var(--leaf);text-decoration-thickness:1.5px;text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--leaf);outline-offset:2px}
+h2,h3{font-family:var(--fell);font-weight:400;line-height:1.12;margin:0}
+/* without scripts the book is simply a long page */
+#src{max-width:66ch;margin:0 auto;padding:30px 20px}
+.js #src{position:absolute;left:-99999px;top:0;width:600px;visibility:hidden}
+#stage,#bar{display:none}
+.js #stage{display:grid;place-items:center;position:fixed;inset:0 0 52px 0;perspective:2800px;overflow:hidden;opacity:0;transition:opacity .6s}
+.js .ready #stage{opacity:1}
+#book{position:relative;width:calc(var(--pw)*2);height:var(--ph);transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,.1,.2,1)}
+.single #book{width:var(--pw)}
+.leaf{position:absolute;top:0;left:50%;width:var(--pw);height:var(--ph);transform-origin:left center;transform-style:preserve-3d;transform:translateZ(var(--z,0px)) rotateY(0deg);transition:transform .95s cubic-bezier(.3,.08,.2,1);cursor:pointer}
+.single .leaf{left:0}
+.leaf.turned{transform:translateZ(var(--z,0px)) rotateY(-180deg)}
+.single .leaf.turned{visibility:hidden;transition:transform .8s cubic-bezier(.3,.08,.2,1),visibility 0s .8s}
+.leaf:not(.near){visibility:hidden}
+.face{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--paper);box-shadow:0 18px 50px -18px rgba(0,0,0,.75)}
+.backf{transform:rotateY(180deg)}
+#holder{position:absolute;left:-99999px;top:0;visibility:hidden}
+.page{position:relative;width:var(--pw);height:var(--ph);font-size:var(--fs);line-height:1.56;background:var(--paper);color:var(--ink);cursor:auto}
+.page .inner{position:absolute;inset:6.5% 9.5% 9% 9.5%;overflow:hidden}
+.front .page::after,.backf .page::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(60,40,10,.20),rgba(60,40,10,.05) 5%,transparent 14%)}
+.backf .page::after{background:linear-gradient(270deg,rgba(60,40,10,.20),rgba(60,40,10,.05) 5%,transparent 14%)}
+.page.cover .inner,.page.endpaper .inner{inset:0}
+.page.cover img{width:100%;height:100%;object-fit:cover;display:block}
+.page.cover::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,220,130,.35),inset 14px 0 18px -10px rgba(0,0,0,.6)}
+.page.endpaper,.page.back{background:radial-gradient(120% 90% at 50% 30%,#2a1f6e,#0b0b2e 60%,#060616);color:var(--pale)}
+.page.endpaper .inner,.page.back .inner{display:grid;place-items:center;text-align:center;padding:12%}
+.plateb{border:1px solid var(--leaf);padding:9% 8%;position:relative;background:rgba(8,8,30,.45)}
+.plateb::before{content:"";position:absolute;inset:5px;border:1px solid rgba(224,174,53,.5)}
+.plateb span{display:block;font:400 .82em var(--caps);letter-spacing:.16em;color:var(--leaf)}
+.plateb b{display:block;font:400 2.3em/1.1 var(--fell);margin:.3em 0;background:linear-gradient(176deg,#fff3c4 8%,#e0ae35 46%,#9a6a10 58%,#f0c865 80%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.plateb i{font:italic 400 1.05em/1.4 var(--fell);color:#d9cfae;display:block}
+.plateb img{width:34%;height:auto;margin:0 auto .6em;display:block}
+.folio{position:absolute;left:9.5%;right:9.5%;bottom:3.4%;display:flex;justify-content:space-between;align-items:baseline;font:400 .74em var(--caps);letter-spacing:.12em;color:#9a8f6c}
+.folio b{font:400 1.25em var(--fell);color:var(--goldtext);letter-spacing:0}
+.verso .folio{flex-direction:row-reverse}
+/* type on the page */
+.page p{margin:0 0 .72em;hyphens:auto;-webkit-hyphens:auto}
+.page p.cont{text-indent:0}
+.opener{margin:6% 0 1.2em;padding-bottom:.9em;border-bottom:1px solid var(--hair)}
+.opener span{font:400 .82em var(--caps);letter-spacing:.17em;color:var(--goldtext)}
+.opener h2{font-size:2.35em;margin:.12em 0 .2em}
+.opener p{font:italic 400 1.14em/1.4 var(--fell);color:var(--soft);margin:0}
+.page h3{font-size:1.45em;margin:.9em 0 .35em;color:#1d2c36}
+p.drop::first-letter{font:400 3.6em/.78 var(--fell);float:left;padding:.07em .09em 0 0;color:var(--gold)}
+sup{font:600 .66em/1 var(--body);color:var(--goldtext);padding-left:1px}
+sup a{color:inherit;text-decoration:none}
+.stk{float:right;width:calc(var(--pw)*.27*var(--w,1));height:auto;margin:.1em -2% .3em .7em;transform:rotate(var(--tilt,3deg));filter:drop-shadow(0 3px 4px rgba(20,20,40,.35));shape-margin:.5em;user-select:none}
+.stk.l{float:left;margin:.1em .7em .3em -2%}
+.stk.big{width:calc(var(--pw)*.36*var(--w,1))}
+p.say{display:flow-root;background:var(--wash);border-left:3px solid var(--leaf);padding:.6em .8em .6em .6em;font:italic 400 1.04em/1.42 var(--fell);color:#2a3a42;margin:.9em 0}
+p.say .who{float:left;width:3.5em;height:3.9em;object-fit:contain;margin:0 .6em 0 0;filter:drop-shadow(0 2px 3px rgba(20,20,40,.3))}
+p.say b{display:block;font:400 .78em/1.2 var(--caps);letter-spacing:.13em;font-style:normal;color:var(--goldtext);margin-bottom:.15em}
+p.say[data-s=frog]{border-left-color:var(--rose)}p.say[data-s=pixie]{border-left-color:#3a1c7a}
+p.cast{display:flow-root;margin:0 0 1em}
+p.cast img{float:left;width:22%;height:auto;margin:0 .9em .2em 0;filter:drop-shadow(0 3px 4px rgba(20,20,40,.35))}
+p.cast b{font:400 1.25em var(--fell);display:block}
+p.toc{margin:0 0 .38em;display:flex;gap:.5em;align-items:baseline}
+p.toc a{text-decoration:none;color:var(--ink);font:400 1.14em var(--fell);display:flex;flex:1;gap:.5em;align-items:baseline}
+p.toc a::after{content:"";flex:1;border-bottom:1px dotted #b9ae8a;order:1}
+p.toc a span{order:2;color:var(--goldtext)}
+p.pat b,p.tl time,p.fact b,p.q b{font:400 1.16em var(--fell);color:#1d2c36}
+p.tl time{color:var(--goldtext);margin-right:.35em}
+p.tl{padding-left:1em;border-left:2px solid var(--leaf);margin-bottom:.55em}
+p.fact b{display:block}
+p.srcp{font-size:.9em;line-height:1.42;padding-left:1.7em;text-indent:-1.7em;margin-bottom:.45em;hyphens:none;overflow-wrap:anywhere}
+p.note{font-size:.88em;color:var(--soft);line-height:1.45}
+figure.keep{margin:.4em 0 .8em;text-align:center}
+figure.keep img{max-width:100%;max-height:calc(var(--ph)*.5);width:auto;height:auto;border:1px solid var(--hair);padding:5px;background:#fff}
+figure.keep figcaption{font-size:.84em;color:var(--soft);line-height:1.4;margin-top:.5em;text-align:left}
+.skies{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:.5em 0 .9em}
+.skies div{padding:.55em .6em;color:#fff;font-size:.84em;line-height:1.3;min-height:4.6em;display:flex;flex-direction:column;justify-content:flex-end;border:1px solid rgba(224,174,53,.7)}
+.skies b{font:400 1.3em var(--fell)}
+.cabrow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4%;margin-bottom:.9em}
+.cabrow a{text-decoration:none;color:inherit;display:block;font-size:.8em;line-height:1.3}
+.cabrow img{width:100%;aspect-ratio:1/.82;object-fit:contain;background:#12121c;border:1px solid var(--leaf);padding:3px;display:block}
+.cabrow b{display:block;font:400 1.25em/1.2 var(--fell);margin-top:.3em}.cabrow span{color:var(--soft)}
+.play{display:block;text-align:center;background:radial-gradient(120% 120% at 20% 10%,#2a1f6e,#0b0b2e);color:var(--pale);padding:1.4em 1em;margin:.8em 0;border:1px solid var(--leaf)}
+.play b{display:block;font:400 1.7em var(--fell);color:var(--leaf)}
+.play a{display:inline-block;margin-top:.8em;font:400 1.05em var(--caps);letter-spacing:.1em;text-decoration:none;color:#1a1204;background:linear-gradient(#f4d67c,#c8922a);border:1px solid #fff0b8;padding:.6em 1.3em}
+/* the making, in three dimensions */
+#kilnBlock{height:100%;display:flex;flex-direction:column}
+#kilnBox{position:relative;flex:1;min-height:0;background:radial-gradient(110% 90% at 50% 35%,#4a4458 0%,#221f2e 60%,#121019 100%);border:1px solid var(--hair)}
+#kilnBox canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
+#kilnBox.nogl::after{content:"The turning plate needs WebGL, which this browser has switched off. The ten steps are written out on the next pages.";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:10%;font-style:italic;color:#cfc39a}
+#stepNum{position:absolute;right:.6em;top:.4em;color:var(--pale);font:italic 400 .9em var(--fell)}
+#stepCap{min-height:8.2em;padding:.6em 0 .2em;font-size:.95em;line-height:1.42}
+#stepCap b{display:block;font:400 1.4em/1.15 var(--fell)}#stepCap i{display:block;font:400 .78em var(--caps);letter-spacing:.11em;color:#b0451a;font-style:normal}#stepCap span{display:block;margin-top:.2em}
+.kbtn{display:flex;gap:.6em}
+.kbtn button,#bar button{font:400 15px var(--caps);letter-spacing:.08em;background:var(--paper);color:var(--ink);border:1px solid var(--leaf);padding:0 16px;min-height:44px;cursor:pointer;flex:1}
+button:disabled{opacity:.4;cursor:default}
+.js #bar{display:flex;position:fixed;left:0;right:0;bottom:0;height:52px;align-items:center;justify-content:center;gap:8px;padding:0 8px;background:rgba(6,6,20,.9);border-top:1px solid rgba(224,174,53,.45)}
+#bar button{flex:0 0 auto;background:transparent;color:var(--pale);min-height:40px}
+#where{color:#cfc39a;font:italic 400 15px var(--fell);min-width:11.5em;text-align:center}
+@media (max-width:520px){#bar button{padding:0 10px;font-size:13.5px}#where{min-width:8.5em;font-size:14px}}
+@media (prefers-reduced-motion:reduce){.leaf,#book{transition-duration:.01s!important}}
 </style>
 </head>
 <body>
+<div id="stage"><div id="book" aria-live="polite"></div></div>
+<div id="bar"><button id="prev" type="button" aria-label="Previous page">‹ Back</button><button id="toc" type="button">Contents</button><span id="where">Opening…</span><button id="next" type="button" aria-label="Next page">Turn ›</button></div>
 
-<!-- the three guides, drawn once and used throughout -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="g-thimble" viewBox="0 0 64 64"><circle cx="32" cy="38" r="17" fill="#0d7a70"/><path d="M17 26 32 4l15 22z" fill="#e0ae35" stroke="#8f6610" stroke-width="1.5"/><circle cx="26" cy="37" r="3.4" fill="#fffdf8"/><circle cx="38" cy="37" r="3.4" fill="#fffdf8"/><circle cx="26.6" cy="37.6" r="1.5" fill="#14202a"/><circle cx="38.6" cy="37.6" r="1.5" fill="#14202a"/><path d="M26 46q6 5 12 0" fill="none" stroke="#fffdf8" stroke-width="2" stroke-linecap="round"/><path d="M15 34 6 26M49 34l9-8" stroke="#0d7a70" stroke-width="4" stroke-linecap="round"/><path d="M44 52l8 8M40 58h14" stroke="#8f6610" stroke-width="2.2" stroke-linecap="round"/></symbol>
-  <symbol id="g-mote" viewBox="0 0 64 64"><ellipse cx="32" cy="40" rx="15" ry="17" fill="#b23a6a"/><circle cx="23" cy="24" r="10" fill="#fffdf8" stroke="#14202a" stroke-width="1.6"/><circle cx="41" cy="24" r="10" fill="#fffdf8" stroke="#14202a" stroke-width="1.6"/><circle cx="23" cy="25" r="3.2" fill="#14202a"/><circle cx="41" cy="25" r="3.2" fill="#14202a"/><ellipse cx="32" cy="46" rx="4" ry="5.5" fill="#14202a"/><path d="M18 50 10 58M46 50l8 8M17 40 8 36M47 40l9-4" stroke="#b23a6a" stroke-width="4" stroke-linecap="round"/></symbol>
-  <symbol id="g-arachne" viewBox="0 0 64 64"><g stroke="#3a1c7a" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M22 30 6 18M22 36 4 36M22 42 6 54M24 46 14 62M42 30l16-12M42 36h18M42 42l16 12M40 46l10 16"/></g><path d="M32 0v18" stroke="#b9ae8a" stroke-width="1.4"/><ellipse cx="32" cy="38" rx="13" ry="15" fill="#3a1c7a"/><circle cx="32" cy="22" r="8" fill="#3a1c7a"/><circle cx="29" cy="21" r="2" fill="#e0ae35"/><circle cx="35" cy="21" r="2" fill="#e0ae35"/><path d="M26 34q6-5 12 0M25 41q7-5 14 0" stroke="#e0ae35" stroke-width="1.6" fill="none"/></symbol>
-</svg>
+<template id="bookplate"><div class="plateb"><img src="img/s/wand.webp" alt=""><span>This book belongs to</span><b>Fairy Jane</b><i>on her seventieth birthday, 2027,<br>with a bowl that has Dana on it.</i></div></template>
+<template id="backcover"><div class="plateb"><img src="img/s/seated.webp" alt=""><span>The end</span><b>Fairyland</b><i>“The doors of Fairyland are many<br>but hard to find.”<br>Daisy Makeig-Jones, 1921</i></div></template>
 
-<div class="top"><div class="wrap"><b>Fairyland</b>
-<nav aria-label="Chapters"><a href="#daisy">Daisy</a><a href="#world">Her world</a><a href="#lore">Fairy lore</a><a href="#works">The works</a><a href="#making">The making</a><a href="#patterns">Patterns</a><a href="#cabinet">Cabinet</a><a href="#timeline">Timeline</a><a href="#curios">Curiosities</a><a href="#play">Play</a><a href="#sources">Sources</a></nav></div></div>
+<main id="src">
 
-<header class="cover"><div class="wrap">
-  <div>
-    <p class="ded">Made for Fairy Jane, at seventy<i>2027</i></p>
-    <div class="rule"></div>
-    <h1>Fairyland</h1>
-    <p class="sub">A book of Daisy Makeig-Jones, her lustre, her imps, and the kiln that fired them.</p>
-    <p style="max-width:44ch;color:#d9cfae;font-size:17.5px">Every fact in the body of this book is sourced at the back. The three small creatures in the margins are invented, and say so.</p>
-  </div>
-  <div class="potbox" id="coverBox"><canvas id="coverPot" aria-label="A lustre vase turning slowly. Drag to turn it." role="img"></canvas></div>
-</div><small>The pot on this cover is our own drawing in the Fairyland manner. Drag it round.</small></header>
+<section id="title" data-title="Fairyland" data-plain="1">
+<div class="opener keep" style="text-align:center;border:0;margin-top:22%"><span>A little book of</span><h2 style="font-size:3.2em">Fairyland</h2><p>Daisy Makeig-Jones, her lustre, her imps,<br>and the kiln that fired them</p></div>
+<i data-s="dotted" class="big" style="float:none;display:block;margin:8% auto 6%"></i>
+<p style="text-align:center" class="keep note">Made for Fairy Jane, at seventy.<br>Everything said plainly in this book is sourced at the back.<br>Tap or click a page to turn it.</p>
+</section>
 
-<main>
+<section id="contents" data-title="Contents" data-no="In this book">
+<p class="toc keep"><a data-go="cast" href="#cast">Who you will meet <span></span></a></p>
+<p class="toc keep"><a data-go="daisy" href="#daisy">The doctor’s daughter <span></span></a></p>
+<p class="toc keep"><a data-go="world" href="#world">What a girl born in 1881 saw <span></span></a></p>
+<p class="toc keep"><a data-go="lore" href="#lore">A short history of British fairies <span></span></a></p>
+<p class="toc keep"><a data-go="works" href="#works">Lustre before Fairyland <span></span></a></p>
+<p class="toc keep"><a data-go="making" href="#making">How a Fairyland plate was made <span></span></a></p>
+<p class="toc keep"><a data-go="patterns" href="#patterns">The patterns <span></span></a></p>
+<p class="toc keep"><a data-go="cabinet" href="#cabinet">The V&amp;A’s cabinet <span></span></a></p>
+<p class="toc keep"><a data-go="timeline" href="#timeline">A timeline <span></span></a></p>
+<p class="toc keep"><a data-go="curios" href="#curios">Curiosities <span></span></a></p>
+<p class="toc keep"><a data-go="play" href="#play">Play <span></span></a></p>
+<p class="toc keep"><a data-go="disagree" href="#disagree">Where the sources disagree <span></span></a></p>
+<p class="toc keep"><a data-go="sources" href="#sources">Sources and pictures <span></span></a></p>
+<i data-s="boat" class="l" style="float:none;display:block;margin:8% auto 0"></i>
+</section>
 
-<section class="ch" id="guides"><div class="wrap">
-  <header><p class="no">Before we begin</p><h2>Your three guides</h2><p class="lede">Daisy filled her pots with small, opinionated creatures. It seemed wrong to write about her without any.</p></header>
-  <div class="cast">
-    <div><svg><use href="#g-thimble"/></svg><b>Thimble</b><span>A kobold from the decorating shop at Etruria. Knows the trade, and will tell you how a thing was actually done.</span></div>
-    <div><svg><use href="#g-mote"/></svg><b>Mote</b><span>A Firbolg, and therefore terrified. Saucer eyes. Interrupts whenever the story turns dark, which with Daisy is often.</span></div>
-    <div><svg><use href="#g-arachne"/></svg><b>Arachne</b><span>A spider who keeps the web of sources. She speaks up when the books disagree. Consult her in daylight: after dark she is an Oni.</span></div>
-  </div>
-  <p class="note">They are made up for this book. Whatever they say is commentary. Whatever is outside their boxes carries a number, and the number leads to a source.</p>
-</div></section>
+<section id="cast" data-title="Who you will meet" data-no="Before we begin" data-lede="Daisy filled her pots with small, opinionated creatures. Three of them have climbed off to help.">
+<p class="cast keep"><img src="img/s/blue.webp" alt=""><b>The Blue Elf</b>From her plaque <i>Elves in a Pine Tree</i>. He has been on the ware a long time and knows how a thing was actually done.</p>
+<p class="cast keep"><img src="img/s/frog.webp" alt=""><b>The Frog</b>From the bowl this book was made around, sitting on his toadstool. Easily alarmed, and with Daisy there is a good deal to be alarmed by.</p>
+<p class="cast keep"><img src="img/s/pixie.webp" alt=""><b>The Long-nosed Pixie</b>From a lidded jar in the Victoria and Albert Museum. Keeps the sources, and speaks up when the books disagree.</p>
+<p>The figures are hers, cut from photographs of real pieces. Their remarks are ours, made up for this book, and set in tinted boxes so that you can tell. Everything outside the boxes carries a small number, and the number leads to a source at the back.</p>
+<p>The other little people scattered through the pages are stickers too. They say nothing. They are only here because she drew them.</p>
+</section>
 
-<section class="ch" id="daisy"><div class="wrap">
-  <header><p class="no">Chapter one</p><h2>The doctor’s daughter</h2><p class="lede">Susannah Margaretta Makeig-Jones, called Daisy from childhood, born on the last day of 1881.</p></header>
-  <div class="cols"><div class="text">
-    <p class="drop">She was born on 31 December 1881 at Wath-upon-Dearne, near Rotherham in Yorkshire, where her father had a medical practice.<sup class="ref"><a href="#s1">1</a></sup> She was the eldest of seven children, three boys and four girls, one of whom died in infancy.<sup class="ref"><a href="#s1">1</a></sup> Her father was a doctor of Welsh descent, and her mother was the daughter of a Yorkshire solicitor, Thomas Reeder.<sup class="ref"><a href="#s13">13</a></sup></p>
-    <p>The children were taught at home by a governess. Daisy then went to a private boarding school near Rugby, and, having always liked to paint, studied for some years at the Torquay School of Art after the family moved to Devon.<sup class="ref"><a href="#s1">1</a></sup><sup class="ref"><a href="#s13">13</a></sup> A shorter spell at a London art school followed; two accounts name Chelsea, and one adds that she lodged with an aunt.<sup class="ref"><a href="#s8">8</a></sup><sup class="ref"><a href="#s12">12</a></sup></p>
-    <h3>How a doctor’s daughter got into a pot bank</h3>
-    <p>The introduction came through the Reverend Archibald Sorby, vicar of Maer in Staffordshire, a distant relative of hers and a friend of Cecil Wedgwood, then managing director. He suggested she try ceramic design.<sup class="ref"><a href="#s1">1</a></sup> Cecil Wedgwood warned her that she would have to learn every side of the manufacture first.<sup class="ref"><a href="#s1">1</a></sup> One account says the firm hesitated, partly because she was a doctor’s daughter facing a long factory apprenticeship.<sup class="ref"><a href="#s12">12</a></sup></p>
-    <p>She was engaged as a paintress in 1909, put on the permanent staff in August 1911, and by January 1914 was a designer with a studio of her own.<sup class="ref"><a href="#s1">1</a></sup> She trained under the art director John Goodwin, the decorating manager Godfrey Hammersley and the chief designer James Hodgkiss.<sup class="ref"><a href="#s1">1</a></sup></p>
-    <div class="guide"><svg><use href="#g-thimble"/></svg><p><b>Thimble</b>A paintress first, mind. Five years on the benches before anyone let her near a pattern book. That is why her designs could actually be made.</p></div>
-    <h3>Nursery ware, dragons, and then the fairies</h3>
-    <p>Her first designs were for the nursery, in production from 1912: Noah’s Ark, then Zoo and Cobble Bead in 1916, and Yellowstone Zoo, Moa and Coq du Bois in 1923.<sup class="ref"><a href="#s1">1</a></sup> Lustre came next. Wedgwood’s own account first records her dragon lustres in October 1914, followed by butterflies, hummingbirds and fish; four “Celtic” patterns had been added by 1919 and Persian-influenced ones in 1921.<sup class="ref"><a href="#s1">1</a></sup> These plainer wares are now called Ordinary Lustre.</p>
-    <p>Fairyland Lustre itself was introduced at the end of 1915.<sup class="ref"><a href="#s1">1</a></sup> It sold strongly through the 1920s, above all in America.<sup class="ref"><a href="#s11">11</a></sup><sup class="ref"><a href="#s12">12</a></sup> In 1921 she wrote and illustrated a small booklet, <i>Some Glimpses of Fairyland</i>, to explain the stories on the pots to the people selling them.<sup class="ref"><a href="#s1">1</a></sup></p>
-    <h3>The end of it</h3>
-    <p>By the end of the decade sales had fallen steeply. Wedgwood blames the Wall Street Crash of 1929 and a turn in taste away from the Jazz Age.<sup class="ref"><a href="#s1">1</a></sup> A new managing director, Josiah Wedgwood V, took over in 1930.<sup class="ref"><a href="#s20">20</a></sup> In April 1931, after nearly twenty years of designing for the firm, Daisy was asked to retire.<sup class="ref"><a href="#s1">1</a></sup> Several accounts say she left in a fury and never designed again.<sup class="ref"><a href="#s11">11</a></sup><sup class="ref"><a href="#s15">15</a></sup></p>
-    <div class="guide mote"><svg><use href="#g-mote"/></svg><p><b>Mote</b>They say she had the pots SMASHED. I cannot look.</p></div>
-    <div class="guide arachne"><svg><use href="#g-arachne"/></svg><p><b>Arachne</b>Gently. The smashing is told three ways: that she broke what she could on her way out, that she ordered the work in her studio destroyed, and that her designs were smashed. None of the tellers gives a document. See “Where the sources disagree”.</p></div>
-    <p>She left Staffordshire, settled with her family, and discovered a talent for gardening.<sup class="ref"><a href="#s1">1</a></sup> She died on 21 July 1945, of peritonitis, aged sixty-three.<sup class="ref"><a href="#s1">1</a></sup> One family footnote: in 1928 her brother Thomas had married Doris Audrey Wedgwood, a daughter of the Cecil Wedgwood who first took her on.<sup class="ref"><a href="#s13">13</a></sup></p>
-  </div>
-  <aside>
-    <dl class="facts" style="grid-template-columns:1fr;margin-top:0">
-      <div><dt>Born</dt><dd>31 December 1881<small>Wath-upon-Dearne, Yorkshire</small></dd></div>
-      <div><dt>Trained</dt><dd>Torquay School of Art<small>then a London art school</small></dd></div>
-      <div><dt>At Wedgwood</dt><dd>1909 to 1931<small>paintress, then designer from 1914</small></dd></div>
-      <div><dt>Fairyland Lustre</dt><dd>end of 1915<small>made to about 1931; stock sold into 1941</small></dd></div>
-      <div><dt>Died</dt><dd>21 July 1945<small>aged 63</small></dd></div>
-    </dl>
-  </aside></div>
-</div></section>
+<section id="daisy" data-title="The doctor’s daughter" data-no="Chapter one" data-lede="Susannah Margaretta Makeig-Jones, called Daisy, born on the last day of 1881.">
+<p class="drop">She was born on 31 December 1881 at Wath-upon-Dearne, near Rotherham in Yorkshire, where her father had a medical practice.<sup>1</sup> She was the eldest of seven children, three boys and four girls, one of whom died in infancy.<sup>1</sup> Her father was a doctor of Welsh descent, and her mother was the daughter of a Yorkshire solicitor, Thomas Reeder.<sup>13</sup></p>
+<i data-s="pipe"></i>
+<p>The children were taught at home by a governess. Daisy then went to a private boarding school near Rugby and, having always liked to paint, studied for some years at the Torquay School of Art after the family moved to Devon.<sup>1,13</sup> A shorter spell at a London art school followed. Two accounts name Chelsea, and one adds that she lodged with an aunt.<sup>8,12</sup></p>
+<h3>How a doctor’s daughter got into a pot bank</h3>
+<p>The introduction came through the Reverend Archibald Sorby, vicar of Maer in Staffordshire, a distant relative of hers and a friend of Cecil Wedgwood, then managing director. He suggested she try ceramic design.<sup>1</sup> Cecil Wedgwood warned her that she would have to learn every side of the manufacture first.<sup>1</sup> One account says the firm hesitated, partly because she was a doctor’s daughter facing a long factory apprenticeship.<sup>12</sup></p>
+<p>She was engaged as a paintress in 1909, put on the permanent staff in August 1911, and by January 1914 was a designer with a studio of her own.<sup>1</sup> She trained under the art director John Goodwin, the decorating manager Godfrey Hammersley and the chief designer James Hodgkiss.<sup>1</sup></p>
+<p class="say" data-s="blue">A paintress first, mind. Five years on the benches before anyone let her near a pattern book. That is why her designs could actually be made.</p>
+<h3>Nursery ware, dragons, and then the fairies</h3>
+<p>Her first designs were for the nursery, in production from 1912: Noah’s Ark, then Zoo and Cobble Bead in 1916, and Yellowstone Zoo, Moa and Coq du Bois in 1923.<sup>1</sup> Lustre came next. Wedgwood’s own account first records her dragon lustres in October 1914, followed by butterflies, hummingbirds and fish. Four “Celtic” patterns had been added by 1919 and Persian-influenced ones in 1921.<sup>1</sup></p>
+<i data-s="climb" class="l"></i>
+<p>Fairyland Lustre itself was introduced at the end of 1915.<sup>1</sup> It sold strongly through the 1920s, above all in America.<sup>11,12</sup> In 1921 she wrote and illustrated a small booklet, <i>Some Glimpses of Fairyland</i>, to explain the stories on the pots to the people selling them.<sup>1</sup></p>
+<h3>The end of it</h3>
+<p>By the end of the decade sales had fallen steeply. Wedgwood blames the Wall Street Crash of 1929 and a turn in taste away from the Jazz Age.<sup>1</sup> A new managing director, Josiah Wedgwood V, took over in 1930.<sup>20</sup> In April 1931, after nearly twenty years of designing for the firm, Daisy was asked to retire.<sup>1</sup> Several accounts say she left in a fury and never designed again.<sup>11,15</sup></p>
+<p class="say" data-s="frog">They say she had the pots SMASHED. I cannot look.</p>
+<p class="say" data-s="pixie">Gently. The smashing is told three ways, and none of the tellers shows a document. I have laid them side by side near the back.</p>
+<p>She left Staffordshire, settled with her family, and discovered a talent for gardening.<sup>1</sup> She died on 21 July 1945, of peritonitis, aged sixty-three.<sup>1</sup> One family footnote: in 1928 her brother Thomas had married Doris Audrey Wedgwood, a daughter of the Cecil Wedgwood who first took her on.<sup>13</sup></p>
+</section>
 
-<section class="ch" id="world"><div class="wrap">
-  <header><p class="no">Chapter two</p><h2>What a girl born in 1881 would have seen</h2><p class="lede">Her pattern books name their debts. Here is the cultural weather she grew up in, and what we can actually tie to her.</p></header>
-  <div class="text">
-    <p class="drop">Two kinds of statement belong in this chapter, and they should be kept apart. Some things Daisy is recorded as using. Others were simply in the air for any middle-class English child of the 1880s and 1890s, and we can only say she could hardly have missed them.</p>
-    <h3>What the record ties to her</h3>
-    <p>Wedgwood names three sources for her fairy designs: Gustave Doré, Edmund Dulac, and H. J. Ford’s pictures for Hans Christian Andersen and for the twelve <a href="https://en.wikipedia.org/wiki/Lang%27s_Fairy_Books">Coloured Fairy Books</a>.<sup class="ref"><a href="#s1">1</a></sup> The V&amp;A and others add Arthur Rackham and the Danish illustrator Kay Nielsen.<sup class="ref"><a href="#s2">2</a></sup><sup class="ref"><a href="#s8">8</a></sup> One writer on fairy art says she loved the Lang books as a girl, and that she rarely drew fairies from scratch, preferring to set other artists’ figures into decorative schemes of her own.<sup class="ref"><a href="#s12">12</a></sup> Her nursery ware took Andersen illustrations as its model.<sup class="ref"><a href="#s12">12</a></sup></p>
-    <p>The dates fit a childhood exactly. Andrew Lang’s <i>Blue Fairy Book</i> appeared in 1889, when she was seven, and the series ran on until 1910 with Ford’s hobgoblins and trolls throughout.<sup class="ref"><a href="#s7">7</a></sup> Doré’s pictures for <i>The Legend of Croquemitaine</i>, first published in 1866, gave her the haunted trees of Ghostly Wood.<sup class="ref"><a href="#s7">7</a></sup> Kay Nielsen’s <i>In Powder and Crinoline</i> of 1913 is named as the inspiration for Poplar Trees, her first Fairyland design.<sup class="ref"><a href="#s5">5</a></sup></p>
-    <div class="guide"><svg><use href="#g-thimble"/></svg><p><b>Thimble</b>She was thirty-three when the fairies arrived. Those were not a child’s pictures. They were a grown designer going back to the nursery bookshelf with a factory behind her.</p></div>
-    <h3>The East, at second hand</h3>
-    <p>She also looked hard at old Oriental porcelain.<sup class="ref"><a href="#s12">12</a></sup> Wedgwood had worked out a mottled “powder blue” ground by studying an eighteenth-century Chinese piece, and her lustres began as an iridescent layer over that ground.<sup class="ref"><a href="#s21">21</a></sup> Her dragons sometimes behave like the lucky celestial dragons of China and sometimes like the man-eaters St George dealt with.<sup class="ref"><a href="#s7">7</a></sup> Her spiders turn into Oni, the demons of Japanese folklore, after dark.<sup class="ref"><a href="#s6">6</a></sup> Later ranges were named Lahore and Nizami, for India and Persia.<sup class="ref"><a href="#s5">5</a></sup></p>
-    <h3>What was in the air</h3>
-    <p>The rest is context, offered as context. She was a child while Victorian fairy painting was still on gallery walls, a schoolgirl through the great decade of illustrated gift books, and a young woman when <a href="https://en.wikipedia.org/wiki/Peter_Pan">Peter Pan</a> opened in 1904. Rackham’s <i>Peter Pan in Kensington Gardens</i> came out in 1906 and Dulac’s <i>Arabian Nights</i> in 1907, both while she was at art school age. The Irish literary revival was putting the Tuatha Dé Danann and the Fir Bolg into English bookshops in the same years, which is where a design called Dana and a tribe called Firbolgs would later come from.</p>
-    <p>And she moved, as a girl, from one fairy country to another. Yorkshire kept its boggarts and barguests. Devon, where the family settled, is pixie country, and Torquay sits a short way from Dartmoor.</p>
-    <div class="guide arachne"><svg><use href="#g-arachne"/></svg><p><b>Arachne</b>Nobody has shown that she read Mrs Bray on pixies or stood before a Dadd. I offer that paragraph as weather, not as evidence.</p></div>
-  </div>
-</div></section>
+<section id="world" data-title="What a girl born in 1881 saw" data-no="Chapter two" data-lede="Her pattern books name their debts. Here is the weather she grew up in, and what can truly be tied to her.">
+<p class="drop">Two kinds of statement belong in this chapter, and they should be kept apart. Some things Daisy is recorded as using. Others were simply in the air for any middle-class English child of the 1880s and 1890s, and we can only say she could hardly have missed them.</p>
+<h3>What the record ties to her</h3>
+<p>Wedgwood names three sources for her fairy designs: Gustave Doré, Edmund Dulac, and H. J. Ford’s pictures for Hans Christian Andersen and for the twelve <a href="https://en.wikipedia.org/wiki/Lang%27s_Fairy_Books" target="_blank" rel="noopener">Coloured Fairy Books</a>.<sup>1</sup> Others add Arthur Rackham and the Danish illustrator Kay Nielsen.<sup>8,12</sup> One writer on fairy art says she loved the Lang books as a girl, and that she rarely drew fairies from scratch, preferring to set other artists’ figures into decorative schemes of her own.<sup>12</sup></p>
+<i data-s="flowers"></i>
+<p>The dates fit a childhood exactly. Andrew Lang’s <i>Blue Fairy Book</i> appeared in 1889, when she was seven, and the series ran on until 1910 with Ford’s hobgoblins and trolls throughout.<sup>7</sup> Doré’s pictures for <i>The Legend of Croquemitaine</i>, first published in 1866, gave her the haunted trees of Ghostly Wood.<sup>7</sup> Kay Nielsen’s <i>In Powder and Crinoline</i> of 1913 is named as the inspiration for Poplar Trees, her first Fairyland design.<sup>5</sup></p>
+<p class="say" data-s="blue">She was thirty-three when we arrived. Those were not a child’s pictures. They were a grown designer going back to the nursery shelf with a factory behind her.</p>
+<h3>The East, at second hand</h3>
+<p>She also looked hard at old Oriental porcelain.<sup>12</sup> Wedgwood had worked out a mottled “powder blue” ground by studying an eighteenth-century Chinese piece, and her lustres began as an iridescent layer over that ground.<sup>21</sup> Her dragons sometimes behave like the lucky celestial dragons of China and sometimes like the man-eaters St George dealt with.<sup>7</sup> Her spiders turn into Oni, the demons of Japanese folklore, after dark.<sup>6</sup> Later ranges were named Lahore and Nizami, for India and Persia.<sup>5</sup></p>
+<h3>What was in the air</h3>
+<p>The rest is context, offered as context. She was a child while Victorian fairy painting still hung on gallery walls, a schoolgirl through the great decade of illustrated gift books, and a young woman when <a href="https://en.wikipedia.org/wiki/Peter_Pan" target="_blank" rel="noopener">Peter Pan</a> opened in 1904. Rackham’s <i>Peter Pan in Kensington Gardens</i> came out in 1906 and Dulac’s <i>Arabian Nights</i> in 1907. The Irish literary revival was putting the Tuatha Dé Danann and the Fir Bolg into English bookshops in the same years, which is where a design called Dana and a tribe called Firbolgs would later come from.</p>
+<i data-s="orange" class="l"></i>
+<p>And she moved, as a girl, from one fairy country to another. Yorkshire kept its boggarts and barguests. Devon, where the family settled, is pixie country, and Torquay sits a short way from Dartmoor.</p>
+<p class="say" data-s="pixie">Nobody has shown that she read Mrs Bray on pixies or stood before a Dadd. That last part is weather, not evidence.</p>
+</section>
 
-<section class="ch" id="lore"><div class="wrap">
-  <header><p class="no">Chapter three</p><h2>A short history of British fairies</h2><p class="lede">They were never small and sweet for long. Daisy’s darker creatures are closer to the old stories than the Edwardian nursery was.</p></header>
-  <div class="text">
-    <p class="drop">The fairies of medieval romance were human-sized, proud and dangerous: the fairy king who carries off a queen in <i>Sir Orfeo</i>, the elf-queen whom Chaucer’s Wife of Bath says the friars have chased out of England. You did not want their attention.</p>
-    <p>Shakespeare shrank them. <a href="https://en.wikipedia.org/wiki/A_Midsummer_Night%27s_Dream">A Midsummer Night’s Dream</a>, written in the mid-1590s, gave England fairies who could hide in acorn cups, and a household hobgoblin called Puck. Spenser’s <i>Faerie Queene</i> made Fairyland a kingdom in the same decade.</p>
-    <p>In 1691 a Scottish minister, Robert Kirk of Aberfoyle, wrote down what his parishioners believed about the “subterranean” people in <a href="https://en.wikipedia.org/wiki/The_Secret_Commonwealth">The Secret Commonwealth</a>. It is the first careful field report, and it was not printed until 1815.</p>
-    <h3>The collectors</h3>
-    <p>The nineteenth century went out with notebooks. <a href="https://en.wikipedia.org/wiki/Thomas_Keightley">Thomas Keightley’s</a> <i>The Fairy Mythology</i> (1828) sorted the fairies of Europe by country. The word “folklore” itself dates from 1846. In Devon, Anna Eliza Bray published <i>A Peep at the Pixies</i> in 1854. Each county turned out to have its own cast: <a href="https://en.wikipedia.org/wiki/Pixie">pixies</a> who lead travellers astray on Dartmoor, <a href="https://en.wikipedia.org/wiki/Boggart">boggarts</a> who sour the milk in Yorkshire and Lancashire, brownies who do the housework in the north for a bowl of cream.</p>
-    <h3>The painters and the nursery</h3>
-    <p>Victorian painters made fairies a genre. Richard Dadd spent nine years in Bethlem and Broadmoor on <a href="https://en.wikipedia.org/wiki/The_Fairy_Feller%27s_Master-Stroke">The Fairy Feller’s Master-Stroke</a> (1855–64). Richard Doyle’s <i>In Fairyland</i> (1870) set elves among birds and toadstools in colour. Christina Rossetti’s <i>Goblin Market</i> (1862) made goblins sinister merchants. Then came the children’s books Daisy grew up on: Lang’s twelve from 1889, and the gift books of Rackham, Dulac and Nielsen.</p>
-    <p>The Celtic revival ran alongside. W. B. Yeats collected <i>Fairy and Folk Tales of the Irish Peasantry</i> in 1888 and gave the mood a name with <i>The Celtic Twilight</i> in 1893. The Irish invasion legends supplied the <a href="https://en.wikipedia.org/wiki/Fir_Bolg">Fir Bolg</a>, defeated by the <a href="https://en.wikipedia.org/wiki/Tuatha_D%C3%A9_Danann">Tuatha Dé Danann</a>, the people of the goddess <a href="https://en.wikipedia.org/wiki/Danu_(Irish_goddess)">Danu</a>, who were themselves driven underground to become the fairy folk.</p>
-    <div class="guide mote"><svg><use href="#g-mote"/></svg><p><b>Mote</b>We floated to Ireland on bags. Then we were banished underground. It has been a difficult few thousand years.</p></div>
-    <h3>The war, and the photographs</h3>
-    <p>Fairyland Lustre went on sale in the second winter of the Great War. In 1917 two girls in Cottingley, Yorkshire, photographed what they said were fairies; Sir Arthur Conan Doyle used the pictures in a magazine article in 1920 and later wrote <i>The Coming of the Fairies</i>.<sup class="ref"><a href="#s7">7</a></sup> There is no record of what Daisy made of the <a href="https://en.wikipedia.org/wiki/Cottingley_Fairies">Cottingley pictures</a>, though they did her sales no harm.<sup class="ref"><a href="#s7">7</a></sup> An antiques specialist has suggested that people simply wanted an escape from the war, and a historian of fairy art agrees, listing Blackwood, Elgar, Tolkien and Rose Fyleman among those who took shelter in Fairyland in those years.<sup class="ref"><a href="#s11">11</a></sup><sup class="ref"><a href="#s12">12</a></sup></p>
-    <p>The modern study of all this owes most to <a href="https://en.wikipedia.org/wiki/Katharine_Mary_Briggs">Katharine Briggs</a>, whose <i>A Dictionary of Fairies</i> (1976) is still the place to look up anything in this chapter.</p>
-  </div>
-</div></section>
+<section id="lore" data-title="A short history of British fairies" data-no="Chapter three" data-lede="They were never small and sweet for long. Daisy’s darker creatures are closer to the old stories than the Edwardian nursery was.">
+<p class="drop">The fairies of medieval romance were human-sized, proud and dangerous: the fairy king who carries off a queen in <i>Sir Orfeo</i>, the elf-queen whom Chaucer’s Wife of Bath says the friars have chased out of England. You did not want their attention.</p>
+<p>Shakespeare shrank them. <a href="https://en.wikipedia.org/wiki/A_Midsummer_Night%27s_Dream" target="_blank" rel="noopener">A Midsummer Night’s Dream</a>, written in the mid-1590s, gave England fairies who could hide in acorn cups, and a household hobgoblin called Puck. Spenser’s <i>Faerie Queene</i> made Fairyland a kingdom in the same decade.</p>
+<i data-s="flying"></i>
+<p>In 1691 a Scottish minister, Robert Kirk of Aberfoyle, wrote down what his parishioners believed about the “subterranean” people in <a href="https://en.wikipedia.org/wiki/The_Secret_Commonwealth" target="_blank" rel="noopener">The Secret Commonwealth</a>. It is the first careful field report, and it was not printed until 1815.</p>
+<h3>The collectors</h3>
+<p>The nineteenth century went out with notebooks. <a href="https://en.wikipedia.org/wiki/Thomas_Keightley" target="_blank" rel="noopener">Thomas Keightley’s</a> <i>The Fairy Mythology</i> (1828) sorted the fairies of Europe by country. The word “folklore” itself dates from 1846. In Devon, Anna Eliza Bray published <i>A Peep at the Pixies</i> in 1854. Each county turned out to have its own cast: <a href="https://en.wikipedia.org/wiki/Pixie" target="_blank" rel="noopener">pixies</a> who lead travellers astray on Dartmoor, <a href="https://en.wikipedia.org/wiki/Boggart" target="_blank" rel="noopener">boggarts</a> who sour the milk in Yorkshire and Lancashire, brownies who do the housework in the north for a bowl of cream.</p>
+<h3>The painters and the nursery</h3>
+<p>Victorian painters made fairies a genre. Richard Dadd spent nine years in Bethlem and Broadmoor on <a href="https://en.wikipedia.org/wiki/The_Fairy_Feller%27s_Master-Stroke" target="_blank" rel="noopener">The Fairy Feller’s Master-Stroke</a> (1855–64). Richard Doyle’s <i>In Fairyland</i> (1870) set elves among birds and toadstools in colour. Christina Rossetti’s <i>Goblin Market</i> (1862) made goblins sinister merchants. Then came the children’s books Daisy grew up on: Lang’s twelve from 1889, and the gift books of Rackham, Dulac and Nielsen.</p>
+<i data-s="stripes" class="l"></i>
+<p>The Celtic revival ran alongside. W. B. Yeats collected <i>Fairy and Folk Tales of the Irish Peasantry</i> in 1888 and gave the mood a name with <i>The Celtic Twilight</i> in 1893. The Irish invasion legends supplied the <a href="https://en.wikipedia.org/wiki/Fir_Bolg" target="_blank" rel="noopener">Fir Bolg</a>, defeated by the <a href="https://en.wikipedia.org/wiki/Tuatha_D%C3%A9_Danann" target="_blank" rel="noopener">Tuatha Dé Danann</a>, the people of the goddess <a href="https://en.wikipedia.org/wiki/Danu_(Irish_goddess)" target="_blank" rel="noopener">Danu</a>, who were themselves driven underground to become the fairy folk.</p>
+<p class="say" data-s="frog">Driven underground! And nobody thought to warn the frogs.</p>
+<h3>The war, and the photographs</h3>
+<p>Fairyland Lustre went on sale in the second winter of the Great War. In 1917 two girls in Cottingley, Yorkshire, photographed what they said were fairies. Sir Arthur Conan Doyle used the pictures in a magazine article in 1920 and later wrote <i>The Coming of the Fairies</i>.<sup>7</sup> There is no record of what Daisy made of the <a href="https://en.wikipedia.org/wiki/Cottingley_Fairies" target="_blank" rel="noopener">Cottingley pictures</a>, though they did her sales no harm.<sup>7</sup> An antiques specialist has suggested that people simply wanted an escape from the war, and a historian of fairy art agrees, listing Blackwood, Elgar, Tolkien and Rose Fyleman among those who took shelter in Fairyland in those years.<sup>11,12</sup></p>
+<p>The modern study of all this owes most to Katharine Briggs, whose <i>A Dictionary of Fairies</i> (1976) is still the place to look up anything in this chapter.</p>
+</section>
 
-<section class="ch" id="works"><div class="wrap">
-  <header><p class="no">Chapter four</p><h2>Lustre before Fairyland</h2><p class="lede">An old Islamic technique, a new English body, and a firm that needed something to sell.</p></header>
-  <div class="text">
-    <p class="drop">Lustre is one of the oldest tricks in ceramics. Potters in ninth-century Mesopotamia found that metal compounds painted on a glazed pot and fired again in a low kiln leave a film thin enough to split light into colours.<sup class="ref"><a href="#s16">16</a></sup><sup class="ref"><a href="#s20">20</a></sup> The method travelled through the Islamic world to Spain and Italy. It has always been expensive and unpredictable, because every piece needs at least one extra firing.<sup class="ref"><a href="#s20">20</a></sup></p>
-    <p>Wedgwood’s version rested on three things. The first was bone china, which the firm had only recently taken up again.<sup class="ref"><a href="#s12">12</a></sup> The second was the powder-blue ground, borrowed from Chinese porcelain.<sup class="ref"><a href="#s21">21</a></sup> The third was a set of new liquid lustre glazes.<sup class="ref"><a href="#s4">4</a></sup> Daisy ran her own test firings with glazes of different colours to see what they would do.<sup class="ref"><a href="#s9">9</a></sup></p>
-    <h3>Ordinary Lustre</h3>
-    <p>The first results were dragons, hummingbirds, butterflies and fish, outlined in gold on mottled grounds of mother-of-pearl, powder blue, green, orange or ruby.<sup class="ref"><a href="#s5">5</a></sup> There were more than a dozen dragon designs, among them a Celestial dragon for the outside of a bowl and a Cruel dragon for the inside.<sup class="ref"><a href="#s5">5</a></sup> The dragon lustres stayed in production until 1931.<sup class="ref"><a href="#s1">1</a></sup></p>
-    <p>Strictly, “Fairyland” means only the pieces with the little people on them. Everything else of hers in lustre is Ordinary Lustre, however extraordinary it looks.<sup class="ref"><a href="#s16">16</a></sup> In the price lists the dragons, butterflies and hummingbirds cost about the same as each other. Fairyland cost a good deal more than any of them.<sup class="ref"><a href="#s1">1</a></sup></p>
-    <div class="guide"><svg><use href="#g-thimble"/></svg><p><b>Thimble</b>More firings, more hands, more pots lost in the kiln. That is where the price went. Nobody was being greedy.</p></div>
-  </div>
-</div></section>
+<section id="works" data-title="Lustre before Fairyland" data-no="Chapter four" data-lede="An old Islamic technique, a new English body, and a firm that needed something to sell.">
+<p class="drop">Lustre is one of the oldest tricks in ceramics. Potters in ninth-century Mesopotamia found that metal compounds painted on a glazed pot and fired again in a low kiln leave a film thin enough to split light into colours.<sup>16,20</sup> The method travelled through the Islamic world to Spain and Italy. It has always been expensive and unpredictable, because every piece needs at least one extra firing.<sup>20</sup></p>
+<i data-s="bubble"></i>
+<p>Wedgwood’s version rested on three things. The first was bone china, which the firm had only recently taken up again.<sup>12</sup> The second was the powder-blue ground, borrowed from Chinese porcelain.<sup>21</sup> The third was a set of new liquid lustre glazes.<sup>4</sup> Daisy ran her own test firings with glazes of different colours to see what they would do.<sup>9</sup></p>
+<h3>Ordinary Lustre</h3>
+<p>The first results were dragons, hummingbirds, butterflies and fish, outlined in gold on mottled grounds of mother-of-pearl, powder blue, green, orange or ruby.<sup>5</sup> There were more than a dozen dragon designs, among them a Celestial dragon for the outside of a bowl and a Cruel dragon for the inside.<sup>5</sup> The dragon lustres stayed in production until 1931.<sup>1</sup></p>
+<p>Strictly, “Fairyland” means only the pieces with the little people on them. Everything else of hers in lustre is Ordinary Lustre, however extraordinary it looks.<sup>16</sup> In the price lists the dragons, butterflies and hummingbirds cost about the same as each other. Fairyland cost a good deal more than any of them.<sup>1</sup></p>
+<p class="say" data-s="blue">More firings, more hands, more pots lost in the kiln. That is where the price went. Nobody was being greedy.</p>
+</section>
 
-<section class="ch" id="making"><div class="wrap">
-  <header><p class="no">Chapter five</p><h2>How a Fairyland pot was made</h2><p class="lede">Five or six trips through the kiln, a copper plate, a sheet of tissue, a sponge, and gold that goes on last.</p></header>
-  <div class="text">
-    <p class="drop">Some pieces went through the kiln five or six times.<sup class="ref"><a href="#s1">1</a></sup> The sequence below follows the fullest published account of the process, checked against two museum descriptions.<sup class="ref"><a href="#s8">8</a></sup><sup class="ref"><a href="#s9">9</a></sup> Step through it and watch the pot change. You can turn it with a finger.</p>
-  </div>
-  <div class="kiln">
-    <div class="stagebox" id="kilnBox"><canvas id="kilnPot" aria-label="A pot shown at each stage of making. Drag to turn it." role="img"></canvas>
-      <div id="stepCap" aria-live="polite"></div>
-      <div class="bar"><button id="prevStep" type="button">Back</button><button id="nextStep" type="button">Next step</button><span id="stepNum"></span></div>
-    </div>
-    <ol id="steps">
-      <li><b>Throw or cast it, and fire it once</b><span class="fire">First firing: biscuit</span><span class="what">The pot is made in bone china and fired to a hard, white, unglazed “biscuit”. Everything that follows is decoration.</span></li>
-      <li><b>Engrave the design on copper</b><span class="what">Daisy’s drawing is cut into a copper plate by an engraver. Every line that will end up on the pot is a groove in the metal.</span></li>
-      <li><b>Print it onto tissue</b><span class="what">The plate is warmed and charged with printing colour, a mix of pigment and oil. A sheet of damp pottery tissue is laid on it and run through a roller press, and comes away carrying the design.</span></li>
-      <li><b>Transfer it to the pot</b><span class="what">The printed tissue is pressed onto the biscuit pot. The pot goes into water, the paper floats off, and the outline stays behind.</span></li>
-      <li><b>Paint and sponge the colours</b><span class="what">The painting department fills in the grounds under the glaze, often dabbing with small sponges to get the mottled skies and waters. The colours look chalky at this stage.</span></li>
-      <li><b>Fire to set the colours</b><span class="fire">Firing</span><span class="what">A firing fixes the underglaze colour so the glaze will not disturb it.</span></li>
-      <li><b>Dip it in glaze and fire again</b><span class="fire">Firing: glost</span><span class="what">The pot is dipped in a lead glaze and fired hot in the “glost” kiln. It comes out glassy and the colours deepen.</span></li>
-      <li><b>Lay on the lustre and fire low</b><span class="fire">Firing: lustre</span><span class="what">Lustre is applied over the glaze and fired at a low temperature. The metals in it, among them gold, silver and copper compounds in oil, leave an iridescent film.</span></li>
-      <li><b>Print the gold</b><span class="what">The outlines are transfer-printed again in a sticky paste, and gold powder mixed with flux is dabbed on with cotton wool so it clings to the print.</span></li>
-      <li><b>Fire the gold, lowest of all</b><span class="fire">Final firing</span><span class="what">The last and coolest firing sets the gold without burning it away. The pot is finished.</span></li>
-    </ol>
-  </div>
-  <div class="text">
-    <p class="note">The demonstration is a reconstruction for teaching. The design on the pot is drawn for this book and is not a Wedgwood pattern, and the colours are an impression of the stages, not a measured record. The written steps follow the published accounts.<sup class="ref"><a href="#s8">8</a></sup></p>
-    <h3>Who did what</h3>
-    <p>Daisy designed. The decoration was put on in stages by a team of women and girl painters.<sup class="ref"><a href="#s22">22</a></sup> The gilded details were fired at the lowest setting, so the gold would fix without burning off.<sup class="ref"><a href="#s9">9</a></sup> The heavy lustre can make the detail hard to read, which is why collectors lean on the line drawings Una des Fontaines made of every pattern.<sup class="ref"><a href="#s5">5</a></sup></p>
-    <div class="guide"><svg><use href="#g-thimble"/></svg><p><b>Thimble</b>Count them. Biscuit, colours, glost, lustre, gold. That is five. A piece with two lustres, or one that came out wrong and went back, makes six.</p></div>
-    <h3>Reading the underside</h3>
-    <p>Turn a piece over and you should find the Portland Vase mark with WEDGWOOD and ENGLAND, often printed in gold, and a painted pattern number beginning with Z.<sup class="ref"><a href="#s23">23</a></sup> Z4968 is the one met most often; Z5125 goes with Castle on a Road, and Z5157 with Candlemas.<sup class="ref"><a href="#s23">23</a></sup> Shapes carry their own numbers: the tall Pillar vase in the V&amp;A is shape 2409, and the Lily tray is shape 2483.<sup class="ref"><a href="#s2">2</a></sup><sup class="ref"><a href="#s23">23</a></sup></p>
-  </div>
-</div></section>
+<section id="making" data-title="How a Fairyland plate was made" data-no="Chapter five" data-lede="Five or six trips through the kiln, a copper plate, a sheet of tissue, a sponge, and gold that goes on last.">
+<p class="drop">Some pieces went through the kiln five or six times.<sup>1</sup> The sequence here follows the fullest published account of the process, checked against two museum descriptions.<sup>8,9</sup></p>
+<p>Turn the page and you can watch it happen to a real plate: <i>Imps on a Bridge and Tree House</i>, made between 1924 and 1930 and now in the Walters Art Museum in Baltimore.<sup>14</sup> Press the buttons to move through the ten steps. You can tilt the plate with a finger.</p>
+<i data-s="roof" class="big" style="float:none;display:block;margin:6% auto"></i>
+<div id="kilnSlot"></div>
+<p class="pat keep"><b>1. Make it, and fire it once.</b> The piece is made in bone china and fired to a hard, white, unglazed “biscuit”. Everything after this is decoration.</p>
+<p class="pat keep"><b>2. Engrave the design on copper.</b> The drawing is cut into a copper plate by an engraver.<sup>8</sup></p>
+<p class="pat keep"><b>3. Print it onto tissue.</b> The plate is heated and charged with printing colour, a mix of pigment and oil. Damp pottery tissue is laid on and run through a roller press.<sup>8</sup></p>
+<p class="pat keep"><b>4. Transfer it.</b> The tissue is applied to the biscuit piece and soaked off, leaving the outline.<sup>8</sup></p>
+<p class="pat keep"><b>5. Paint and sponge.</b> The painting department decorates the ground, often with sponges.<sup>8</sup></p>
+<p class="pat keep"><b>6. Fire to set the colours.</b> A firing fixes the underglaze decoration.<sup>8</sup></p>
+<p class="pat keep"><b>7. Glaze, and fire again.</b> The piece is dipped in lead glaze and given its glost firing.<sup>8</sup></p>
+<p class="pat keep"><b>8. Lustre, and a low fire.</b> Lustre is applied and fired at a low temperature.<sup>8</sup> The colour comes from metals such as silver, platinum, copper and gold.<sup>9</sup></p>
+<p class="pat keep"><b>9. Print the gold.</b> The gold detail is transfer-printed in a paste, and gold powder is dabbed on with cotton wool.<sup>8</sup></p>
+<p class="pat keep"><b>10. Fire the gold.</b> A final firing, the lowest of all, fixes the gilding without burning it off.<sup>8,9</sup></p>
+<p class="say" data-s="blue">Count them. Biscuit, colours, glost, lustre, gold. That is five. A piece with two lustres, or one that came out wrong and went back, makes six.</p>
+<h3>What you were looking at</h3>
+<p>Every surface on the turning plate comes from one photograph, the Walters Museum’s own, laid flat onto a plate modelled to fit it. The finished step is that photograph untouched. The earlier steps are the same photograph worked backwards by computer: the gold lifted off, the colours dulled as they are before glazing, the outlines kept alone. The copper plate and the tissue carry those same outlines. Nobody photographed this plate half-made, so those stages are a reconstruction, and the gold is picked out by colour, which is not perfect.</p>
+<h3>Who did what</h3>
+<p>Daisy designed. The decoration was put on in stages by a team of women and girl painters.<sup>22</sup> The heavy lustre can make the detail hard to read, which is why collectors lean on the line drawings Una des Fontaines made of every pattern.<sup>5</sup></p>
+<i data-s="redimp"></i>
+<h3>Reading the underside</h3>
+<p>Turn a piece over and you should find the Portland Vase mark with WEDGWOOD and ENGLAND, often printed in gold, and a painted pattern number beginning with Z.<sup>23</sup> Z4968 is the one met most often. Z5125 goes with Castle on a Road, and Z5157 with Candlemas.<sup>23</sup> Shapes carry their own numbers: the tall Pillar vase in the V&amp;A is shape 2409, and the Lily tray is shape 2483.<sup>2,23</sup></p>
+</section>
 
-<section class="ch" id="patterns"><div class="wrap">
-  <header><p class="no">Chapter six</p><h2>The patterns</h2><p class="lede">What is on the pots, what Daisy said it meant, and how to tell one sky from another.</p></header>
-  <div class="text">
-    <p class="drop">One count gives sixty-two Fairyland patterns in production up to 1931.<sup class="ref"><a href="#s12">12</a></sup> The complete, illustrated catalogue is Una des Fontaines’s book of 1975.<sup class="ref"><a href="#s3">3</a></sup> What follows is every pattern named in the sources checked for this book, with the story where one is recorded. It is a long list and it is not the whole list.</p>
-  </div>
-  <h3>The skies</h3>
-  <p class="text">Fairyland was made in eight colour schemes, and four of them stand for kinds of natural light: day, night, sunset and moonlight.<sup class="ref"><a href="#s10">10</a></sup> Daisy sometimes put two on one piece, one outside and one in.<sup class="ref"><a href="#s10">10</a></sup></p>
-  <div class="schemes">
-    <div style="background:linear-gradient(160deg,#f3efe6,#d8e6e4 40%,#e9d6e6 70%,#f6eccf);color:#14202a"><b>Daylight</b><span>A mother-of-pearl sky.</span></div>
-    <div style="background:linear-gradient(160deg,#14246e,#2c4aa8 60%,#6a86d6)"><b>Moonlight</b><span>Blue.</span></div>
-    <div style="background:linear-gradient(160deg,#050508,#161624 60%,#2a2238)"><b>Black</b><span>Night. The first Poplar Trees is green on a black sky with golden leaves.</span></div>
-    <div style="background:linear-gradient(160deg,#ff8a2a,#d8341e 55%,#7a0f2a)"><b>Flame</b><span>Sunset: an orange sky over shaded crimson. Introduced in 1923.</span></div>
-    <div style="background:linear-gradient(160deg,#6a4a1c,#b0763a 50%,#ff6a4a)"><b>Coral and Bronze</b><span>A bronze lustre with raised matt vermilion highlights.</span></div>
-  </div>
-  <p class="note">Names and descriptions from WMODA and the National Museum of Women in the Arts.<sup class="ref"><a href="#s4">4</a></sup><sup class="ref"><a href="#s5">5</a></sup><sup class="ref"><a href="#s6">6</a></sup><sup class="ref"><a href="#s10">10</a></sup> The swatches are a guide to the idea, not colour-matched to any pot. The sources consulted do not name the remaining schemes.</p>
+<section id="patterns" data-title="The patterns" data-no="Chapter six" data-lede="What is on the pots, what Daisy said it meant, and how to tell one sky from another.">
+<p class="drop">One count gives sixty-two Fairyland patterns in production up to 1931.<sup>12</sup> The complete, illustrated catalogue is Una des Fontaines’s book of 1975.<sup>3</sup> What follows is every pattern named in the sources checked for this book, with the story where one is recorded. It is a long list, and it is not the whole list.</p>
+<h3>The skies</h3>
+<p>Fairyland was made in eight colour schemes, and four of them stand for kinds of natural light: day, night, sunset and moonlight.<sup>10</sup> Daisy sometimes put two on one piece, one outside and one in.<sup>10</sup></p>
+<div class="skies keep">
+<div style="background:linear-gradient(160deg,#f3efe6,#d8e6e4 40%,#e9d6e6 70%,#f6eccf);color:#14202a"><b>Daylight</b>A mother-of-pearl sky.</div>
+<div style="background:linear-gradient(160deg,#14246e,#2c4aa8 60%,#6a86d6)"><b>Moonlight</b>Blue.</div>
+<div style="background:linear-gradient(160deg,#050508,#161624 60%,#2a2238)"><b>Black</b>Night.</div>
+<div style="background:linear-gradient(160deg,#ff8a2a,#d8341e 55%,#7a0f2a)"><b>Flame</b>Sunset. Introduced in 1923.</div>
+</div>
+<p class="note">Names from WMODA and the National Museum of Women in the Arts.<sup>4,6,10</sup> A fifth, Coral and Bronze, has raised matt vermilion on a bronze lustre.<sup>6</sup> The swatches give the idea only, and the sources checked do not name the other schemes.</p>
+<h3>The designs</h3>
+<p class="pat"><b>Poplar Trees.</b> Her first Fairyland design, 1915, for the outside of an Imperial bowl: an Italianate park with trees, statues, a fountain and a bridge.<sup>5</sup></p>
+<p class="pat"><b>Woodland Elves.</b> The first series. Eight variations for bowl interiors, told apart by a detail: a spider and web, a fairy in a feather hat, a toadstool, a fiddler in a tree, a boxing match.<sup>5,6</sup></p>
+<i data-s="cherub"></i>
+<p class="pat"><b>Woodland Bridge.</b> One variation hides her monogram, MJ, five times. Wedgwood did not allow designers to sign.<sup>10</sup> Another has a mermaid.<sup>5</sup></p>
+<p class="pat"><b>Dana, or Castle on a Road.</b> The most popular exterior design, named for the Celtic earth-mother goddess, whom Daisy called “mother and queen of all the fairy folk”.<sup>5</sup> This is the outside of Fairy Jane’s bowl.</p>
+<p class="pat"><b>Fairy in a Cage.</b> A bowl-interior design, often paired with Castle on a Road on octagonal bowls.<sup>23</sup></p>
+<p class="pat"><b>Bird in a Hoop and Gargoyles.</b> A bird in a hoop inside a cage, and pillared arches with gargoyle faces.<sup>5,23</sup></p>
+<p class="pat"><b>Elves and Bell Branch.</b> A spider traps fairies, elves, kobolds and will-o’-the-wisps in a cave. A golden bird brings a bell branch whose music sends every listener to sleep.<sup>5</sup></p>
+<p class="pat"><b>Garden of Paradise.</b> After Hans Christian Andersen: a jewelled cave, a Tree of Knowledge that bears cakes, and a Fairy who lets nobody stay more than a few hours.<sup>5</sup></p>
+<i data-s="toadfairy" class="l"></i>
+<p class="pat"><b>Firbolgs and Thumbelina.</b> Comical, saucer-eyed creatures on a solid ground, usually outside a bowl with Thumbelina’s frogs and mice inside. More than fifty variations of shape and size, and withdrawn after two or three years.<sup>5,6</sup></p>
+<p class="pat"><b>Imps on a Bridge.</b> The design used most: a procession of imps crossing a bridge, often with a Tree House.<sup>6,18</sup></p>
+<figure class="keep"><img src="img/walters-48-2754.jpg" width="1400" height="1749" alt="A round Wedgwood plate. Dark imps cross a bridge under a tree house, among blue blossom, in purple, green, orange and gold lustre."><figcaption><b>Imps on a Bridge and Tree House.</b> Plate, designed by Daisy Makeig-Jones, made 1924–1930. The Walters Art Museum, Baltimore, 48.2754.<sup>14</sup> Photograph released by the museum under Creative Commons Zero. This is the plate in chapter five.</figcaption></figure>
+<p class="pat"><b>Ghostly Wood.</b> Her most frightening design, after Doré: a Land of Illusion where the trees drip blood and bear demon heads for leaves, and lost spirits carry the candles of their souls.<sup>6,7</sup></p>
+<p class="pat"><b>Candlemas.</b> Tall candles whose flames have become heads. The old belief was that church greenery left up after Candlemas, 2 February, would turn to goblins.<sup>6</sup></p>
+<p class="pat"><b>Bubbles.</b> A water elf, the Nix, owns whatever falls into the lake, drowned souls included. Freed souls rise in bubbles towards Arachne the spider, who eats elves.<sup>6</sup></p>
+<i data-s="bubble2"></i>
+<p class="say" data-s="frog">Blood-dripping trees. A spider who eats elves. A candle with a HEAD. And this was sold as a wedding present.</p>
+<p class="pat"><b>Dragon King.</b> The largest Fairyland vase. The dragon lives in a cave of opal and moonstone, guards the pearl that rules the tides, and wants saki in exchange for his treasure.<sup>6</sup></p>
+<p class="pat"><b>Torches, Tree Serpent, Temple on a Rock.</b> A snake raids a nest outside a fairy palace; a serpent waits among a procession of imps; a marauding dragon holds a victim in its jaws.<sup>6</sup></p>
+<p class="pat"><b>Goblins.</b> Shown on the Flame finish in orange, crimson and emerald, with eyes picked out in vermilion enamel.<sup>6</sup></p>
+<p class="pat"><b>Rainbow, later Bifrost.</b> Includes a stylised faun. Renamed Bifrost, after the Norse rainbow bridge, in 1924.<sup>6,8</sup></p>
+<p class="pat"><b>Silenus, Endymion, Jumping Faun.</b> Fauns and sileni out of Greek myth, cavorting with fairies dressed as 1920s flappers. Endymion himself does not appear in the design named after him.<sup>5,6</sup></p>
+<i data-s="swing" class="l"></i>
+<p class="pat"><b>Leapfrogging Elves, Elves on a Branch.</b> Found together on cups and bowls, one outside and one in.<sup>23</sup></p>
+<p class="pat"><b>Fairy Gondola, Fairy Slide.</b> The gondola is the usual centre of the Lily tray. The slide runs down a sycamore tree.<sup>5,23</sup></p>
+<p class="pat"><b>Butterfly Women, Demon Tree, Gnat and Spider, Pillar, Willow Fairyland.</b> Named in museum and dealer captions without a recorded story.<sup>2,6,23</sup></p>
+<p class="pat"><b>Picnic by a River, Elves in a Pine Tree.</b> Both made as flat plaques as well. Two from the collection of Anne Makeig-Jones were sold at auction.<sup>15</sup> The Blue Elf lives on the second.</p>
+<p class="pat"><b>Lahore, Nizami, Moorish, Geisha.</b> Her Indian, Persian, Moorish and Japanese ranges. Lahore ran from January 1920 to December 1929.<sup>5,8</sup></p>
+<h3>The shapes</h3>
+<p>The same patterns were fitted to many bodies: Imperial, Octagon, Antique Centre, Empire, K’ang Hsi, Chalice and Punch bowls; the Melba cup and the York cup; the Lily tray; the covered Malfrey pot; trumpet vases, plates and plaques.<sup>5,23</sup></p>
+</section>
 
-  <h3>The designs</h3>
-  <div class="scroll"><table>
-    <thead><tr><th>Pattern</th><th>What it shows, and what she said about it</th></tr></thead>
-    <tbody>
-      <tr><td>Poplar Trees</td><td>Her first Fairyland design, 1915, for the outside of an Imperial bowl: an Italianate park with trees, statues, a fountain and a bridge.<sup class="ref"><a href="#s5">5</a></sup></td></tr>
-      <tr><td>Woodland Elves</td><td>The first series. Eight variations for bowl interiors, told apart by a detail: a spider and web, a fairy in a feather hat, a toadstool, a fiddler in a tree, a boxing match.<sup class="ref"><a href="#s5">5</a></sup><sup class="ref"><a href="#s6">6</a></sup></td></tr>
-      <tr><td>Woodland Bridge</td><td>Also catalogued as Woodland Elves V. One variation hides her monogram, MJ, five times; Wedgwood did not allow designers to sign.<sup class="ref"><a href="#s10">10</a></sup> Another has a mermaid.<sup class="ref"><a href="#s5">5</a></sup></td></tr>
-      <tr><td>Dana, or Castle on a Road</td><td>The most popular exterior design, named for the Celtic earth-mother goddess, whom Daisy called “mother and queen of all the fairy folk”.<sup class="ref"><a href="#s5">5</a></sup> This is the pattern on the outside of the bowl this book was made around.</td></tr>
-      <tr><td>Fairy in a Cage</td><td>A bowl-interior design, often paired with Castle on a Road on octagonal bowls.<sup class="ref"><a href="#s23">23</a></sup></td></tr>
-      <tr><td>Bird in a Hoop and Gargoyles</td><td>A bird in a hoop inside a cage, and pillared arches with gargoyle faces.<sup class="ref"><a href="#s5">5</a></sup><sup class="ref"><a href="#s23">23</a></sup></td></tr>
-      <tr><td>Elves and Bell Branch</td><td>A spider traps fairies, elves, kobolds and will-o’-the-wisps in a cave. A golden bird brings a bell branch whose music sends every listener to sleep.<sup class="ref"><a href="#s5">5</a></sup></td></tr>
-      <tr><td>Garden of Paradise</td><td>After Hans Christian Andersen: a jewelled cave, a Tree of Knowledge that bears cakes, and a Fairy who lets nobody stay more than a few hours.<sup class="ref"><a href="#s5">5</a></sup></td></tr>
-      <tr><td>Firbolgs and Thumbelina</td><td>Comical, saucer-eyed creatures on a solid ground, usually outside a bowl with Thumbelina’s frogs and mice inside. More than fifty variations of shape and size; withdrawn after two or three years.<sup class="ref"><a href="#s5">5</a></sup><sup class="ref"><a href="#s6">6</a></sup></td></tr>
-      <tr><td>Imps on a Bridge</td><td>The design used most: a procession of imps crossing a bridge, often with a Tree House. In the Roc Centre variation a green Roc bird flies over them.<sup class="ref"><a href="#s6">6</a></sup><sup class="ref"><a href="#s18">18</a></sup></td></tr>
-      <tr><td>Ghostly Wood</td><td>Her most frightening design, after Doré: a Land of Illusion where the trees drip blood and bear demon heads for leaves, and lost spirits carry the candles of their souls.<sup class="ref"><a href="#s6">6</a></sup><sup class="ref"><a href="#s7">7</a></sup></td></tr>
-      <tr><td>Candlemas</td><td>Tall candles whose flames have become heads. The old belief was that church greenery left up after Candlemas, 2 February, would turn to goblins.<sup class="ref"><a href="#s6">6</a></sup></td></tr>
-      <tr><td>Bubbles</td><td>A water elf, the Nix, owns whatever falls into the lake, drowned souls included. Freed souls rise in bubbles towards Arachne the spider, who eats elves.<sup class="ref"><a href="#s6">6</a></sup></td></tr>
-      <tr><td>Dragon King</td><td>The largest Fairyland vase. The dragon lives in a cave of opal and moonstone, guards the pearl that rules the tides, and wants saki in exchange for his treasure.<sup class="ref"><a href="#s6">6</a></sup></td></tr>
-      <tr><td>Torches, Tree Serpent, Temple on a Rock</td><td>A snake raids a nest outside a fairy palace; a serpent waits among a procession of imps; a marauding dragon holds a victim in its jaws.<sup class="ref"><a href="#s6">6</a></sup></td></tr>
-      <tr><td>Goblins</td><td>Shown on the Flame finish in orange, crimson and emerald, with eyes picked out in vermilion enamel.<sup class="ref"><a href="#s6">6</a></sup></td></tr>
-      <tr><td>Rainbow, later Bifrost</td><td>Includes a stylised faun. Renamed Bifrost, after the Norse rainbow bridge, in 1924.<sup class="ref"><a href="#s6">6</a></sup><sup class="ref"><a href="#s8">8</a></sup></td></tr>
-      <tr><td>Silenus, Endymion, Jumping Faun</td><td>Fauns and sileni out of Greek myth, cavorting with fairies dressed as 1920s flappers. Endymion himself does not appear in the design named after him.<sup class="ref"><a href="#s5">5</a></sup><sup class="ref"><a href="#s6">6</a></sup></td></tr>
-      <tr><td>Leapfrogging Elves, Elves on a Branch</td><td>Found together on cups and bowls, one outside and one in.<sup class="ref"><a href="#s23">23</a></sup></td></tr>
-      <tr><td>Fairy Gondola, Fairy Slide</td><td>The gondola is the usual centre of the Lily tray; the slide runs down a sycamore tree.<sup class="ref"><a href="#s5">5</a></sup><sup class="ref"><a href="#s23">23</a></sup></td></tr>
-      <tr><td>Butterfly Women, Demon Tree, Gnat and Spider, Pillar, Willow Fairyland</td><td>Named in museum and dealer captions without a recorded story.<sup class="ref"><a href="#s6">6</a></sup><sup class="ref"><a href="#s2">2</a></sup><sup class="ref"><a href="#s23">23</a></sup></td></tr>
-      <tr><td>Picnic by a River, Elves in a Pine Tree</td><td>Both made as flat plaques as well. Two from the collection of Anne Makeig-Jones were sold at auction.<sup class="ref"><a href="#s15">15</a></sup></td></tr>
-      <tr><td>Lahore, Nizami, Moorish, Geisha</td><td>Her Indian, Persian, Moorish and Japanese ranges. Lahore ran from January 1920 to December 1929.<sup class="ref"><a href="#s5">5</a></sup><sup class="ref"><a href="#s8">8</a></sup></td></tr>
-    </tbody>
-  </table></div>
-  <div class="text">
-    <div class="guide mote"><svg><use href="#g-mote"/></svg><p><b>Mote</b>Blood-dripping trees. A spider who eats elves. A candle with a HEAD. This was sold as a wedding present.</p></div>
-    <h3>The shapes</h3>
-    <p>The same patterns were fitted to many bodies: Imperial, Octagon, Antique Centre, Empire, K’ang Hsi, Chalice and Punch bowls; the Melba cup and the York cup; the Lily tray; the covered Malfrey pot; trumpet vases, plates and plaques.<sup class="ref"><a href="#s5">5</a></sup><sup class="ref"><a href="#s23">23</a></sup> The Firbolgs alone came in more than fifty shapes and sizes.<sup class="ref"><a href="#s5">5</a></sup></p>
-  </div>
-  <div class="cols" style="margin-top:30px"><figure class="plate"><img src="img/walters-48-2754.jpg" alt="A round Wedgwood plate with a gold-printed border. Small dark imps cross a bridge over blue water, with a tree house and a bat-like creature, in purple, blue, green and orange lustre." loading="lazy" width="1400" height="1749"></figure>
-    <figcaption><b>Imps on a Bridge and Tree House</b><br>Plate, Wedgwood, designed by Daisy Makeig-Jones, made between 1924 and 1930. The Walters Art Museum, Baltimore, 48.2754, gift of Mrs Arthur J. Gutman, 2002.<sup class="ref"><a href="#s14">14</a></sup> Photograph released by the museum under Creative Commons Zero.</figcaption></div>
-</div></section>
+<section id="cabinet" data-title="The V&amp;A’s cabinet" data-no="Chapter seven" data-lede="The Fairyland pieces the Victoria and Albert Museum has photographed, fetched fresh from the museum each time this book is opened.">
+<p>The pictures come straight from the museum’s own servers, and each one opens its full record. Later reissues of her designs are left out here; the museum’s search shows those too.<sup>2</sup></p>
+<div id="cabSlot"></div>
+<p class="note">Images © Victoria and Albert Museum, London. See everything at <a href="https://collections.vam.ac.uk/search/?q=fairyland%20lustre" target="_blank" rel="noopener">the V&amp;A’s own search</a>.</p>
+<h3>Other cabinets worth opening</h3>
+<p><a href="https://art.thewalters.org/object/48.2754/" target="_blank" rel="noopener">The Walters Art Museum, Baltimore</a>, for the plate in this book. <a href="https://www.wmoda.com/queen-of-fairyland/" target="_blank" rel="noopener">The Wiener Museum of Decorative Arts, Florida</a>, for one of the largest collections on show. <a href="https://noma.org/object-lesson-fairyland-lusterware/" target="_blank" rel="noopener">New Orleans Museum of Art</a>, for an Imps on a Bridge vase and a page of Daisy’s booklet. <a href="https://www.worldofwedgwood.com/" target="_blank" rel="noopener">World of Wedgwood, Barlaston</a>, for the factory’s own museum.</p>
+</section>
 
-<section class="ch" id="cabinet"><div class="wrap">
-  <header><p class="no">Chapter seven</p><h2>The V&amp;A’s cabinet</h2><p class="lede">Every Fairyland object the Victoria and Albert Museum has photographed, fetched fresh from the museum each time you open this page.</p></header>
-  <p class="text">The V&amp;A holds the Wedgwood company collection as well as its own. The pictures below come straight from the museum’s servers and each one links to its full record. Pieces dated around 1970 and 1980 are Wedgwood’s later reissues of her designs.</p>
-  <div class="pick" role="group" aria-label="Which pieces to show"><button type="button" data-f="period" aria-pressed="true">Made in her time</button><button type="button" data-f="later" aria-pressed="false">Later reissues</button><button type="button" data-f="all" aria-pressed="false">Everything</button></div>
-  <div class="cab" id="cab" aria-live="polite"><p class="note">Fetching the cabinet from the V&amp;A…</p></div>
-  <p class="note">Images © Victoria and Albert Museum, London, shown from the museum’s own image service under its terms for non-commercial websites.<sup class="ref"><a href="#s2">2</a></sup> If the pictures do not appear, <a href="https://collections.vam.ac.uk/search/?q=fairyland%20lustre">search the V&amp;A directly</a>.</p>
-  <h3>Other cabinets worth opening</h3>
-  <ul class="text">
-    <li><a href="https://art.thewalters.org/object/48.2754/">The Walters Art Museum, Baltimore</a>: the plate shown above.</li>
-    <li><a href="https://www.wmoda.com/queen-of-fairyland/">Wiener Museum of Decorative Arts, Florida</a>: one of the largest collections on show.</li>
-    <li><a href="https://noma.org/object-lesson-fairyland-lusterware/">New Orleans Museum of Art</a>: an Imps on a Bridge vase, with a page from Daisy’s 1921 booklet.</li>
-    <li><a href="https://www.worldofwedgwood.com/">World of Wedgwood, Barlaston</a>: the factory’s own museum, now the V&amp;A Wedgwood Collection.</li>
-  </ul>
-</div></section>
+<section id="timeline" data-title="A timeline" data-no="Chapter eight">
+<p class="tl keep"><time>1866</time>Doré’s pictures for <i>The Legend of Croquemitaine</i> are published. They will become Ghostly Wood.<sup>7</sup></p>
+<p class="tl keep"><time>31 December 1881</time>Daisy is born at Wath-upon-Dearne.<sup>1</sup></p>
+<p class="tl keep"><time>1889</time>Andrew Lang’s first Fairy Book, with H. J. Ford’s pictures. The series runs to 1910.<sup>7</sup></p>
+<p class="tl keep"><time>1909</time>She starts at Wedgwood’s Etruria works as a paintress.<sup>1</sup></p>
+<p class="tl keep"><time>August 1911</time>Permanent staff. Nursery ware goes into production the next year.<sup>1</sup></p>
+<p class="tl keep"><time>1913</time>Kay Nielsen’s <i>In Powder and Crinoline</i>, the model for Poplar Trees.<sup>5</sup></p>
+<p class="tl keep"><time>January 1914</time>A designer, with her own studio.<sup>1</sup></p>
+<p class="tl keep"><time>October 1914</time>Dragon lustre first recorded.<sup>1</sup></p>
+<p class="tl keep"><time>End of 1915</time>Fairyland Lustre is introduced, with Poplar Trees and Woodland Elves.<sup>1,5</sup></p>
+<p class="tl keep"><time>1917</time>The Cottingley photographs are taken.<sup>7</sup></p>
+<p class="tl keep"><time>1919</time>Four “Celtic” patterns have joined the range.<sup>1</sup></p>
+<p class="tl keep"><time>January 1920</time>Lahore begins its ten-year run.<sup>8</sup></p>
+<p class="tl keep"><time>1921</time><i>Some Glimpses of Fairyland</i>, her booklet. Persian-influenced patterns appear.<sup>1</sup></p>
+<p class="tl keep"><time>1923</time>The Flame finish. Only two Firbolgs punch bowls are still being made.<sup>5,6</sup></p>
+<p class="tl keep"><time>1924</time>Rainbow becomes Bifrost.<sup>8</sup></p>
+<p class="tl keep"><time>1928</time>Her brother marries Cecil Wedgwood’s daughter.<sup>13</sup></p>
+<p class="tl keep"><time>1929</time>The Wall Street Crash. Fairyland begins to be discontinued.<sup>1,12</sup></p>
+<p class="tl keep"><time>April 1931</time>She is asked to retire, and goes.<sup>1</sup></p>
+<p class="tl keep"><time>1940–41</time>Imps on a Bridge is said to be one of the last five patterns on offer in 1940. The last stock goes the following year.<sup>12,18</sup></p>
+<p class="tl keep"><time>21 July 1945</time>Daisy dies, aged sixty-three.<sup>1</sup></p>
+<p class="tl keep"><time>1975</time>Una des Fontaines publishes the catalogue that every collector now uses.<sup>3</sup></p>
+<p class="tl keep"><time>1990</time>The V&amp;A’s <i>Miss Jones and her Fairyland</i>.<sup>2</sup></p>
+<p class="tl keep"><time>2015</time><i>Casting a Spell</i> at the National Museum of Women in the Arts, Washington.<sup>13</sup></p>
+<p class="tl keep"><time>2018–19</time>An exhibition of her darkly magical world at the Museum of Fine Arts, St Petersburg, Florida.<sup>6</sup></p>
+<p class="tl keep"><time>2027</time>Fairy Jane is seventy. A bowl with Dana on it comes home.</p>
+</section>
 
-<section class="ch" id="timeline"><div class="wrap">
-  <header><p class="no">Chapter eight</p><h2>A timeline</h2></header>
-  <ol class="time">
-    <li><time>1866</time>Doré’s pictures for <i>The Legend of Croquemitaine</i> are published; they will become Ghostly Wood.<sup class="ref"><a href="#s7">7</a></sup></li>
-    <li><time>31 December 1881</time>Daisy is born at Wath-upon-Dearne.<sup class="ref"><a href="#s1">1</a></sup></li>
-    <li><time>1889</time>Andrew Lang’s first Fairy Book, with H. J. Ford’s pictures. The series runs to 1910.<sup class="ref"><a href="#s7">7</a></sup></li>
-    <li><time>1909</time>She starts at Wedgwood’s Etruria works as a paintress.<sup class="ref"><a href="#s1">1</a></sup></li>
-    <li><time>August 1911</time>Permanent staff. Nursery ware goes into production the next year.<sup class="ref"><a href="#s1">1</a></sup></li>
-    <li><time>1913</time>Kay Nielsen’s <i>In Powder and Crinoline</i>, the model for Poplar Trees.<sup class="ref"><a href="#s5">5</a></sup></li>
-    <li><time>January 1914</time>A designer, with her own studio.<sup class="ref"><a href="#s1">1</a></sup></li>
-    <li><time>October 1914</time>Dragon lustre first recorded.<sup class="ref"><a href="#s1">1</a></sup></li>
-    <li><time>End of 1915</time>Fairyland Lustre is introduced, with Poplar Trees and Woodland Elves.<sup class="ref"><a href="#s1">1</a></sup><sup class="ref"><a href="#s5">5</a></sup></li>
-    <li><time>1917</time>The Cottingley photographs are taken.<sup class="ref"><a href="#s7">7</a></sup></li>
-    <li><time>1919</time>Four “Celtic” patterns have joined the range.<sup class="ref"><a href="#s1">1</a></sup></li>
-    <li><time>January 1920</time>Lahore begins its ten-year run.<sup class="ref"><a href="#s8">8</a></sup></li>
-    <li><time>1921</time><i>Some Glimpses of Fairyland</i>, her booklet. Persian-influenced patterns appear.<sup class="ref"><a href="#s1">1</a></sup></li>
-    <li><time>1923</time>The Flame finish. Only two Firbolgs punch bowls are still being made.<sup class="ref"><a href="#s6">6</a></sup><sup class="ref"><a href="#s5">5</a></sup></li>
-    <li><time>1924</time>Rainbow becomes Bifrost.<sup class="ref"><a href="#s8">8</a></sup></li>
-    <li><time>1928</time>Her brother marries Cecil Wedgwood’s daughter.<sup class="ref"><a href="#s13">13</a></sup></li>
-    <li class="dark"><time>1929</time>The Wall Street Crash. Fairyland begins to be discontinued.<sup class="ref"><a href="#s1">1</a></sup><sup class="ref"><a href="#s12">12</a></sup></li>
-    <li class="dark"><time>April 1931</time>She is asked to retire, and goes.<sup class="ref"><a href="#s1">1</a></sup></li>
-    <li><time>1940–41</time>Imps on a Bridge is said to be one of the last five patterns on offer in 1940; the last stock goes the following year.<sup class="ref"><a href="#s18">18</a></sup><sup class="ref"><a href="#s12">12</a></sup></li>
-    <li class="dark"><time>21 July 1945</time>Daisy dies, aged sixty-three.<sup class="ref"><a href="#s1">1</a></sup></li>
-    <li><time>1975</time>Una des Fontaines publishes the catalogue that every collector now uses.<sup class="ref"><a href="#s3">3</a></sup></li>
-    <li><time>1990</time>The V&amp;A’s <i>Miss Jones and her Fairyland</i>.<sup class="ref"><a href="#s2">2</a></sup></li>
-    <li><time>2015</time><i>Casting a Spell</i> at the National Museum of Women in the Arts, Washington.<sup class="ref"><a href="#s13">13</a></sup></li>
-    <li><time>2018–19</time><i>Fairyland Lustre: The Darkly Magical World of Daisy Makeig-Jones</i> at the Museum of Fine Arts, St Petersburg, Florida.<sup class="ref"><a href="#s6">6</a></sup></li>
-    <li><time>2027</time>Fairy Jane is seventy. A bowl with Dana on it comes home.</li>
-  </ol>
-</div></section>
+<section id="curios" data-title="Curiosities" data-no="Chapter nine" data-lede="Small true things, for reading aloud.">
+<p class="fact keep"><b>A New Year’s Eve baby.</b>Born on the last day of 1881.<sup>1</sup></p>
+<i data-s="blackimp"></i>
+<p class="fact keep"><b>Five secret signatures.</b>Her monogram, MJ, is worked five times into one Woodland Bridge variation, probably cut into the copper itself.<sup>10</sup></p>
+<p class="fact keep"><b>Spiders after dark.</b>They become Oni, and are then hard to kill, by her account.<sup>6</sup></p>
+<p class="fact keep"><b>The Dragon King’s price.</b>Saki. He will trade gold, pearls and coral for it.<sup>6</sup></p>
+<p class="fact keep"><b>Fifty Firbolgs, then none.</b>More than fifty versions, gone from the lists within three years.<sup>5</sup></p>
+<p class="fact keep"><b>Imps with a cousin.</b>Her imps are likened to Rose O’Neill’s Kewpies of 1908, though far less kind.<sup>6</sup></p>
+<i data-s="seated" class="l"></i>
+<p class="fact keep"><b>The way in.</b>Her 1921 booklet lists the doors of Fairyland: hollow trees, wells, rainbows and moonbeams among them.<sup>12</sup></p>
+<p class="fact keep"><b>The absent shepherd.</b>Endymion is not in the design called Endymion.<sup>6</sup></p>
+<p class="fact keep"><b>A family twist.</b>Her brother married the boss’s daughter in 1928.<sup>13</sup></p>
+<p class="fact keep"><b>On television.</b>Seventeen pieces were valued together at 25,000 to 35,000 dollars on the American Antiques Roadshow in 2006.<sup>11</sup></p>
+<p class="fact keep"><b>After the pots.</b>Gardening, the talent she found in retirement.<sup>1</sup></p>
+<p class="fact keep"><b>Still being made.</b>Wedgwood later reissued her designs in limited editions. The V&amp;A holds number 26 of 100 of one bowl.<sup>2</sup></p>
+</section>
 
-<section class="ch" id="curios"><div class="wrap">
-  <header><p class="no">Chapter nine</p><h2>Curiosities</h2><p class="lede">Small true things, for reading aloud.</p></header>
-  <dl class="facts">
-    <div><dt>A New Year’s Eve baby</dt><dd>Born 31 December<small>The last day of 1881.<sup class="ref"><a href="#s1">1</a></sup></small></dd></div>
-    <div><dt>Five secret signatures</dt><dd>MJ, hidden<small>Worked five times into one Woodland Bridge variation, probably cut into the copper itself.<sup class="ref"><a href="#s10">10</a></sup></small></dd></div>
-    <div><dt>Spiders after dark</dt><dd>They become Oni<small>And are then hard to kill, by her account.<sup class="ref"><a href="#s6">6</a></sup></small></dd></div>
-    <div><dt>The Dragon King’s price</dt><dd>Saki<small>He will trade gold, pearls and coral for it.<sup class="ref"><a href="#s6">6</a></sup></small></dd></div>
-    <div><dt>Fifty Firbolgs</dt><dd>Then none<small>More than fifty versions, gone from the lists within three years.<sup class="ref"><a href="#s5">5</a></sup></small></dd></div>
-    <div><dt>Imps with a cousin</dt><dd>The Kewpie<small>Her imps are likened to Rose O’Neill’s Kewpies of 1908, though far less kind.<sup class="ref"><a href="#s6">6</a></sup></small></dd></div>
-    <div><dt>The way in</dt><dd>“The doors of Fairyland are many but hard to find.”<small>From her 1921 booklet, which lists hollow trees, wells, rainbows and moonbeams.<sup class="ref"><a href="#s12">12</a></sup></small></dd></div>
-    <div><dt>The absent shepherd</dt><dd>Endymion<small>Is not in the design called Endymion.<sup class="ref"><a href="#s6">6</a></sup></small></dd></div>
-    <div><dt>A family twist</dt><dd>In-laws<small>Her brother married the boss’s daughter in 1928.<sup class="ref"><a href="#s13">13</a></sup></small></dd></div>
-    <div><dt>On television</dt><dd>Seventeen pieces<small>Valued together at 25,000 to 35,000 dollars on the American Antiques Roadshow in 2006.<sup class="ref"><a href="#s11">11</a></sup></small></dd></div>
-    <div><dt>After the pots</dt><dd>Gardening<small>The talent she found in retirement.<sup class="ref"><a href="#s1">1</a></sup></small></dd></div>
-    <div><dt>Still being made</dt><dd>One of a hundred<small>Wedgwood later reissued her designs in limited editions; the V&amp;A holds number 26 of 100 of one bowl.<sup class="ref"><a href="#s2">2</a></sup></small></dd></div>
-  </dl>
-</div></section>
+<section id="play" data-title="Play" data-no="Chapter ten" data-lede="Reading is all very well.">
+<i data-s="bat" class="big" style="float:none;display:block;margin:2% auto 4%"></i>
+<div class="play keep"><b>Fairyland Lustre Pinball</b>A full table with a chrome ball, soap-bubble bumpers, a castle gate, a spider, a fairy godmother and five firings to complete.<br><a href="pinball/" target="_blank" rel="noopener">Play the table</a></div>
+<p class="note">Arrow keys and the space bar on a computer; thumbs on a phone. It opens in its own window, so the book keeps your place.</p>
+<p class="say" data-s="blue">Spell FAIRY to raise the gate. Shoot the kiln. Do that five times and you have made a pot. It took us rather longer.</p>
+</section>
 
-<section class="ch" id="play"><div class="wrap">
-  <header><p class="no">Chapter ten</p><h2>Play</h2><p class="lede">Reading is all very well.</p></header>
-  <div class="play"><div><h3>Fairyland Lustre Pinball</h3><p>A full table with a chrome ball, soap-bubble bumpers, a castle gate, a spider, a fairy godmother and five firings to complete. Arrow keys and the space bar on a computer; thumbs on a phone.</p></div><a class="btn" href="pinball/">Play the table</a></div>
-  <div class="guide"><svg><use href="#g-thimble"/></svg><p><b>Thimble</b>Spell FAIRY to raise the gate. Shoot the kiln. Do that five times and you have made a pot. It took us rather longer.</p></div>
-</div></section>
+<section id="disagree" data-title="Where the sources disagree" data-no="At the back" data-lede="The Pixie’s chapter. A book that claims to be checked should show where the checking ran out.">
+<p class="q"><b>When was Fairyland launched?</b> Wedgwood says the end of 1915.<sup>1</sup> Two American museums say 1916.<sup>9</sup> This book follows Wedgwood. First sales may well have fallen in 1916.</p>
+<p class="q"><b>When did the dragons start?</b> Some say 1913.<sup>11,12</sup> Wedgwood’s first record is October 1914, and that is the date given here.<sup>1</sup></p>
+<p class="q"><b>Was she fired or retired?</b> “Asked to retire” in April 1931 is the usual wording.<sup>1</sup> One article says sacked, and gives both 1931 and 1932.<sup>11</sup></p>
+<p class="q"><b>Did she smash the pots?</b> One dealer says she smashed every piece she could as she left.<sup>17</sup> A 1984 newspaper says she had the work in her studio removed and smashed.<sup>16</sup> Another writer says her designs were smashed.<sup>12</sup> Wedgwood’s own account does not mention it.<sup>1</sup> This book reports it as a story, not as a fact.</p>
+<i data-s="blackbird"></i>
+<p class="q"><b>Where did she go?</b> Wedgwood says she settled with her family in Conisbrough.<sup>1</sup> Another account says she returned to Devon.<sup>12</sup> This book gives the date and cause of her death and leaves the place open.</p>
+<p class="q"><b>How old was she in 1909?</b> One account says twenty-eight.<sup>8</sup> Born on 31 December 1881, she was twenty-seven all that year.</p>
+<p class="q"><b>How many patterns?</b> Sixty-two, on one count.<sup>12</sup> The des Fontaines catalogue is the authority.</p>
+<p class="say" data-s="pixie">The two books that would settle most of this are des Fontaines (1975) and the V&amp;A’s <i>Miss Jones and her Fairyland</i> (1990). Neither is online. This book was checked against what is, and says so.</p>
+</section>
 
-<section class="ch" id="sources"><div class="wrap">
-  <header><p class="no">At the back</p><h2>Where the sources disagree</h2><p class="lede">Arachne’s chapter. A book that claims to be checked should show where the checking ran out.</p></header>
-  <div class="scroll"><table>
-    <thead><tr><th>Question</th><th>What is said</th><th>What this book does</th></tr></thead>
-    <tbody>
-      <tr><td>When was Fairyland launched?</td><td>Wedgwood says the end of 1915.<sup class="ref"><a href="#s1">1</a></sup> Two American museums say 1916.<sup class="ref"><a href="#s9">9</a></sup></td><td>Follows Wedgwood. First sales may well have fallen in 1916.</td></tr>
-      <tr><td>When did the dragons start?</td><td>Some say 1913.<sup class="ref"><a href="#s11">11</a></sup><sup class="ref"><a href="#s12">12</a></sup> Wedgwood’s first record is October 1914.<sup class="ref"><a href="#s1">1</a></sup></td><td>Gives the dated record.</td></tr>
-      <tr><td>Was she fired or retired?</td><td>“Asked to retire” in April 1931 is the usual wording.<sup class="ref"><a href="#s1">1</a></sup> One article says sacked, and gives both 1931 and 1932.<sup class="ref"><a href="#s11">11</a></sup></td><td>Says asked to retire, April 1931.</td></tr>
-      <tr><td>Did she smash the pots?</td><td>One dealer says she smashed every piece she could as she left.<sup class="ref"><a href="#s17">17</a></sup> A 1984 newspaper says she had the work in her studio removed and smashed.<sup class="ref"><a href="#s16">16</a></sup> Another writer says her designs were smashed.<sup class="ref"><a href="#s12">12</a></sup> Wedgwood’s own account does not mention it.<sup class="ref"><a href="#s1">1</a></sup></td><td>Reports it as a story, not as a fact.</td></tr>
-      <tr><td>Where did she go, and where did she die?</td><td>Wedgwood says she settled with her family in Conisbrough.<sup class="ref"><a href="#s1">1</a></sup> Another account says she returned to Devon.<sup class="ref"><a href="#s12">12</a></sup></td><td>Gives the date and cause of death, and leaves the place open.</td></tr>
-      <tr><td>How old was she in 1909?</td><td>One account says twenty-eight.<sup class="ref"><a href="#s8">8</a></sup> Born on 31 December 1881, she was twenty-seven all that year.</td><td>Gives the year and lets you count.</td></tr>
-      <tr><td>How many patterns?</td><td>Sixty-two, on one count.<sup class="ref"><a href="#s12">12</a></sup></td><td>Quotes it once, attributed. The des Fontaines catalogue is the authority.</td></tr>
-    </tbody>
-  </table></div>
-  <div class="guide arachne"><svg><use href="#g-arachne"/></svg><p><b>Arachne</b>The two books that would settle most of this are des Fontaines (1975) and the V&amp;A’s <i>Miss Jones and her Fairyland</i> (1990). Neither is online. This book was checked against what is, and says so.</p></div>
-
-  <h3 style="margin-top:2em">Sources</h3>
-  <ol class="src">
-    <li id="s1">Wedgwood, <a href="https://www.worldofwedgwood.com/blog-index/focus-daisy-makeig-jones">“Focus on Daisy Makeig-Jones”</a>. The firm’s own account, and the main source for her dates.</li>
-    <li id="s2">Victoria and Albert Museum, <a href="https://collections.vam.ac.uk/search/?q=fairyland%20lustre">Explore the Collections: Fairyland lustre</a>; individual records including <a href="https://collections.vam.ac.uk/item/O22869/">the Pillar vase</a>. The museum’s book is U. des Fontaines, L. Lambourne and A. Eatwell, <i>Miss Jones and her Fairyland</i> (V&amp;A, 1990). Image terms: <a href="https://www.vam.ac.uk/info/va-websites-terms-conditions/">V&amp;A terms and conditions</a>.</li>
-    <li id="s3">Una des Fontaines, <i>Wedgwood Fairyland Lustre: The Work of Daisy Makeig-Jones</i> (1975). The standard catalogue. Not consulted directly; cited through the sources below.</li>
-    <li id="s4">Wiener Museum of Decorative Arts, <a href="https://www.wmoda.com/queen-of-fairyland/">“Queen of Fairyland”</a>.</li>
-    <li id="s5">WMODA, <a href="https://wmoda.com/?p=20249">on the Fairyland bowls and their patterns</a>.</li>
-    <li id="s6">WMODA, <a href="https://www.wmoda.com/?p=12442">on the darker designs</a>, drawing on Daisy’s 1921 booklet.</li>
-    <li id="s7">WMODA, <a href="https://wmoda.com/?p=21703">on Doré, Lang, Ford and the Cottingley fairies</a>.</li>
-    <li id="s8">Rogers Jones Co, auctioneers, <a href="https://www.rogersjones.co.uk/en/articles-and-features/2025/wedgwood-fairyland-auction">“Wedgwood Fairyland Lustre Ware”</a>. The fullest step-by-step account of the making.</li>
-    <li id="s9">New Orleans Museum of Art, <a href="https://noma.org/object-lesson-fairyland-lusterware/">“Object Lesson: Fairyland Lusterware”</a> and <a href="https://noma.org/fairyland-lusterware-casting-a-spell-in-ceramics/">“Casting a spell in ceramics”</a>.</li>
-    <li id="s10">National Museum of Women in the Arts, <a href="https://nmwa.org/blog/artist-spotlight/not-losing-their-luster-ceramics-by-daisy-makeig-jones/">“Not Losing their Luster”</a>.</li>
-    <li id="s11">Dennis Gaffney, <a href="https://www.pbs.org/wgbh/roadshow/articles/firing-miss-daisy-what-happened-at-wedgwood">“Firing Miss Daisy: What Happened at Wedgwood?”</a>, PBS Antiques Roadshow, 2006.</li>
-    <li id="s12">British Fairies, <a href="https://britishfairies.wordpress.com/2020/06/14/wedgwood-fairyland/">“Wedgwood Fairyland”</a>, 2020.</li>
-    <li id="s13">Wikipedia, <a href="https://en.wikipedia.org/wiki/Daisy_Makeig-Jones">“Daisy Makeig-Jones”</a>, for family details and exhibitions, with its own references.</li>
-    <li id="s14">The Walters Art Museum, <a href="https://art.thewalters.org/object/48.2754/">Plate Showing Imps on a Bridge and Tree House, 48.2754</a>.</li>
-    <li id="s15">Woolley and Wallis, <a href="https://www.woolleyandwallis.co.uk/news/news/up-and-away-with-the-fairies/">“Up and Away with the Fairies”</a>, on the Anne Makeig-Jones collection.</li>
-    <li id="s16">“Little People boosted Wedgwood business”, <i>The Press</i> (Christchurch), 6 March 1984, via <a href="https://paperspast.natlib.govt.nz/newspapers/CHP19840306.2.98.1">Papers Past</a>.</li>
-    <li id="s17">M.S. Rau, <a href="https://www.rauantiques.com/blog/makeig-jones-daisy-2/">“Makeig-Jones, Daisy”</a>. A dealer’s account.</li>
-    <li id="s18">1stDibs, <a href="https://www.1stdibs.com/furniture/decorative-objects/bowls-baskets/decorative-dishes-vide-poche/wedgwood-fairyland-lustre-plate/id-f_45540632">a dealer’s listing for an Imps on a Bridge plate</a>, citing des Fontaines.</li>
-    <li id="s19">Sworders, <a href="https://www.sworder.co.uk/daisy_makeig_jones/">“Daisy Makeig-Jones (1881–1945)”</a>.</li>
-    <li id="s20">Wikipedia, <a href="https://en.wikipedia.org/wiki/Lustreware">“Lustreware”</a> and <a href="https://en.wikipedia.org/wiki/Josiah_Wedgwood_V">“Josiah Wedgwood V”</a>.</li>
-    <li id="s21">National Library of Wales, Welsh Journals, <a href="https://journals.library.wales/view/1093205/1095674/84">a note on Wedgwood’s powder blue and Makeig-Jones’s lustre</a>.</li>
-    <li id="s22">Sheffield Auction Gallery, <a href="https://www.sheffieldauctiongallery.com/news-item/fairyland-lustre/">“Fairyland Lustre”</a>.</li>
-    <li id="s23">Pattern numbers, marks and pairings as recorded in sale descriptions: <a href="https://www.antiqforum.com/wedgwood_lustre_fairyland.html">AntiqForum price guide</a>, <a href="https://www.carters.com.au/index.cfm/index/3078-wedgwood-england-fairyland-lustre/">Carter’s</a>, <a href="https://madelena.com/media12/antique/wedgwood-fairyland-lustre-22495.html">Madelena</a>. Trade descriptions, useful but not scholarship.</li>
-  </ol>
-  <p class="note">Chapter three, on fairy lore, is general history and is linked to reference articles in the text. Chapters one and four to nine carry numbered sources. Checked online in December 2026.</p>
-</div></section>
+<section id="sources" data-title="Sources and pictures" data-no="At the back">
+<p class="srcp">1. Wedgwood, <a href="https://www.worldofwedgwood.com/blog-index/focus-daisy-makeig-jones" target="_blank" rel="noopener">“Focus on Daisy Makeig-Jones”</a>. The firm’s own account, and the main source for her dates.</p>
+<p class="srcp">2. Victoria and Albert Museum, <a href="https://collections.vam.ac.uk/search/?q=fairyland%20lustre" target="_blank" rel="noopener">Explore the Collections</a>, including <a href="https://collections.vam.ac.uk/item/O22869/" target="_blank" rel="noopener">the Pillar vase</a>. The museum’s book is des Fontaines, Lambourne and Eatwell, <i>Miss Jones and her Fairyland</i> (1990).</p>
+<p class="srcp">3. Una des Fontaines, <i>Wedgwood Fairyland Lustre: The Work of Daisy Makeig-Jones</i> (1975). The standard catalogue. Not consulted directly.</p>
+<p class="srcp">4. Wiener Museum of Decorative Arts, <a href="https://www.wmoda.com/queen-of-fairyland/" target="_blank" rel="noopener">“Queen of Fairyland”</a>.</p>
+<p class="srcp">5. WMODA, <a href="https://wmoda.com/?p=20249" target="_blank" rel="noopener">on the Fairyland bowls and their patterns</a>.</p>
+<p class="srcp">6. WMODA, <a href="https://www.wmoda.com/?p=12442" target="_blank" rel="noopener">on the darker designs</a>, drawing on Daisy’s 1921 booklet.</p>
+<p class="srcp">7. WMODA, <a href="https://wmoda.com/?p=21703" target="_blank" rel="noopener">on Doré, Lang, Ford and the Cottingley fairies</a>.</p>
+<p class="srcp">8. Rogers Jones Co, auctioneers, <a href="https://www.rogersjones.co.uk/en/articles-and-features/2025/wedgwood-fairyland-auction" target="_blank" rel="noopener">“Wedgwood Fairyland Lustre Ware”</a>. The fullest account of the making.</p>
+<p class="srcp">9. New Orleans Museum of Art, <a href="https://noma.org/object-lesson-fairyland-lusterware/" target="_blank" rel="noopener">“Object Lesson: Fairyland Lusterware”</a> and <a href="https://noma.org/fairyland-lusterware-casting-a-spell-in-ceramics/" target="_blank" rel="noopener">“Casting a spell in ceramics”</a>.</p>
+<p class="srcp">10. National Museum of Women in the Arts, <a href="https://nmwa.org/blog/artist-spotlight/not-losing-their-luster-ceramics-by-daisy-makeig-jones/" target="_blank" rel="noopener">“Not Losing their Luster”</a>.</p>
+<p class="srcp">11. Dennis Gaffney, <a href="https://www.pbs.org/wgbh/roadshow/articles/firing-miss-daisy-what-happened-at-wedgwood" target="_blank" rel="noopener">“Firing Miss Daisy”</a>, PBS Antiques Roadshow, 2006.</p>
+<p class="srcp">12. British Fairies, <a href="https://britishfairies.wordpress.com/2020/06/14/wedgwood-fairyland/" target="_blank" rel="noopener">“Wedgwood Fairyland”</a>, 2020.</p>
+<p class="srcp">13. Wikipedia, <a href="https://en.wikipedia.org/wiki/Daisy_Makeig-Jones" target="_blank" rel="noopener">“Daisy Makeig-Jones”</a>, for family details and exhibitions.</p>
+<p class="srcp">14. The Walters Art Museum, <a href="https://art.thewalters.org/object/48.2754/" target="_blank" rel="noopener">Plate Showing Imps on a Bridge and Tree House, 48.2754</a>.</p>
+<p class="srcp">15. Woolley and Wallis, <a href="https://www.woolleyandwallis.co.uk/news/news/up-and-away-with-the-fairies/" target="_blank" rel="noopener">“Up and Away with the Fairies”</a>.</p>
+<p class="srcp">16. “Little People boosted Wedgwood business”, <i>The Press</i> (Christchurch), 6 March 1984, via <a href="https://paperspast.natlib.govt.nz/newspapers/CHP19840306.2.98.1" target="_blank" rel="noopener">Papers Past</a>.</p>
+<p class="srcp">17. M.S. Rau, <a href="https://www.rauantiques.com/blog/makeig-jones-daisy-2/" target="_blank" rel="noopener">“Makeig-Jones, Daisy”</a>. A dealer’s account.</p>
+<p class="srcp">18. 1stDibs, <a href="https://www.1stdibs.com/furniture/decorative-objects/bowls-baskets/decorative-dishes-vide-poche/wedgwood-fairyland-lustre-plate/id-f_45540632" target="_blank" rel="noopener">a dealer’s listing for an Imps on a Bridge plate</a>, citing des Fontaines.</p>
+<p class="srcp">20. Wikipedia, <a href="https://en.wikipedia.org/wiki/Lustreware" target="_blank" rel="noopener">“Lustreware”</a> and <a href="https://en.wikipedia.org/wiki/Josiah_Wedgwood_V" target="_blank" rel="noopener">“Josiah Wedgwood V”</a>.</p>
+<p class="srcp">21. National Library of Wales, Welsh Journals, <a href="https://journals.library.wales/view/1093205/1095674/84" target="_blank" rel="noopener">a note on Wedgwood’s powder blue</a>.</p>
+<p class="srcp">22. Sheffield Auction Gallery, <a href="https://www.sheffieldauctiongallery.com/news-item/fairyland-lustre/" target="_blank" rel="noopener">“Fairyland Lustre”</a>.</p>
+<p class="srcp">23. Marks, numbers and pairings from sale descriptions: <a href="https://www.antiqforum.com/wedgwood_lustre_fairyland.html" target="_blank" rel="noopener">AntiqForum</a>, <a href="https://www.carters.com.au/index.cfm/index/3078-wedgwood-england-fairyland-lustre/" target="_blank" rel="noopener">Carter’s</a>, <a href="https://madelena.com/media12/antique/wedgwood-fairyland-lustre-22495.html" target="_blank" rel="noopener">Madelena</a>. Trade descriptions, not scholarship.</p>
+<p class="note">Chapter three is general history and is linked to reference articles in the text. Checked online in December 2026.</p>
+<h3>The pictures</h3>
+<p class="note">The plate in chapter five and its photograph are the Walters Art Museum’s, released under Creative Commons Zero. The stickers and the cover are cut from photographs of period pieces: that same Walters plate; pieces in the Victoria and Albert Museum (© Victoria and Albert Museum, London); the plaque <i>Elves in a Pine Tree</i> as photographed by Madelena Antiques; and the seller’s photographs of Fairy Jane’s own bowl. Daisy’s designs are out of copyright. The photographs are their makers’. This is a private birthday book and is not for sale.</p>
+</section>
 </main>
 
-<footer><div class="wrap">
-  <p><b style="font:400 20px var(--fell);color:var(--ink)">Fairyland</b> · a private book, made for one reader. It is not linked from anywhere and asks search engines not to list it.</p>
-  <p>Pictures: the Walters plate is Creative Commons Zero. V&amp;A pictures are © Victoria and Albert Museum, London, and are served by the museum. The turning pots are original drawings. The pinball table uses figures cut from photographs of period pieces; see the note that came with this book before sharing it.</p>
-  <p><a href="#guides">Back to the beginning</a></p>
-</div></footer>
+<div id="kilnBlock" class="noturn"><div id="kilnBox"><canvas id="kilnPot" aria-label="A Fairyland plate shown at each stage of its making. Drag to tilt it." role="img"></canvas><span id="stepNum"></span></div><div id="stepCap" aria-live="polite"></div><div class="kbtn"><button id="prevStep" type="button">‹ Step back</button><button id="nextStep" type="button">Next step ›</button></div></div>
 
 <script src="three.min.js"></script>
+<script src="book.js"></script>
 <script src="kiln.js"></script>
-<script>
-/* The V&A cabinet: asked of the museum each time, so nothing of theirs is stored here. */
-(function () {
-  var box = document.getElementById('cab'), all = [], mode = 'period';
-  function later(r) { return /19[6-9]\d|late 20th|^20th/i.test(r._primaryDate || ''); }
-  function esc(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function draw() {
-    var list = all.filter(function (r) { return mode === 'all' || (mode === 'later') === later(r); });
-    box.innerHTML = list.map(function (r) {
-      var t = (r._primaryTitle || '').replace(/^'|'$/g, '') || r.objectType || 'Object', where = r._currentLocation && r._currentLocation.onDisplay ? 'On display' : 'In store';
-      return '<a href="https://collections.vam.ac.uk/item/' + esc(r.systemNumber) + '/" rel="noopener"><span class="plate"><img loading="lazy" alt="' + esc(t + ', ' + (r.objectType || '') + ', ' + (r._primaryDate || '')) + '" src="https://framemark.vam.ac.uk/collections/' + esc(r._primaryImageId) + '/full/!480,480/0/default.jpg"></span><b>' + esc(t) + '</b><span>' + esc(r.objectType || '') + ' · ' + esc(r._primaryDate || 'undated') + '</span><span>' + where + ' · © V&amp;A</span></a>';
-    }).join('') || '<p class="note">Nothing in this group.</p>';
-  }
-  [].forEach.call(document.querySelectorAll('.pick button'), function (b) { b.onclick = function () { mode = b.dataset.f; [].forEach.call(document.querySelectorAll('.pick button'), function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); }); draw(); }; });
-  fetch('https://api.vam.ac.uk/v2/objects/search?q=fairyland%20lustre&images_exist=1&page_size=100').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(function (d) { all = (d.records || []).filter(function (r) { return r._primaryImageId; }); draw(); })
-    .catch(function () { box.innerHTML = '<p class="note">The V&amp;A did not answer just now. <a href="https://collections.vam.ac.uk/search/?q=fairyland%20lustre">Open its Fairyland lustre search</a> instead.</p>'; });
-})();
-</script>
 </body>
 </html>
