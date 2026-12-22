@@ -78,6 +78,11 @@ The affiliation line has been removed. The date is fixed with `\date`-style text
 - **O4.** The Table 3 column is now headed "r(score, rises per move)".
 - **Two small timing and typo fixes.** Appendix C now says `checks_layers.py` takes "a few seconds" (it ran in 5 s, not about fifteen). "ex-ploratory", "maximumlikelihood" and "Harper- One" are fixed.
 
+- **Wylie and the Waterboys (22 December).**
+  - §1.1 has a new footnote after "back to the vales of Har.". It separates Wylie's "The Eagle and the Mole" (1921), an ethic of withdrawal, from Blake's pair, and draws on Winnicott (1958) on the capacity to be alone. The Wylie quotations were checked against the poem's text.
+  - §6 has a new passage after "(Result R1).". It reads "The Whole of the Moon" (1985) through Haraway, Thel and priors and quotes two short lyric fragments.
+  - Three new references: The Waterboys (1985), Winnicott (1958) and Wylie (1921). The paper is now 40 pages.
+
 ## Code checks (run from a fresh copy of the tarball)
 
 - `code/reproduce.py` ran in 98 s. `results.json` is identical to the Zenodo archive apart from the renamed lemma keys (A3 changed to A4, and so on), which now follow the paper's numbering.
@@ -89,6 +94,7 @@ The affiliation line has been removed. The date is fixed with `\date`-style text
 ## Still open (your call; not changed)
 
 - **References not checked against sources.** The Ingold year, the Bateson phrase, the Weil and Winnicott page numbers, and the footnote-1 URLs.
+- **New references (22 December).** Check that Ensign is the right label for *This is the sea* and that the 1921 edition is the one you want cited.
 - **Snowden quotation.** Optional; not added.
 - **n ≤ 9 extension (O3).** Verified, but not added to the text.
 - **"Under review" companion manuscript (p. 4).** This is fine on arXiv. If the journal version appears, add its DOI in the arXiv "Journal-ref" field later.
